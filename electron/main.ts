@@ -62,7 +62,7 @@ async function createWindow() {
       nodeIntegration: false,
       sandbox: true,
     },
-    backgroundColor: '#0F172A',
+    backgroundColor: '#0C3B2E',
     show: false,
     title: 'بصيرة CRM',
   });

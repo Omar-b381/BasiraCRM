@@ -50,7 +50,7 @@ export default function CampaignPreview({
         className="flex-1 p-4 overflow-y-auto space-y-3 min-h-[220px] flex flex-col justify-end relative"
         style={{
           backgroundColor: '#0b141a',
-          backgroundImage: `radial-gradient(circle at 10% 20%, rgba(18, 140, 126, 0.05) 0%, transparent 90%), radial-gradient(circle at 90% 80%, rgba(255, 102, 50, 0.03) 0%, transparent 90%)`
+          backgroundImage: `radial-gradient(circle at 10% 20%, rgba(18, 140, 126, 0.05) 0%, transparent 90%), radial-gradient(circle at 90% 80%, rgba(14, 122, 95, 0.03) 0%, transparent 90%)`
         }}
       >
         <div className="self-center bg-[#182229] border border-white/5 text-gray-400 text-[9px] px-2.5 py-1 rounded-md mb-4 text-center font-medium max-w-[80%] shadow-sm">

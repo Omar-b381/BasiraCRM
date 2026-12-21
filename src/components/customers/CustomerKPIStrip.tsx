@@ -32,8 +32,8 @@ export default function CustomerKPIStrip({ profile }: CustomerKPIStripProps) {
       value: formatCurrency(profile.totalSpent),
       icon: DollarSign,
       color: 'var(--primary)',
-      bgColor: 'rgba(255, 102, 50, 0.08)',
-      glowColor: 'rgba(255, 102, 50, 0.15)'
+      bgColor: 'rgba(14, 122, 95, 0.08)',
+      glowColor: 'rgba(14, 122, 95, 0.15)'
     },
     {
       title: 'عدد الطلبات الناجحة',

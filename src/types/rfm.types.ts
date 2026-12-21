@@ -65,7 +65,7 @@ export const RFM_SEGMENTS_CONFIG: Record<string, RFMSegmentInfo> = {
     nameAr: 'يحتاجون اهتمام',
     nameEn: 'Need Attention',
     description: 'معدل الشراء والتكرار فوق المتوسط، لكن لم يشتروا منذ فترة',
-    color: '#F59E0B',
+    color: '#C49A3C',
     bgColor: '#FEF3C7',
     recommendedAction: 'قدم عروضاً محدودة الوقت لتحفيزهم على العودة سريعاً قبل الدخول في مرحلة الخطر',
     whatsappTemplate: 'أهلاً {name}! نود تذكيرك بأن نقاط الولاء الخاصة بك ستنتهي قريباً. تفقد جديدنا اليوم...'
@@ -85,7 +85,7 @@ export const RFM_SEGMENTS_CONFIG: Record<string, RFMSegmentInfo> = {
     nameAr: 'في خطر',
     nameEn: 'At Risk',
     description: 'اشتروا كثيراً وسابقاً لكن منذ فترة طويلة — يحتاجون إعادة تفعيل',
-    color: '#D97706',
+    color: '#A67F2B',
     bgColor: '#FEF3C7',
     recommendedAction: 'تواصل معهم فوراً بعروض شخصية ممتازة، افهم سبب غيابهم، وحاول تذليل أي عقبات واجهتهم',
     whatsappTemplate: 'اشتقنالك يا {name}! مرت فترة ولم نراك. وفرنا لك خصماً خاصاً 20% على أي من منتجاتك المفضلة...'

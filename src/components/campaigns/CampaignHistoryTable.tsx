@@ -161,7 +161,7 @@ export default function CampaignHistoryTable({
                         className="h-full rounded-full"
                         style={{
                           width: `${deliveryRate}%`,
-                          backgroundColor: deliveryRate > 75 ? '#10B981' : deliveryRate > 40 ? '#F59E0B' : '#EF4444'
+                          backgroundColor: deliveryRate > 75 ? '#10B981' : deliveryRate > 40 ? '#C49A3C' : '#EF4444'
                         }}
                       />
                     </div>

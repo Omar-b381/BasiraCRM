@@ -76,7 +76,7 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
       <div 
         className="rounded-3xl border border-white/10 overflow-hidden flex flex-col h-[400px] bg-[#0b141a] dark-container shadow-md"
         style={{
-          backgroundImage: `radial-gradient(circle at 10% 20%, rgba(18, 140, 126, 0.04) 0%, transparent 80%), radial-gradient(circle at 90% 80%, rgba(255, 102, 50, 0.02) 0%, transparent 80%)`
+          backgroundImage: `radial-gradient(circle at 10% 20%, rgba(18, 140, 126, 0.04) 0%, transparent 80%), radial-gradient(circle at 90% 80%, rgba(14, 122, 95, 0.02) 0%, transparent 80%)`
         }}
       >
         {/* Chat header */}
