@@ -61,12 +61,15 @@ test('the three newly official statuses are canonical, not unknown', () => {
   }
 });
 
-test('the newly official statuses stay out of sales totals until ruled otherwise', () => {
-  // كانت مستبعدة قبل الاعتماد لأنها لم تكن تُترجم. ضمّها الآن يحرّك أرقام
-  // المبيعات وRFM، وهو قرار عمر لا قرار هذا الملف.
-  for (const raw of ['طلب بيك أب', 'تم الاستلام في المخزن', 'استبدال او استلام طرد']) {
-    assert.equal(countsAsSale(raw), false, raw);
-  }
+test('pickup and warehouse_received count as sales, exchange does not', () => {
+  // قرار عمر في 21 ديسمبر 2026: البيك أب مبيع، والاستلام في المخزن كالطريق،
+  // والاستبدال ليس إيرادًا جديدًا.
+  assert.equal(countsAsSale('طلب بيك أب'), true);
+  assert.equal(countsAsSale('بيك أب'), true);
+  assert.equal(countsAsSale('تم الاستلام في المخزن'), true);
+  assert.equal(countsAsSale('استلام في المخزن'), true);
+  assert.equal(countsAsSale('استبدال او استلام طرد'), false);
+  assert.equal(countsAsSale('استبدال أو استلام طرد'), false);
 });
 
 test('a stored status with a hamza still resolves to the canonical label', () => {
