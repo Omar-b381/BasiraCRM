@@ -1,9 +1,11 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
+import RouteErrorBoundary from '../ui/RouteErrorBoundary';
 
 export default function Layout() {
+  const { pathname } = useLocation();
   return (
     <div className="flex h-screen w-screen overflow-hidden font-sans" dir="rtl" style={{ backgroundColor: 'var(--bg-app)', color: 'var(--text-body)' }}>
       {/* الشريط الجانبي */}
@@ -16,7 +18,9 @@ export default function Layout() {
 
         {/* مساحة عرض الصفحات */}
         <main className="flex-1 overflow-y-auto" style={{ backgroundColor: 'var(--bg-app)' }}>
-          <Outlet />
+          <RouteErrorBoundary resetKey={pathname}>
+            <Outlet />
+          </RouteErrorBoundary>
         </main>
       </div>
     </div>
