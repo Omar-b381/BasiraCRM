@@ -4,7 +4,7 @@ import type Store from 'electron-store';
 import { createClient } from '@supabase/supabase-js';
 import Twilio from 'twilio';
 import ws from 'ws';
-import { setSessionEmployee, enforcePermission, checkPermission } from './session';
+import { setSessionEmployee, enforcePermission, getSessionEmployee } from './session';
 
 // تنظيف قيم الإعدادات من الاقتباسات الزائدة
 const cleanValue = (val?: string): string => {
@@ -163,14 +163,11 @@ export function setupSettingsIPC(store: Store) {
   // حفظ الإعدادات (محلياً وسحابياً)
   ipcMain.handle('settings:save', async (_, settings) => {
     try {
-      // First-run onboarding saves the Supabase connection before any login
-      // exists; allow that only while no connection is configured yet.
-      const existing = store.get('apiSettings') as any;
-      const firstRun = !existing?.supabase?.url || !existing?.supabase?.anonKey;
-      if (!firstRun) enforcePermission('manage_settings');
-      else if (!checkPermission('manage_settings') && existing?.supabase?.url) {
-        return { success: false, error: 'غير مصرح بحفظ الإعدادات' };
-      }
+      // Onboarding/reconnect saves the Supabase connection before login;
+      // with no session employee there is nobody to authorize against, and
+      // physical access to this machine is the boundary. A logged-in
+      // non-admin is still blocked.
+      if (getSessionEmployee()) enforcePermission('manage_settings');
       if (!settings || typeof settings !== 'object') {
         return { success: false, error: 'بيانات غير صالحة' };
       }
