@@ -5,9 +5,9 @@ import { formatCurrency } from '../../lib/invoiceCalculations';
 import ConfirmDeleteItemModal from './ConfirmDeleteItemModal';
 
 const ACTION_LABELS: Record<string, { label: string; color: string }> = {
-  new: { label: 'جديد', color: 'bg-emerald-950 border border-emerald-800 text-emerald-400' },
-  updated: { label: 'معدّل', color: 'bg-amber-950 border border-amber-800 text-amber-400' },
-  deleted: { label: 'محذوف', color: 'bg-red-950 border border-red-800/60 text-red-400' },
+  new: { label: 'جديد', color: 'bg-[#DDEFE7] border border-emerald-800 text-emerald-400' },
+  updated: { label: 'معدّل', color: 'bg-[#FBF3E4] border border-amber-800 text-amber-400' },
+  deleted: { label: 'محذوف', color: 'bg-[#F7E3E1] border border-red-800/60 text-red-400' },
   unchanged: { label: '', color: '' },
 };
 
@@ -113,7 +113,7 @@ function EditableItemRow({
   };
 
   return (
-    <tr className={`border-b border-slate-800/50 hover:bg-slate-800/10 ${isDeleted ? 'opacity-40' : ''}`}>
+    <tr className={`border-b border-[color:var(--border-subtle)]/50 hover:bg-[color:var(--bg-sunken)]/10 ${isDeleted ? 'opacity-40' : ''}`}>
       {/* Action status label */}
       <td className="py-3 px-2 w-16">
         {actionInfo.label && (
@@ -141,16 +141,16 @@ function EditableItemRow({
             }
           }}
           placeholder="اسم المنتج أو الصنف"
-          className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 disabled:opacity-50"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-3 py-2 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 disabled:opacity-50"
         />
         {showProductDropdown && matchingProducts.length > 0 && (
-          <div className="absolute z-50 w-[95%] mt-1 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden shadow-2xl max-h-48 overflow-y-auto">
+          <div className="absolute z-50 w-[95%] mt-1 bg-[color:var(--bg-app)] border border-[color:var(--border-subtle)] rounded-lg overflow-hidden shadow-2xl max-h-48 overflow-y-auto">
             {matchingProducts.map((p) => (
               <button
                 key={p.name}
                 type="button"
                 onClick={() => handleSelectProduct(p.name)}
-                className="w-full text-end px-3 py-2 hover:bg-slate-850 transition-colors text-xs text-white border-b border-slate-900/50 last:border-none"
+                className="w-full text-end px-3 py-2 hover:bg-[color:var(--bg-sunken)] transition-colors text-xs text-[color:var(--text-heading)] border-b border-[color:var(--border-subtle)]/50 last:border-none"
               >
                 {p.name}
               </button>
@@ -167,19 +167,19 @@ function EditableItemRow({
               type="button"
               disabled={isDeleted}
               onClick={() => setShowVariantDropdown(!showVariantDropdown)}
-              className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 text-end flex items-center justify-between disabled:opacity-50"
+              className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-3 py-2 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 text-end flex items-center justify-between disabled:opacity-50"
             >
               <span className="truncate">{item.variant_name || 'اختر المتغير...'}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0 me-1" />
+              <ChevronDown className="w-3.5 h-3.5 text-[color:var(--text-muted)] shrink-0 me-1" />
             </button>
             {showVariantDropdown && !isDeleted && (
-              <div className="absolute z-50 w-[95%] mt-1 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden shadow-2xl max-h-48 overflow-y-auto">
+              <div className="absolute z-50 w-[95%] mt-1 bg-[color:var(--bg-app)] border border-[color:var(--border-subtle)] rounded-lg overflow-hidden shadow-2xl max-h-48 overflow-y-auto">
                 {variants.map((v) => (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => handleSelectVariant(v.variant_name, Number(v.price))}
-                    className="w-full text-end px-3 py-2 hover:bg-slate-850 transition-colors text-xs text-white border-b border-slate-900/50 last:border-none flex justify-between items-center"
+                    className="w-full text-end px-3 py-2 hover:bg-[color:var(--bg-sunken)] transition-colors text-xs text-[color:var(--text-heading)] border-b border-[color:var(--border-subtle)]/50 last:border-none flex justify-between items-center"
                   >
                     <span>{v.variant_name}</span>
                     <span className="text-indigo-400 font-mono text-[11px]">{formatCurrency(Number(v.price))}</span>
@@ -194,7 +194,7 @@ function EditableItemRow({
             onChange={(e) => onUpdate('variant_name', e.target.value)}
             disabled={isDeleted}
             placeholder="مثال: XL أحمر"
-            className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 disabled:opacity-50"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-3 py-2 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 disabled:opacity-50"
           />
         )}
       </td>
@@ -207,7 +207,7 @@ function EditableItemRow({
           value={item.quantity === 0 ? '' : item.quantity}
           onChange={(e) => onUpdate('quantity', parseFloat(e.target.value) || 0)}
           disabled={isDeleted}
-          className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 text-center font-mono disabled:opacity-50"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-3 py-2 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 text-center font-mono disabled:opacity-50"
         />
       </td>
 
@@ -219,12 +219,12 @@ function EditableItemRow({
           value={item.unit_price === 0 ? '' : item.unit_price}
           onChange={(e) => onUpdate('unit_price', parseFloat(e.target.value) || 0)}
           disabled={isDeleted}
-          className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 text-end font-mono disabled:opacity-50"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-3 py-2 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 text-end font-mono disabled:opacity-50"
         />
       </td>
 
       {/* Sub Total */}
-      <td className="py-3 px-2 w-32 text-slate-300 font-medium whitespace-nowrap font-mono text-start">
+      <td className="py-3 px-2 w-32 text-[color:var(--text-secondary)] font-medium whitespace-nowrap font-mono text-start">
         {formatCurrency(item.sub_total)}
       </td>
 
@@ -235,7 +235,7 @@ function EditableItemRow({
             type="button"
             onClick={restoreItem}
             title="استرجاع البند"
-            className="p-2 text-indigo-400 hover:bg-indigo-950/40 border border-indigo-900/35 rounded-lg transition-colors"
+            className="p-2 text-indigo-400 hover:bg-[#E8EDF7]/40 border border-indigo-900/35 rounded-lg transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -244,7 +244,7 @@ function EditableItemRow({
             type="button"
             onClick={onRemove}
             title="حذف البند"
-            className="p-2 text-red-400 hover:bg-red-950/40 border border-red-900/35 rounded-lg transition-colors"
+            className="p-2 text-red-400 hover:bg-[#F7E3E1]/40 border border-red-900/35 rounded-lg transition-colors"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -271,12 +271,12 @@ export default function EditableItemsTable() {
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+    <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-white font-semibold text-sm">بنود الفاتورة</h3>
+        <h3 className="text-[color:var(--text-heading)] font-semibold text-sm">بنود الفاتورة</h3>
         <button
           onClick={addNewItem}
-          className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-550 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg shadow-indigo-650/15 transition-all"
+          className="flex items-center gap-1.5 bg-indigo-600 hover:bg-[color:var(--primary)] text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg shadow-indigo-650/15 transition-all"
         >
           <Plus className="w-4 h-4" />
           إضافة صنف
@@ -286,7 +286,7 @@ export default function EditableItemsTable() {
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-slate-400 text-end border-b border-slate-800">
+            <tr className="text-[color:var(--text-secondary)] text-end border-b border-[color:var(--border-subtle)]">
               <th className="py-2.5 px-2 font-medium w-16 text-end">الحالة</th>
               <th className="py-2.5 px-2 font-medium text-end">الصنف</th>
               <th className="py-2.5 px-2 font-medium text-end">المتغير</th>
