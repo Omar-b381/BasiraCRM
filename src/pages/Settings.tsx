@@ -720,8 +720,8 @@ export default function Settings() {
               </div>
 
               {/* الصلاحيات الممنوحة */}
-              <div className="space-y-2">
-                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">الصلاحيات الأمنية</label>
+              <div className="space-y-2 border-t border-[color:var(--border-subtle)] pt-4">
+                <label className="mb-2 block text-xs font-bold text-[color:var(--text-secondary)]">الصلاحيات الأمنية</label>
                 <div className="space-y-1.5">
                   {[
                     { key: 'send_messages', label: 'إرسال الرسائل ومتابعة الشات' },
@@ -732,18 +732,30 @@ export default function Settings() {
                   ].map((p) => {
                     const hasPerm = newEmpPerms.includes(p.key);
                     return (
-                      <div
+                      <button
                         key={p.key}
+                        type="button"
+                        role="checkbox"
+                        aria-checked={hasPerm}
                         onClick={() => handleTogglePermission(p.key)}
-                        className={`p-2 rounded-xl border text-xs font-bold cursor-pointer transition-all flex items-center justify-between ${
+                        className={`flex w-full items-center justify-between gap-3 rounded-xl border-2 px-3 py-2 text-start text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--primary)] ${
                           hasPerm
-                            ? 'bg-indigo-650/15 border-indigo-500/30 text-indigo-455'
-                            : 'bg-[color:var(--bg-app)]/20 border-[color:var(--border-subtle)] text-[color:var(--text-muted)]'
+                            ? 'border-[color:var(--primary)] bg-[color:var(--primary-light)] text-[color:var(--primary-dark)]'
+                            : 'border-[color:var(--border-strong)] bg-[color:var(--bg-card)] text-[color:var(--text-secondary)]'
                         }`}
                       >
                         <span>{p.label}</span>
-                        {hasPerm && <Check className="w-3.5 h-3.5 text-indigo-400" />}
-                      </div>
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 ${
+                            hasPerm
+                              ? 'border-[color:var(--primary)] bg-[color:var(--primary)] text-white'
+                              : 'border-[color:var(--border-strong)] bg-[color:var(--bg-card)]'
+                          }`}
+                        >
+                          {hasPerm && <Check className="h-3 w-3" strokeWidth={3} />}
+                        </span>
+                      </button>
                     );
                   })}
                 </div>
