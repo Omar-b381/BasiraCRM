@@ -62,3 +62,16 @@ export function countsAsSale(raw: string | null | undefined): boolean {
 export function isCancelled(raw: string | null | undefined): boolean {
   return normalizeOrderStatus(raw) === 'cancelled';
 }
+
+/**
+ * كل القيم القديمة التي تُترجم إلى حالة معيارية واحدة.
+ *
+ * الشاشة تعرض الحالة المعيارية، لكن قاعدة البيانات ما زالت تحمل الصيغ القديمة
+ * («مؤكدة» و«مؤكد» لنفس الحالة). أي فلتر يرسل التسمية المعيارية وحدها يرجع
+ * فارغًا على بيانات قديمة، فيجب أن يُرسل كل الصيغ.
+ */
+export function legacyValuesFor(status: OrderStatus): string[] {
+  return Object.entries(LEGACY_MAP)
+    .filter(([, normalized]) => normalized === status)
+    .map(([legacy]) => legacy);
+}

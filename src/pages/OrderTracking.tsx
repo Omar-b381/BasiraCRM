@@ -4,38 +4,43 @@ import {
   Calendar, Check, X, AlertTriangle, AlertCircle, Package, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import Button from '../components/ui/Button';
-import Input from '../components/ui/Input';
+import DataTable, { type DataTableColumn } from '../components/data/DataTable';
+import { useSavedViews } from '../lib/useSavedViews';
+import { ORDER_STATUS_LABELS, normalizeOrderStatus, legacyValuesFor, type OrderStatus } from '../lib/orderStatus';
 
-const ROWS_PER_PAGE = 25;
-const ALL_STATUSES = [
-  'قيد الانتظار',
-  'مؤكدة',
-  'تم الشحن',
-  'تم التسليم',
-  'ملغاة',
-  'مرتجعة',
-  'تسليم ناجح',
-  'قيد التوصيل',
-  'تم الاستلام في المخزن',
-  'طلب بيك أب',
-  'تم الارتجاع للراسل',
-  'استبدال او استلام طرد'
-];
+// تعريف الحالات الوحيد في المشروع. لا قائمة محلية ثانية هنا.
+const CANONICAL_STATUSES = Object.entries(ORDER_STATUS_LABELS) as Array<[OrderStatus, string]>;
 
-const STATUS_BADGE_STYLES: Record<string, string> = {
-  'قيد الانتظار': 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-  'مؤكدة': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
-  'تم الشحن': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-  'تم التسليم': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  'ملغاة': 'bg-red-500/10 text-red-400 border-red-500/20',
-  'مرتجعة': 'bg-pink-500/10 text-pink-400 border-pink-500/20',
-  'تسليم ناجح': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 font-bold',
-  'قيد التوصيل': 'bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold',
-  'تم الاستلام في المخزن': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20 font-bold',
-  'طلب بيك أب': 'bg-amber-500/10 text-amber-400 border-amber-500/20 font-bold',
-  'تم الارتجاع للراسل': 'bg-red-500/10 text-red-400 border-red-500/20 font-bold',
-  'استبدال او استلام طرد': 'bg-purple-500/10 text-purple-400 border-purple-500/20 font-bold',
+// قيم موجودة في البيانات ولا تقابلها حالة معيارية بعد، تنتظر قرار عمر.
+// تُعرض كما هي حتى لا تبدو الفاتورة بلا حالة، ولا تُحتسب في عدادات المبيعات.
+const UNMAPPED_LEGACY = ['طلب بيك أب', 'تم الاستلام في المخزن', 'استبدال او استلام طرد'];
+
+const STATUS_CHIP: Record<OrderStatus, string> = {
+  review: 'bg-amber-500/10 text-amber-700 border-amber-600/30',
+  confirmed: 'bg-indigo-500/10 text-indigo-700 border-indigo-600/30',
+  shipped: 'bg-blue-500/10 text-blue-700 border-blue-600/30',
+  in_transit: 'bg-blue-500/10 text-blue-700 border-blue-600/30',
+  delivered: 'bg-emerald-500/10 text-emerald-700 border-emerald-600/30',
+  returned: 'bg-pink-500/10 text-pink-700 border-pink-600/30',
+  cancelled: 'bg-red-500/10 text-red-700 border-red-600/30',
 };
+
+const UNMAPPED_CHIP = 'bg-[color:var(--bg-sunken)] text-[color:var(--text-muted)] border-[color:var(--border-subtle)]';
+
+
+/**
+ * الفلتر يُرسل إلى قاعدة البيانات، وهي ما زالت تحمل الصيغ القديمة.
+ * التسمية المعيارية وحدها ترجع فارغًا، فتُترجم إلى كل صيغها القديمة.
+ */
+function statusFilterValues(raw: string): string[] {
+  const entry = CANONICAL_STATUSES.find(([, label]) => label === raw);
+  return entry ? legacyValuesFor(entry[0]) : [raw];
+}
+
+function statusChipClass(raw: string | null | undefined) {
+  const normalized = normalizeOrderStatus(raw);
+  return normalized ? STATUS_CHIP[normalized] : UNMAPPED_CHIP;
+}
 
 interface ExcelMatchRow {
   orderId: number;
@@ -63,15 +68,6 @@ export default function OrderTracking() {
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // ── إحصائيات قاعدة البيانات بأكملها (KPIs) ──
-  const [dbStats, setDbStats] = useState<any>({
-    total: 0,
-    delivered: 0,
-    shipping: 0,
-    pending: 0,
-    returned: 0
-  });
-
   // ── Pagination ──
   const [page, setPage] = useState(1);
 
@@ -79,20 +75,6 @@ export default function OrderTracking() {
   const [matchData, setMatchData] = useState<ExcelMatchRow[]>([]);
   const [showMatchModal, setShowMatchModal] = useState(false);
   const [isMatching, setIsMatching] = useState(false);
-
-  // ─────────────────────────────────────────────────────────
-  //  جلب إحصائيات قاعدة البيانات (KPIs)
-  // ─────────────────────────────────────────────────────────
-  const fetchDbStats = useCallback(async () => {
-    try {
-      const res = await window.electronAPI.shipping.getDbStats();
-      if (res.success && res.stats) {
-        setDbStats(res.stats);
-      }
-    } catch (err) {
-      console.error('فشل جلب إحصائيات قاعدة البيانات:', err);
-    }
-  }, []);
 
   // ─────────────────────────────────────────────────────────
   //  جلب البيانات
@@ -105,7 +87,7 @@ export default function OrderTracking() {
         dateFrom,
         dateTo,
         customerQuery: searchQuery.trim() !== '' ? searchQuery : undefined,
-        status: selectedStatus !== 'الكل' ? [selectedStatus] : undefined,
+        status: selectedStatus !== 'الكل' ? statusFilterValues(selectedStatus) : undefined,
       };
 
       const res = await window.electronAPI.shipping.getInvoicesForExport(filters);
@@ -125,9 +107,10 @@ export default function OrderTracking() {
     fetchOrders();
   }, [dateFrom, dateTo, selectedStatus]);
 
-  useEffect(() => {
-    fetchDbStats();
-  }, [fetchDbStats]);
+  // ── تحديث الطلبات ──
+  const handleRefresh = useCallback(async () => {
+    await fetchOrders();
+  }, [fetchOrders]);
 
   // ─────────────────────────────────────────────────────────
   //  تحديث حالة طلب منفرد يدوياً
@@ -144,7 +127,6 @@ export default function OrderTracking() {
           prev.map(ord => (ord.invoice_id === invoiceId ? { ...ord, status: newStatus } : ord))
         );
         showSuccess('تم تحديث حالة الطلب بنجاح');
-        fetchDbStats(); // تحديث الـ KPIs لقاعدة البيانات بالكامل
       } else {
         setError(res.error || 'فشل تحديث الحالة');
       }
@@ -192,7 +174,7 @@ export default function OrderTracking() {
       }));
 
     if (selectedUpdates.length === 0) {
-      alert('الرجاء تحديد طلب واحد على الأقل للتحديث');
+      setError('الرجاء تحديد طلب واحد على الأقل للتحديث');
       return;
     }
 
@@ -203,12 +185,11 @@ export default function OrderTracking() {
         setShowMatchModal(false);
         showSuccess(`تم تحديث حالات ${selectedUpdates.length} طلب بنجاح!`);
         fetchOrders();
-        fetchDbStats(); // تحديث الـ KPIs لقاعدة البيانات بالكامل
       } else {
-        alert(res.error || 'فشل حفظ التحديثات');
+        setError(res.error || 'فشل حفظ التحديثات');
       }
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'حدث خطأ أثناء الحفظ');
+      setError(err instanceof Error ? err.message : 'حدث خطأ أثناء الحفظ');
     } finally {
       setIsMatching(false);
     }
@@ -219,27 +200,192 @@ export default function OrderTracking() {
     setTimeout(() => setSuccessMsg(null), 4500);
   };
 
-  // ── الفلترة الموضعية للبحث السريع ──
-  const filteredOrders = orders;
+  // ── العرض المحفوظ: الفرز والكثافة ومقاس الصفحة ──
+  const { view, setView } = useSavedViews('order-tracking', {
+    sortKey: 'invoice_date',
+    sortDirection: 'desc',
+    pageSize: 25,
+    density: 'comfortable',
+  });
 
-  // ── Pagination ──
-  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / ROWS_PER_PAGE));
-  const pagedOrders = filteredOrders.slice((page - 1) * ROWS_PER_PAGE, page * ROWS_PER_PAGE);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+  const [bulkStatus, setBulkStatus] = useState<string>(ORDER_STATUS_LABELS.confirmed);
+  const [isBulkBusy, setIsBulkBusy] = useState(false);
+  // آخر تحديث جماعي، للتراجع الكامل عنه
+  const [lastBulk, setLastBulk] = useState<Array<{ invoiceId: number; status: string }> | null>(null);
 
-  // ── إحصائيات سريعة للطلبات المعروضة ──
-  const handleRefresh = useCallback(async () => {
-    fetchOrders();
-    fetchDbStats();
-  }, [fetchOrders, fetchDbStats]);
+  // ── الفرز في الذاكرة فوق النتائج المجلوبة ──
+  const sortedOrders = React.useMemo(() => {
+    const rows = [...orders];
+    if (!view.sortKey) return rows;
+    const direction = view.sortDirection === 'asc' ? 1 : -1;
+    rows.sort((a, b) => {
+      const left = a[view.sortKey as string];
+      const right = b[view.sortKey as string];
+      if (left == null) return 1;
+      if (right == null) return -1;
+      if (typeof left === 'number' && typeof right === 'number') return (left - right) * direction;
+      return String(left).localeCompare(String(right), 'ar') * direction;
+    });
+    return rows;
+  }, [orders, view.sortKey, view.sortDirection]);
 
-  // ── إحصائيات سريعة للطلبات المعروضة ──
-  const stats = {
-    total: filteredOrders.length,
-    delivered: filteredOrders.filter(o => o.status === 'تم التسليم' || o.status === 'تسليم ناجح').length,
-    shipping: filteredOrders.filter(o => o.status === 'تم الشحن' || o.status === 'قيد التوصيل' || o.status === 'تم الاستلام في المخزن' || o.status === 'استبدال او استلام طرد').length,
-    pending: filteredOrders.filter(o => o.status === 'قيد الانتظار' || o.status === 'مؤكدة' || o.status === 'طلب بيك أب').length,
-    returned: filteredOrders.filter(o => o.status === 'مرتجعة' || o.status === 'تم الارتجاع للراسل').length,
+  const totalPages = Math.max(1, Math.ceil(sortedOrders.length / view.pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const pagedOrders = sortedOrders.slice(
+    (currentPage - 1) * view.pageSize,
+    currentPage * view.pageSize,
+  );
+
+  // ── عدادات الحالات، وهي نفسها فلاتر ──
+  const statusCounts = React.useMemo(() => {
+    const counts: Record<string, number> = { all: sortedOrders.length };
+    for (const [key] of CANONICAL_STATUSES) counts[key] = 0;
+    for (const order of sortedOrders) {
+      const normalized = normalizeOrderStatus(order.status);
+      if (normalized) counts[normalized] += 1;
+    }
+    return counts;
+  }, [sortedOrders]);
+
+  // ── تحديث جماعي مع إمكانية تراجع كاملة ──
+  const handleBulkStatusChange = async () => {
+    const ids = selectedKeys.map(Number).filter((id) => Number.isFinite(id));
+    if (ids.length === 0) return;
+    const previous = orders
+      .filter((order) => ids.includes(order.invoice_id))
+      .map((order) => ({ invoiceId: order.invoice_id as number, status: order.status as string }));
+    setIsBulkBusy(true);
+    try {
+      const res = await window.electronAPI.shipping.updateStatuses(
+        ids.map((invoiceId) => ({ invoiceId, status: bulkStatus })),
+      );
+      if (res.success) {
+        setLastBulk(previous);
+        setSelectedKeys([]);
+        showSuccess(`تم تحديث ${ids.length} طلب إلى «${bulkStatus}». يمكنك التراجع من نفس الشريط.`);
+        fetchOrders();
+      } else {
+        setError(res.error || 'فشل التحديث الجماعي');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'حدث خطأ أثناء التحديث الجماعي');
+    } finally {
+      setIsBulkBusy(false);
+    }
   };
+
+  const handleUndoBulk = async () => {
+    if (!lastBulk || lastBulk.length === 0) return;
+    setIsBulkBusy(true);
+    try {
+      const res = await window.electronAPI.shipping.updateStatuses(lastBulk);
+      if (res.success) {
+        showSuccess(`تم التراجع عن تحديث ${lastBulk.length} طلب وإعادتها لحالاتها السابقة.`);
+        setLastBulk(null);
+        fetchOrders();
+      } else {
+        setError(res.error || 'فشل التراجع');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'حدث خطأ أثناء التراجع');
+    } finally {
+      setIsBulkBusy(false);
+    }
+  };
+
+  // ── أعمدة الجدول ──
+  const orderColumns: DataTableColumn<any>[] = React.useMemo(
+    () => [
+      {
+        key: 'invoice_id',
+        header: 'رقم الطلب',
+        sortable: true,
+        sticky: true,
+        width: '7rem',
+        render: (order) => <span className="font-bold text-[color:var(--text-heading)]">#{order.invoice_id}</span>,
+      },
+      {
+        key: 'customer_name',
+        header: 'اسم العميل',
+        sortable: true,
+        render: (order) => <span className="font-semibold">{order.customer_name || '—'}</span>,
+      },
+      {
+        key: 'customer_phone',
+        header: 'رقم الهاتف',
+        sortable: false,
+        render: (order) => (
+          <span dir="ltr" className="font-medium text-[color:var(--text-secondary)]">
+            {order.customer_phone || '—'}
+          </span>
+        ),
+      },
+      {
+        key: 'customer_address',
+        header: 'العنوان',
+        sortable: false,
+        render: (order) => (
+          <span className="block max-w-[18rem] truncate" title={order.customer_address || ''}>
+            {order.customer_address || '—'}
+          </span>
+        ),
+      },
+      {
+        key: 'invoice_date',
+        header: 'التاريخ',
+        sortable: true,
+        render: (order) =>
+          order.invoice_date
+            ? new Date(order.invoice_date).toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })
+            : '—',
+      },
+      {
+        key: 'final_total',
+        header: 'المبلغ الكلي',
+        sortable: true,
+        align: 'end',
+        render: (order) => (
+          <span className="font-bold text-[color:var(--primary)]">
+            {Number(order.final_total || 0).toLocaleString('en-US')} ج.م
+          </span>
+        ),
+      },
+      {
+        key: 'status',
+        header: 'الحالة',
+        align: 'center',
+        render: (order) =>
+          updatingIds[order.invoice_id] ? (
+            <Loader2 className="mx-auto h-4 w-4 animate-spin text-[color:var(--primary)]" aria-label="جارٍ الحفظ" />
+          ) : (
+            <select
+              aria-label={`حالة الفاتورة ${order.invoice_id}`}
+              value={order.status || ORDER_STATUS_LABELS.review}
+              onChange={(event) => handleUpdateSingleStatus(order.invoice_id, event.target.value)}
+              className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${statusChipClass(order.status)}`}
+            >
+              {CANONICAL_STATUSES.map(([, label]) => (
+                <option key={label} value={label} className="bg-[color:var(--bg-card)] text-[color:var(--text-heading)]">
+                  {label}
+                </option>
+              ))}
+              {order.status && !normalizeOrderStatus(order.status) && (
+                <option value={order.status} className="bg-[color:var(--bg-card)] text-[color:var(--text-heading)]">
+                  {order.status} (غير معرّف)
+                </option>
+              )}
+            </select>
+          ),
+      },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [updatingIds],
+  );
 
   return (
     <div className="p-8 max-w-7xl mx-auto space-y-6 pb-16" dir="rtl">
@@ -289,28 +435,41 @@ export default function OrderTracking() {
         </div>
       )}
 
-      {/* 3. بطاقات الإحصائيات */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div className="glass p-4 rounded-2xl border border-[color:var(--border-subtle)]/40">
-          <span className="text-xs text-[color:var(--text-secondary)] font-bold block">إجمالي الطلبات</span>
-          <span className="text-xl font-black text-[color:var(--text-heading)] mt-1 block">{dbStats.total}</span>
-        </div>
-        <div className="glass p-4 rounded-2xl border border-[color:var(--border-subtle)]/40">
-          <span className="text-xs text-emerald-400 font-bold block">تسليم ناجح / تم التسليم</span>
-          <span className="text-xl font-black text-emerald-400 mt-1 block">{dbStats.delivered}</span>
-        </div>
-        <div className="glass p-4 rounded-2xl border border-[color:var(--border-subtle)]/40">
-          <span className="text-xs text-blue-400 font-bold block">تم الشحن / قيد التوصيل</span>
-          <span className="text-xl font-black text-blue-400 mt-1 block">{dbStats.shipping}</span>
-        </div>
-        <div className="glass p-4 rounded-2xl border border-[color:var(--border-subtle)]/40">
-          <span className="text-xs text-indigo-400 font-bold block">انتظار وتأكيد</span>
-          <span className="text-xl font-black text-indigo-400 mt-1 block">{dbStats.pending}</span>
-        </div>
-        <div className="glass p-4 rounded-2xl border border-[color:var(--border-subtle)]/40 col-span-2 md:col-span-1">
-          <span className="text-xs text-pink-400 font-bold block">مرتجعة / ارتجاع</span>
-          <span className="text-xl font-black text-pink-400 mt-1 block">{dbStats.returned}</span>
-        </div>
+      {/* 3. عدادات الحالات — كل عداد فلتر بذاته */}
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="تصفية سريعة حسب الحالة">
+        <button
+          type="button"
+          onClick={() => { setSelectedStatus('الكل'); setPage(1); }}
+          aria-pressed={selectedStatus === 'الكل'}
+          className={`flex items-baseline gap-2 rounded-2xl border px-4 py-2 transition-colors ${
+            selectedStatus === 'الكل'
+              ? 'border-[color:var(--primary)] bg-[color:var(--primary-light)]'
+              : 'border-[color:var(--border-subtle)] bg-[color:var(--bg-card)] hover:border-[color:var(--border-strong)]'
+          }`}
+        >
+          <span className="text-xs font-bold text-[color:var(--text-muted)]">إجمالي الطلبات</span>
+          <span className="text-lg font-black text-[color:var(--text-heading)]">{statusCounts.all}</span>
+        </button>
+
+        {CANONICAL_STATUSES.map(([key, label]) => {
+          const active = selectedStatus === label;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => { setSelectedStatus(active ? 'الكل' : label); setPage(1); }}
+              aria-pressed={active}
+              className={`flex items-baseline gap-2 rounded-2xl border px-4 py-2 transition-colors ${
+                active
+                  ? 'border-[color:var(--primary)] bg-[color:var(--primary-light)]'
+                  : 'border-[color:var(--border-subtle)] bg-[color:var(--bg-card)] hover:border-[color:var(--border-strong)]'
+              }`}
+            >
+              <span className={`text-xs font-bold ${statusChipClass(label)} rounded-full border px-2 py-0.5`}>{label}</span>
+              <span className="text-lg font-black text-[color:var(--text-heading)]">{statusCounts[key] ?? 0}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* 4. شريط البحث والفلترة */}
@@ -338,8 +497,11 @@ export default function OrderTracking() {
               className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)] rounded-2xl px-4 py-2.5 text-xs text-[color:var(--text-heading)] focus:outline-none focus:border-indigo-500 transition-colors"
             >
               <option value="الكل">كل الحالات</option>
-              {ALL_STATUSES.map(st => (
-                <option key={st} value={st}>{st}</option>
+              {CANONICAL_STATUSES.map(([, label]) => (
+                <option key={label} value={label}>{label}</option>
+              ))}
+              {UNMAPPED_LEGACY.map((status) => (
+                <option key={status} value={status}>{status} (غير معرّف)</option>
               ))}
             </select>
           </div>
@@ -381,100 +543,76 @@ export default function OrderTracking() {
       </div>
 
       {/* 5. جدول الطلبات */}
-      <div className="glass rounded-3xl border border-[color:var(--border-subtle)]/40 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-end border-collapse">
-            <thead>
-              <tr className="border-b border-[color:var(--border-subtle)]/60 bg-[color:var(--bg-app)]/20 text-xs text-[color:var(--text-secondary)] font-bold">
-                <th className="py-4 px-6">رقم الطلب</th>
-                <th className="py-4 px-4">اسم العميل</th>
-                <th className="py-4 px-4">رقم الهاتف</th>
-                <th className="py-4 px-4">العنوان</th>
-                <th className="py-4 px-4">التاريخ</th>
-                <th className="py-4 px-4">المبلغ الكلي</th>
-                <th className="py-4 px-6 text-center">الحالة</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/30 text-xs text-[color:var(--text-secondary)]">
-              {pagedOrders.map(order => (
-                <tr key={order.invoice_id} className="hover:bg-[color:var(--bg-card)]/10 transition-colors">
-                  <td className="py-3.5 px-6 font-bold text-[color:var(--text-heading)]">#{order.invoice_id}</td>
-                  <td className="py-3.5 px-4 font-semibold">{order.customer_name}</td>
-                  <td className="py-3.5 px-4 font-medium text-[color:var(--text-secondary)]">{order.customer_phone}</td>
-                  <td className="py-3.5 px-4 max-w-xs truncate" title={order.customer_address}>
-                    {order.customer_address || '—'}
-                  </td>
-                  <td className="py-3.5 px-4 text-[color:var(--text-secondary)]">
-                    {new Date(order.invoice_date).toLocaleDateString('ar-EG', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    })}
-                  </td>
-                  <td className="py-3.5 px-4 font-bold text-indigo-300">
-                    {order.final_total} ج.م
-                  </td>
-                  <td className="py-3.5 px-6 text-center">
-                    {updatingIds[order.invoice_id] ? (
-                      <Loader2 className="w-4 h-4 animate-spin mx-auto text-indigo-400" />
-                    ) : (
-                      <select
-                        aria-label={`حالة الفاتورة ${order.invoice_id}`}
-                        value={order.status || 'قيد الانتظار'}
-                        onChange={e => handleUpdateSingleStatus(order.invoice_id, e.target.value)}
-                        className={`text-xs font-bold px-2.5 py-1 rounded-full border focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] cursor-pointer transition-colors ${
-                          STATUS_BADGE_STYLES[order.status] || 'bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] border-[color:var(--border-subtle)]'
-                        }`}
-                      >
-                        {ALL_STATUSES.map(st => (
-                          <option key={st} value={st} className="bg-[color:var(--bg-card)] text-[color:var(--text-heading)]">
-                            {st}
-                          </option>
-                        ))}
-                      </select>
-                    )}
-                  </td>
-                </tr>
-              ))}
-              {pagedOrders.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="py-12 text-center text-[color:var(--text-muted)]">
-                    <div className="flex flex-col items-center gap-2">
-                      <Package className="w-8 h-8 text-[color:var(--text-muted)]" />
-                      <span>لا توجد طلبات مطابقة للفلاتر المحددة</span>
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+      {lastBulk && lastBulk.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[color:var(--accent)]/40 bg-[color:var(--accent-light)] px-4 py-3">
+          <span className="text-xs font-bold text-[color:var(--text-heading)]">
+            آخر تحديث جماعي شمل {lastBulk.length} طلب.
+          </span>
+          <Button size="sm" variant="secondary" onClick={handleUndoBulk} isLoading={isBulkBusy}>
+            تراجع عن التحديث الجماعي
+          </Button>
         </div>
+      )}
 
-        {/* أزرار التنقل بين الصفحات */}
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-[color:var(--border-subtle)]/40 px-6 py-4 bg-[color:var(--bg-app)]/10">
-            <span className="text-xs text-[color:var(--text-muted)]">
-              الصفحة {page} من {totalPages} (إجمالي {filteredOrders.length} طلب)
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setPage(p => Math.max(1, p - 1))}
-                disabled={page === 1}
-                className="p-1.5 rounded-lg border border-[color:var(--border-subtle)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)] disabled:opacity-40 transition-colors"
+      {selectedKeys.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[color:var(--primary)]/40 bg-[color:var(--primary-light)] px-4 py-3">
+          <span className="text-xs font-bold text-[color:var(--text-heading)]">
+            تم تحديد {selectedKeys.length} طلب
+          </span>
+          <div className="flex items-center gap-2">
+            <label className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)]">
+              الحالة الجديدة
+              <select
+                value={bulkStatus}
+                onChange={(event) => setBulkStatus(event.target.value)}
+                className="rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--bg-card)] px-2 py-1 text-xs font-bold text-[color:var(--text-heading)]"
               >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
-                className="p-1.5 rounded-lg border border-[color:var(--border-subtle)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)] disabled:opacity-40 transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-            </div>
+                {CANONICAL_STATUSES.map(([, label]) => (
+                  <option key={label} value={label}>{label}</option>
+                ))}
+              </select>
+            </label>
+            <Button size="sm" onClick={handleBulkStatusChange} isLoading={isBulkBusy}>
+              تطبيق على المحدد
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => setSelectedKeys([])}>
+              إلغاء التحديد
+            </Button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      <DataTable
+        caption="طلبات الشحن ومتابعتها"
+        columns={orderColumns}
+        rows={pagedOrders}
+        rowKey={(order) => String(order.invoice_id)}
+        totalCount={sortedOrders.length}
+        page={currentPage}
+        pageSize={view.pageSize}
+        onPageChange={setPage}
+        onPageSizeChange={(size) => setView({ ...view, pageSize: size })}
+        sort={view.sortKey ? { key: view.sortKey, direction: view.sortDirection } : null}
+        onSortChange={(next) =>
+          setView({
+            ...view,
+            sortKey: next?.key ?? null,
+            sortDirection: next?.direction ?? 'desc',
+          })
+        }
+        density={view.density}
+        onDensityChange={(density) => setView({ ...view, density })}
+        selectable
+        selectedKeys={selectedKeys}
+        onSelectionChange={setSelectedKeys}
+        isLoading={isLoading}
+        emptyState={
+          <div className="flex flex-col items-center gap-2 px-4 py-12 text-center text-sm text-[color:var(--text-muted)]">
+            <Package className="h-8 w-8" aria-hidden="true" />
+            <span>لا توجد طلبات مطابقة للفلاتر المحددة</span>
+          </div>
+        }
+      />
 
       {/* 6. نافذة مطابقة ملف شركة الشحن (Match Excel Modal) */}
       {showMatchModal && (
@@ -577,7 +715,7 @@ export default function OrderTracking() {
                           <td className="py-3 px-4 text-[color:var(--text-secondary)]">{row.excelStatus}</td>
                           <td className="py-3 px-4">
                             {exists ? (
-                              <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${STATUS_BADGE_STYLES[row.crmStatus!]}`}>
+                              <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${statusChipClass(row.crmStatus)}`}>
                                 {row.crmStatus}
                               </span>
                             ) : (
@@ -589,7 +727,7 @@ export default function OrderTracking() {
                           </td>
                           <td className="py-3 px-6 text-center">
                             {exists ? (
-                              <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${STATUS_BADGE_STYLES[row.proposedStatus] || 'bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] border-[color:var(--border-subtle)]'}`}>
+                              <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${statusChipClass(row.proposedStatus)}`}>
                                 {row.proposedStatus}
                               </span>
                             ) : (
