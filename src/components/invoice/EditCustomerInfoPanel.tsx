@@ -60,7 +60,7 @@ export default function EditCustomerInfoPanel() {
             type="checkbox"
             checked={state.syncCustomerProfile}
             onChange={(e) => toggleSyncProfile(e.target.checked)}
-            className="mt-0.5 accent-indigo-650"
+            className="mt-0.5 accent-indigo-600"
           />
           <span className="text-blue-300 text-xs flex items-center gap-1.5 leading-relaxed">
             <RefreshCw className="w-3.5 h-3.5 shrink-0 text-blue-400" />

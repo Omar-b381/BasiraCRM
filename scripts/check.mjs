@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process';
 const steps = [
   ['npm', ['run', 'typecheck']],
+  ['npm', ['run', 'lint:colors']],
   ['npm', ['test']],
   ['npx', ['vite', 'build']],
 ];

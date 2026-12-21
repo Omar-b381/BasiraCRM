@@ -301,7 +301,7 @@ export default function Settings() {
         </div>
         <div className="flex items-center gap-4">
           {saveStatus === 'saving' && (
-            <span className="text-amber-450 text-xs font-medium flex items-center gap-1.5 bg-amber-950/20 border border-amber-500/15 px-3 py-1.5 rounded-lg">
+            <span className="text-amber-400 text-xs font-medium flex items-center gap-1.5 bg-amber-950/20 border border-amber-500/15 px-3 py-1.5 rounded-lg">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               جاري الحفظ التلقائي...
             </span>

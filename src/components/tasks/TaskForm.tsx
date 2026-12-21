@@ -371,7 +371,7 @@ export default function TaskForm({
               id="enableReminder"
               checked={enableReminder}
               onChange={(e) => setEnableReminder(e.target.checked)}
-              className="w-4 h-4 rounded text-indigo-650 bg-[color:var(--bg-card)] border-[color:var(--border-subtle)] focus:ring-indigo-500"
+              className="w-4 h-4 rounded text-indigo-600 bg-[color:var(--bg-card)] border-[color:var(--border-subtle)] focus:ring-indigo-500"
             />
             <label htmlFor="enableReminder" className="text-xs font-bold text-[color:var(--text-secondary)] cursor-pointer">
               تفعيل منبه التذكير التلقائي (Desktop Notification)

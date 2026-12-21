@@ -276,7 +276,7 @@ export default function EditableItemsTable() {
         <h3 className="text-[color:var(--text-heading)] font-semibold text-sm">بنود الفاتورة</h3>
         <button
           onClick={addNewItem}
-          className="flex items-center gap-1.5 bg-indigo-600 hover:bg-[color:var(--primary)] text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg shadow-indigo-650/15 transition-all"
+          className="flex items-center gap-1.5 bg-indigo-600 hover:bg-[color:var(--primary)] text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg shadow-indigo-600/15 transition-all"
         >
           <Plus className="w-4 h-4" />
           إضافة صنف

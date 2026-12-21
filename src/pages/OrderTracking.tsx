@@ -33,7 +33,7 @@ const STATUS_BADGE_STYLES: Record<string, string> = {
   'قيد التوصيل': 'bg-blue-500/10 text-blue-400 border-blue-500/20 font-bold',
   'تم الاستلام في المخزن': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20 font-bold',
   'طلب بيك أب': 'bg-amber-500/10 text-amber-400 border-amber-500/20 font-bold',
-  'تم الارتجاع للراسل': 'bg-red-500/10 text-red-450 border-red-500/20 font-bold',
+  'تم الارتجاع للراسل': 'bg-red-500/10 text-red-400 border-red-500/20 font-bold',
   'استبدال او استلام طرد': 'bg-purple-500/10 text-purple-400 border-purple-500/20 font-bold',
 };
 

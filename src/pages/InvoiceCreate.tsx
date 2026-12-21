@@ -356,7 +356,7 @@ export default function InvoiceCreate() {
               <button
                 disabled={!isExistingInvoice}
                 onClick={() => setEditingInvoiceId(savedInvoiceId)}
-                className="w-full flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-550 text-white py-2.5 px-4 rounded-xl text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-amber-600/5 mt-2"
+                className="w-full flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-500 text-white py-2.5 px-4 rounded-xl text-sm font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-amber-600/5 mt-2"
               >
                 <Pencil className="w-4 h-4" />
                 تعديل الفاتورة المحفوظة

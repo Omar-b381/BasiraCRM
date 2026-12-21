@@ -244,9 +244,9 @@ export default function CustomerDataPanel({
                   onClick={() => setUrgency(lvl)}
                   className={`text-[8px] font-extrabold px-2 py-0.5 rounded-md border uppercase transition-all ${
                     urgency === lvl
-                      ? lvl === 'high' ? 'bg-red-955/40 text-red-400 border-red-500/30' :
-                        lvl === 'medium' ? 'bg-amber-955/40 text-amber-400 border-amber-500/30' :
-                        'bg-emerald-955/40 text-emerald-400 border-emerald-500/30'
+                      ? lvl === 'high' ? 'bg-red-950/40 text-red-400 border-red-500/30' :
+                        lvl === 'medium' ? 'bg-amber-950/40 text-amber-400 border-amber-500/30' :
+                        'bg-emerald-950/40 text-emerald-400 border-emerald-500/30'
                       : 'bg-[color:var(--bg-card)]/20 border-[color:var(--border-subtle)] text-[color:var(--text-muted)]'
                   }`}
                 >
