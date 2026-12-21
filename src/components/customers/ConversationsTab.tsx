@@ -58,7 +58,7 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
       <div className="flex items-center justify-between bg-[#0a071e]/5 p-4 rounded-3xl border border-white/5">
         <div>
           <h4 className="text-xs font-bold text-white">آخر 15 رسالة متبادلة</h4>
-          <p className="text-[9px] text-gray-500 font-semibold mt-0.5">معاينة سريعة لسجل رسائل الواتساب مع العميل</p>
+          <p className="text-[9px] text-[color:var(--text-heading)]0 font-semibold mt-0.5">معاينة سريعة لسجل رسائل الواتساب مع العميل</p>
         </div>
 
         <button
@@ -82,7 +82,7 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
         {/* Chat header */}
         <div className="bg-[#101d25] px-5 py-3 border-b border-white/5 flex items-center justify-between text-end">
           <div>
-            <p className="text-xs font-bold text-gray-900 leading-tight">{customerName}</p>
+            <p className="text-xs font-bold text-[color:var(--text-heading)] leading-tight">{customerName}</p>
             <span className="text-[9px] text-emerald-400 font-bold block mt-0.5">{phone}</span>
           </div>
         </div>
@@ -92,14 +92,14 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
           {isLoading ? (
             <div className="my-auto text-center space-y-2">
               <Loader2 className="w-8 h-8 text-orange-500 animate-spin mx-auto" />
-              <p className="text-xs text-gray-400 font-bold">جاري تحميل الرسائل...</p>
+              <p className="text-xs text-[color:var(--text-secondary)] font-bold">جاري تحميل الرسائل...</p>
             </div>
           ) : error ? (
             <p className="my-auto text-xs text-rose-400 text-center font-bold">⚠️ {error}</p>
           ) : messages.length === 0 ? (
             <div className="my-auto text-center space-y-2">
-              <MessageSquare className="w-8 h-8 text-gray-600 mx-auto" />
-              <p className="text-xs text-gray-400 font-bold">لا يوجد رسائل تواصل مسجلة مع هذا العميل.</p>
+              <MessageSquare className="w-8 h-8 text-[color:var(--text-muted)] mx-auto" />
+              <p className="text-xs text-[color:var(--text-secondary)] font-bold">لا يوجد رسائل تواصل مسجلة مع هذا العميل.</p>
             </div>
           ) : (
             <div className="space-y-3 overflow-y-auto pe-1">
@@ -116,8 +116,8 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
                     key={msg.id || idx} 
                     className={`flex flex-col max-w-[80%] p-3 rounded-2xl relative shadow-md leading-relaxed text-xs text-end animate-fade-in border ${
                       isOutbound 
-                        ? 'self-start bg-[#005c4b] text-gray-900 rounded-tr-none border-emerald-600/20' 
-                        : 'self-end bg-[#202c33] text-gray-900 rounded-tl-none border-white/5'
+                        ? 'self-start bg-[#005c4b] text-[color:var(--text-heading)] rounded-tr-none border-emerald-600/20' 
+                        : 'self-end bg-[#202c33] text-[color:var(--text-heading)] rounded-tl-none border-white/5'
                     }`}
                   >
                     {/* Bubble Tail */}
@@ -135,12 +135,12 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
                     />
 
                     {/* Content */}
-                    <div className="whitespace-pre-line text-gray-900 font-medium break-words">
+                    <div className="whitespace-pre-line text-[color:var(--text-heading)] font-medium break-words">
                       {msg.body}
                     </div>
 
                     {/* Timestamp */}
-                    <div className="flex items-center justify-end gap-1 mt-1 text-[8px] text-gray-700/60 font-bold">
+                    <div className="flex items-center justify-end gap-1 mt-1 text-[8px] text-[color:var(--text-secondary)]/60 font-bold">
                       <span>{timeStr}</span>
                       {isOutbound && <CheckCheck className="w-3 h-3 text-sky-400" />}
                     </div>

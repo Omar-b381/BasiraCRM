@@ -10,7 +10,7 @@ interface RFMDetailTabProps {
 export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
   if (!rfmScore) {
     return (
-      <div className="py-12 text-center text-gray-500 text-xs font-semibold" dir="rtl">
+      <div className="py-12 text-center text-[color:var(--text-heading)]0 text-xs font-semibold" dir="rtl">
         ⚠️ لا يوجد تحليل RFM متوفر حالياً لهذا العميل. يرجى تفعيل التحليل السلوكي للعملاء.
       </div>
     );
@@ -74,18 +74,18 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
       <div className="lg:col-span-7 space-y-6">
         <section className="rounded-3xl p-6 space-y-6 bg-[#0b082c] border border-white/5 shadow-lg">
           <div className="border-b border-white/5 pb-3">
-            <h4 className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-[color:var(--text-heading)] flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-orange-500" />
               مؤشرات سلوك الشراء (درجة 1-5)
             </h4>
-            <p className="text-xs text-gray-700 mt-0.5 font-semibold">درجة العميل النسبية مقارنة بكافة العملاء المسجلين في النظام</p>
+            <p className="text-xs text-[color:var(--text-secondary)] mt-0.5 font-semibold">درجة العميل النسبية مقارنة بكافة العملاء المسجلين في النظام</p>
           </div>
 
           <div className="space-y-6">
             {dimensions.map((dim, idx) => (
               <div key={idx} className="space-y-2">
                 <div className="flex justify-between items-center text-xs font-bold">
-                  <span className="text-gray-900">{dim.label}</span>
+                  <span className="text-[color:var(--text-heading)]">{dim.label}</span>
                   <span className="text-orange-400">{dim.score} / 5</span>
                 </div>
                 
@@ -101,7 +101,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
                   ))}
                 </div>
                 
-                <p className="text-xs text-gray-700 font-semibold">{dim.desc}</p>
+                <p className="text-xs text-[color:var(--text-secondary)] font-semibold">{dim.desc}</p>
               </div>
             ))}
           </div>
@@ -115,7 +115,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
             <div className="absolute top-0 start-0 w-32 h-32 bg-orange-500/5 rounded-full blur-2xl pointer-events-none"></div>
 
             <div className="border-b border-white/5 pb-3">
-              <h4 className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-[color:var(--text-heading)] flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-orange-500" />
                 تصنيف الفئة التسويقية
               </h4>
@@ -123,7 +123,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
 
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-gray-700">الفئة الحالية:</span>
+                <span className="text-xs text-[color:var(--text-secondary)]">الفئة الحالية:</span>
                 <span 
                   className="px-3 py-1 rounded-full text-xs font-bold"
                   style={{
@@ -136,8 +136,8 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
               </div>
 
               <div className="space-y-1">
-                <span className="text-xs text-gray-700 font-bold block">الوصف السلوكي:</span>
-                <p className="text-xs text-gray-800 font-semibold leading-relaxed">
+                <span className="text-xs text-[color:var(--text-secondary)] font-bold block">الوصف السلوكي:</span>
+                <p className="text-xs text-[color:var(--text-secondary)] font-semibold leading-relaxed">
                   {segmentInfo.description}
                 </p>
               </div>
@@ -147,7 +147,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                   التوصية التسويقية المقترحة:
                 </span>
-                <p className="text-xs text-gray-800 font-bold leading-relaxed mt-0.5">
+                <p className="text-xs text-[color:var(--text-secondary)] font-bold leading-relaxed mt-0.5">
                   {segmentInfo.recommendedAction}
                 </p>
               </div>

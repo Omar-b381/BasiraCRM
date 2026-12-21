@@ -232,7 +232,7 @@ export default function Campaigns() {
             <h1 className="text-xl font-bold text-white">مدير الحملات التسويقية الذكي</h1>
             <Megaphone className="w-5.5 h-5.5 text-orange-500" />
           </div>
-          <p className="text-gray-400 mt-1 text-xs font-semibold">
+          <p className="text-[color:var(--text-secondary)] mt-1 text-xs font-semibold">
             أطلق حملات واتساب جماعية مخصصة ومجدولة لعملائك لزيادة المبيعات وإعادة التنشيط
           </p>
         </div>
@@ -244,7 +244,7 @@ export default function Campaigns() {
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'build'
                 ? 'text-white bg-orange-600'
-                : 'text-gray-700 hover:text-gray-900'
+                : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)]'
             }`}
             style={activeTab === 'build' ? { boxShadow: '0 4px 16px rgba(14,122,95,0.30)' } : {}}
           >
@@ -260,7 +260,7 @@ export default function Campaigns() {
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'history'
                 ? 'text-white bg-orange-600'
-                : 'text-gray-700 hover:text-gray-900'
+                : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)]'
             }`}
             style={activeTab === 'history' ? { boxShadow: '0 4px 16px rgba(14,122,95,0.30)' } : {}}
           >
@@ -298,7 +298,7 @@ export default function Campaigns() {
       {isAnalyzing ? (
         <div className="py-24 text-center space-y-4">
           <Loader2 className="w-10 h-10 text-orange-500 animate-spin mx-auto" />
-          <p className="text-xs text-gray-400 font-bold">جاري تحميل وتحليل شرائح RFM للعملاء...</p>
+          <p className="text-xs text-[color:var(--text-secondary)] font-bold">جاري تحميل وتحليل شرائح RFM للعملاء...</p>
         </div>
       ) : (
         <div className="transition-all duration-300">

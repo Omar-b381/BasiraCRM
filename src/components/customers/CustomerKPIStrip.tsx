@@ -72,8 +72,8 @@ export default function CustomerKPIStrip({ profile }: CustomerKPIStripProps) {
             style={{ boxShadow: `0 4px 20px ${kpi.glowColor}` }}
           >
             <div className="space-y-1.5 text-end">
-              <p className="text-xs font-bold text-gray-400">{kpi.title}</p>
-              <h3 className="text-base font-extrabold text-gray-50 leading-none">{kpi.value}</h3>
+              <p className="text-xs font-bold text-[color:var(--text-secondary)]">{kpi.title}</p>
+              <h3 className="text-base font-extrabold text-[color:var(--text-heading)] leading-none">{kpi.value}</h3>
             </div>
             
             <div 

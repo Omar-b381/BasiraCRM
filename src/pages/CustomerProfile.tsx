@@ -81,7 +81,7 @@ export default function CustomerProfile() {
     return (
       <div className="py-32 text-center space-y-4" dir="rtl">
         <Loader2 className="w-10 h-10 text-orange-500 animate-spin mx-auto" />
-        <p className="text-xs text-gray-400 font-bold">جاري تحميل بروفايل العميل وحساب الإحصائيات السلوكية 360°...</p>
+        <p className="text-xs text-[color:var(--text-secondary)] font-bold">جاري تحميل بروفايل العميل وحساب الإحصائيات السلوكية 360°...</p>
       </div>
     );
   }
@@ -94,11 +94,11 @@ export default function CustomerProfile() {
         </div>
         <div className="space-y-1">
           <h3 className="text-sm font-bold text-white">حدث خطأ أثناء تحميل البيانات</h3>
-          <p className="text-xs text-gray-400 font-semibold">{error || 'العميل المحدد غير موجود في قاعدة البيانات.'}</p>
+          <p className="text-xs text-[color:var(--text-secondary)] font-semibold">{error || 'العميل المحدد غير موجود في قاعدة البيانات.'}</p>
         </div>
         <button
           onClick={() => navigate('/contacts')}
-          className="px-5 py-2.5 bg-white/5 border border-white/5 hover:border-orange-500/25 text-gray-400 hover:text-orange-400 text-xs font-bold rounded-xl transition-all"
+          className="px-5 py-2.5 bg-white/5 border border-white/5 hover:border-orange-500/25 text-[color:var(--text-secondary)] hover:text-orange-400 text-xs font-bold rounded-xl transition-all"
         >
           العودة لجهات الاتصال
         </button>
@@ -120,7 +120,7 @@ export default function CustomerProfile() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white rounded-xl transition-all border border-white/5 flex items-center justify-center shrink-0"
+            className="p-2 bg-white/5 hover:bg-white/10 text-[color:var(--text-secondary)] hover:text-white rounded-xl transition-all border border-white/5 flex items-center justify-center shrink-0"
             title="العودة للخلف"
           >
             <ArrowRight className="w-4 h-4" />
@@ -129,7 +129,7 @@ export default function CustomerProfile() {
             <h1 className="text-xl font-bold text-white flex items-center gap-2">
               بروفايل العميل الموحد 360°
             </h1>
-            <p className="text-gray-400 mt-1 text-xs font-semibold">
+            <p className="text-[color:var(--text-secondary)] mt-1 text-xs font-semibold">
               شاشة موحدة تستعرض الملف التعريفي والتحليلي الكامل للعميل
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function CustomerProfile() {
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                   isActive
                     ? 'text-white bg-orange-600'
-                    : 'text-gray-700 hover:text-gray-900'
+                    : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)]'
                 }`}
                 style={isActive ? { boxShadow: '0 4px 16px rgba(14,122,95,0.30)' } : {}}
               >

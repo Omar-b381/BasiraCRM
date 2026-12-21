@@ -19,7 +19,7 @@ export default function CampaignHistoryTable({
     return (
       <div className="py-20 text-center space-y-4">
         <Loader2 className="w-8 h-8 text-orange-500 animate-spin mx-auto" />
-        <p className="text-xs text-gray-400 font-semibold">جاري تحميل سجل الحملات السابقة...</p>
+        <p className="text-xs text-[color:var(--text-secondary)] font-semibold">جاري تحميل سجل الحملات السابقة...</p>
       </div>
     );
   }
@@ -28,11 +28,11 @@ export default function CampaignHistoryTable({
     return (
       <div className="py-16 text-center space-y-4 border border-white/5 rounded-3xl bg-[#0a071e]/15">
         <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mx-auto">
-          <Sparkles className="w-6 h-6 text-gray-500" />
+          <Sparkles className="w-6 h-6 text-[color:var(--text-heading)]0" />
         </div>
         <div>
           <p className="text-sm font-bold text-white">لا توجد حملات تسويقية مسجلة</p>
-          <p className="text-xs text-gray-400 font-semibold mt-1">ابدأ بإنشاء حملتك التسويقية الأولى واستهداف عملائك الآن.</p>
+          <p className="text-xs text-[color:var(--text-secondary)] font-semibold mt-1">ابدأ بإنشاء حملتك التسويقية الأولى واستهداف عملائك الآن.</p>
         </div>
       </div>
     );
@@ -70,7 +70,7 @@ export default function CampaignHistoryTable({
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gray-500/10 text-gray-400 border border-gray-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[color:var(--border-strong)]/10 text-[color:var(--text-secondary)] border border-[color:var(--border-strong)]/20">
             مسودة
           </span>
         );
@@ -82,12 +82,12 @@ export default function CampaignHistoryTable({
       <table className="w-full text-end border-collapse">
         <thead>
           <tr className="border-b border-white/5 bg-white/[0.02]">
-            <th className="px-6 py-4 text-xs font-bold text-gray-400">الحملة والتاريخ</th>
-            <th className="px-6 py-4 text-xs font-bold text-gray-400">الشريحة المستهدفة</th>
-            <th className="px-6 py-4 text-xs font-bold text-gray-400">حالة الإرسال</th>
-            <th className="px-6 py-4 text-xs font-bold text-gray-400">إحصائيات النجاح</th>
-            <th className="px-6 py-4 text-xs font-bold text-gray-400">معدل التسليم</th>
-            <th className="px-6 py-4 text-xs font-bold text-gray-400 text-start">الخيارات</th>
+            <th className="px-6 py-4 text-xs font-bold text-[color:var(--text-secondary)]">الحملة والتاريخ</th>
+            <th className="px-6 py-4 text-xs font-bold text-[color:var(--text-secondary)]">الشريحة المستهدفة</th>
+            <th className="px-6 py-4 text-xs font-bold text-[color:var(--text-secondary)]">حالة الإرسال</th>
+            <th className="px-6 py-4 text-xs font-bold text-[color:var(--text-secondary)]">إحصائيات النجاح</th>
+            <th className="px-6 py-4 text-xs font-bold text-[color:var(--text-secondary)]">معدل التسليم</th>
+            <th className="px-6 py-4 text-xs font-bold text-[color:var(--text-secondary)] text-start">الخيارات</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-white/5">
@@ -103,7 +103,7 @@ export default function CampaignHistoryTable({
                 <td className="px-6 py-4">
                   <div>
                     <p className="text-xs font-bold text-white">{camp.name}</p>
-                    <span className="text-xs text-gray-500 font-semibold block mt-1">
+                    <span className="text-xs text-[color:var(--text-heading)]0 font-semibold block mt-1">
                       {new Date(camp.created_at).toLocaleString('ar-EG', {
                         dateStyle: 'medium',
                         timeStyle: 'short'
@@ -124,7 +124,7 @@ export default function CampaignHistoryTable({
                       {segmentInfo.nameAr}
                     </span>
                   ) : (
-                    <span className="text-xs text-gray-400 font-semibold">{camp.target_segment}</span>
+                    <span className="text-xs text-[color:var(--text-secondary)] font-semibold">{camp.target_segment}</span>
                   )}
                 </td>
 
@@ -144,10 +144,10 @@ export default function CampaignHistoryTable({
                   <div className="flex items-center gap-3">
                     <div className="text-end">
                       <p className="text-xs text-emerald-400 font-bold">
-                        {camp.sent_count || 0} <span className="text-[9px] text-gray-500 font-semibold">ناجحة</span>
+                        {camp.sent_count || 0} <span className="text-[9px] text-[color:var(--text-heading)]0 font-semibold">ناجحة</span>
                       </p>
                       <p className="text-xs text-rose-400 font-bold mt-0.5">
-                        {camp.failed_count || 0} <span className="text-[9px] text-gray-500 font-semibold">فشلت</span>
+                        {camp.failed_count || 0} <span className="text-[9px] text-[color:var(--text-heading)]0 font-semibold">فشلت</span>
                       </p>
                     </div>
                   </div>
@@ -171,7 +171,7 @@ export default function CampaignHistoryTable({
                 <td className="px-6 py-4 text-start">
                   <button
                     onClick={() => onViewDetails(camp)}
-                    className="p-2 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 flex items-center justify-center gap-1.5 text-xs font-bold group-hover:border-orange-500/20"
+                    className="p-2 bg-white/5 hover:bg-orange-500/10 text-[color:var(--text-secondary)] hover:text-orange-400 rounded-xl transition-all border border-white/5 flex items-center justify-center gap-1.5 text-xs font-bold group-hover:border-orange-500/20"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     عرض التفاصيل

@@ -49,7 +49,7 @@ export default function CampaignDetailDrawer({
               تفاصيل الحملة
             </span>
             <h3 className="text-sm font-bold text-white mt-2 leading-tight">{campaign.name}</h3>
-            <p className="text-xs text-gray-400 font-semibold mt-1 flex items-center gap-1">
+            <p className="text-xs text-[color:var(--text-secondary)] font-semibold mt-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               أُطلقت في: {new Date(campaign.created_at).toLocaleString('ar-EG')}
             </p>
@@ -57,7 +57,7 @@ export default function CampaignDetailDrawer({
           
           <button 
             onClick={onClose}
-            className="p-2 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white rounded-xl transition-all border border-white/5"
+            className="p-2 bg-white/5 hover:bg-white/10 text-[color:var(--text-secondary)] hover:text-white rounded-xl transition-all border border-white/5"
           >
             <X className="w-4 h-4" />
           </button>
@@ -68,7 +68,7 @@ export default function CampaignDetailDrawer({
           {/* Metadata Cards */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-[#0b072c] border border-white/5 p-4 rounded-2xl">
-              <p className="text-xs font-bold text-gray-500">الشريحة المستهدفة</p>
+              <p className="text-xs font-bold text-[color:var(--text-heading)]0">الشريحة المستهدفة</p>
               {segmentInfo ? (
                 <p className="text-xs font-bold mt-1" style={{ color: segmentInfo.color }}>
                   {segmentInfo.nameAr}
@@ -79,7 +79,7 @@ export default function CampaignDetailDrawer({
             </div>
 
             <div className="bg-[#0b072c] border border-white/5 p-4 rounded-2xl">
-              <p className="text-xs font-bold text-gray-500">النجاح الإجمالي</p>
+              <p className="text-xs font-bold text-[color:var(--text-heading)]0">النجاح الإجمالي</p>
               <p className="text-xs font-bold text-emerald-400 mt-1">
                 {campaign.sent_count || 0} / {(campaign.sent_count || 0) + (campaign.failed_count || 0)} ناجح
               </p>
@@ -89,11 +89,11 @@ export default function CampaignDetailDrawer({
           {/* Template Content Preview */}
           <div className="bg-[#0b141a] border border-white/5 rounded-2xl p-4 space-y-2 relative overflow-hidden">
             <div className="absolute top-0 end-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none"></div>
-            <div className="flex items-center gap-2 text-xs text-gray-400 font-bold border-b border-white/5 pb-2">
+            <div className="flex items-center gap-2 text-xs text-[color:var(--text-secondary)] font-bold border-b border-white/5 pb-2">
               <MessageSquare className="w-4 h-4 text-emerald-500" />
               محتوى الرسالة المرسلة
             </div>
-            <p className="text-xs text-gray-300 whitespace-pre-wrap leading-relaxed font-semibold pt-1">
+            <p className="text-xs text-[color:var(--text-secondary)] whitespace-pre-wrap leading-relaxed font-semibold pt-1">
               {campaign.template_content || 'لا يوجد محتوى رسالة'}
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function CampaignDetailDrawer({
               
               {/* Search Bar */}
               <div className="relative w-48">
-                <Search className="w-3.5 h-3.5 absolute start-3 top-2.5 text-gray-500" />
+                <Search className="w-3.5 h-3.5 absolute start-3 top-2.5 text-[color:var(--text-heading)]0" />
                 <input
                   type="text"
                   placeholder="ابحث بالاسم أو الهاتف..."
@@ -119,10 +119,10 @@ export default function CampaignDetailDrawer({
             {isLoadingLogs ? (
               <div className="py-10 text-center space-y-2">
                 <RefreshCw className="w-6 h-6 text-orange-500 animate-spin mx-auto" />
-                <p className="text-xs text-gray-400 font-semibold">جاري تحميل سجلات الإرسال التفصيلية...</p>
+                <p className="text-xs text-[color:var(--text-secondary)] font-semibold">جاري تحميل سجلات الإرسال التفصيلية...</p>
               </div>
             ) : filteredLogs.length === 0 ? (
-              <p className="text-xs text-gray-400 text-center py-8 font-semibold">
+              <p className="text-xs text-[color:var(--text-secondary)] text-center py-8 font-semibold">
                 {searchTerm ? 'لم يتم العثور على نتائج تطابق البحث' : 'لا يوجد سجلات تسليم لهذه الحملة (قد تكون أرسلت قبل ترقية الجدول)'}
               </p>
             ) : (
@@ -139,8 +139,8 @@ export default function CampaignDetailDrawer({
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-xs font-bold text-white">{customer.name || 'عميل غير معروف'}</p>
-                          <p className="text-xs text-gray-400 mt-0.5 flex items-center gap-1 font-semibold">
-                            <Smartphone className="w-3 h-3 text-gray-500" />
+                          <p className="text-xs text-[color:var(--text-secondary)] mt-0.5 flex items-center gap-1 font-semibold">
+                            <Smartphone className="w-3 h-3 text-[color:var(--text-heading)]0" />
                             {customer.phone || 'بدون هاتف'}
                           </p>
                         </div>
@@ -167,7 +167,7 @@ export default function CampaignDetailDrawer({
                         </p>
                       )}
 
-                      <div className="flex justify-between items-center text-[9px] text-gray-500 font-semibold mt-1 pt-1 border-t border-white/5">
+                      <div className="flex justify-between items-center text-[9px] text-[color:var(--text-heading)]0 font-semibold mt-1 pt-1 border-t border-white/5">
                         <span>قناة الإرسال: {log.whatsapp_providers?.name || 'الافتراضية'}</span>
                         <span>{new Date(log.sent_at).toLocaleTimeString('ar-EG')}</span>
                       </div>

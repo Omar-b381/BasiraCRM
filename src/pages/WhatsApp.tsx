@@ -371,13 +371,13 @@ export default function WhatsApp() {
           quickReplies={quickReplies}
         />
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center text-center text-gray-500 space-y-4">
+        <div className="flex-1 flex flex-col items-center justify-center text-center text-[color:var(--text-muted)] space-y-4">
           <div className="w-16 h-16 rounded-3xl bg-indigo-600/10 flex items-center justify-center border border-indigo-500/20 text-indigo-400">
             <MessageCircle className="w-8 h-8" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-white">منصة محادثات واتساب</h3>
-            <p className="text-xs text-gray-500 font-semibold max-w-xs leading-relaxed">اختر أحد العملاء من القائمة الجانبية لبدء المحادثة ومتابعة الفواتير وحالة الإرسال</p>
+            <h3 className="text-sm font-bold text-[color:var(--text-heading)]">منصة محادثات واتساب</h3>
+            <p className="text-xs text-[color:var(--text-muted)] font-semibold max-w-xs leading-relaxed">اختر أحد العملاء من القائمة الجانبية لبدء المحادثة ومتابعة الفواتير وحالة الإرسال</p>
           </div>
         </div>
       )}
@@ -453,26 +453,26 @@ export default function WhatsApp() {
               {RFM_SEGMENTS_CONFIG[activeCustomerSegment]?.whatsappTemplate ? (
                 <div
                   onClick={() => handleSelectTemplate(RFM_SEGMENTS_CONFIG[activeCustomerSegment].whatsappTemplate!)}
-                  className="p-4 bg-amber-950/20 border border-amber-500/10 hover:border-amber-400/30 rounded-2xl cursor-pointer hover:bg-amber-950/30 transition-all text-xs text-end leading-relaxed"
+                  className="p-4 bg-[#FBF3E4]/20 border border-amber-500/10 hover:border-amber-400/30 rounded-2xl cursor-pointer hover:bg-[#FBF3E4]/30 transition-all text-xs text-end leading-relaxed"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs text-amber-500 font-bold bg-amber-900/10 px-2 py-0.5 rounded-full">تنشيط تلقائي</span>
                   </div>
-                  <p className="text-gray-200 font-semibold">{
+                  <p className="text-[color:var(--text-heading)] font-semibold">{
                     RFM_SEGMENTS_CONFIG[activeCustomerSegment].whatsappTemplate!
                       .replace(/{name}/g, activeConversation.contactName || '')
                       .replace(/{days}/g, '30')
                   }</p>
                 </div>
               ) : (
-                <p className="text-xs text-gray-500">لا يتوفر قالب خاص بهذه الشريحة</p>
+                <p className="text-xs text-[color:var(--text-muted)]">لا يتوفر قالب خاص بهذه الشريحة</p>
               )}
             </div>
           )}
 
           {/* القسم 2: القوالب العامة من قاعدة البيانات */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-gray-300 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold text-[color:var(--text-secondary)] flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-indigo-400" />
               القوالب العامة بقاعدة البيانات
             </h4>
@@ -487,15 +487,15 @@ export default function WhatsApp() {
                   <div
                     key={template.id}
                     onClick={() => handleSelectTemplate(template.content)}
-                    className="p-4 bg-gray-900/30 border border-gray-800 hover:border-indigo-500/40 rounded-2xl cursor-pointer hover:bg-indigo-600/5 transition-all text-xs text-end leading-relaxed"
+                    className="p-4 bg-[color:var(--bg-card)]/30 border border-[color:var(--border-subtle)] hover:border-indigo-500/40 rounded-2xl cursor-pointer hover:bg-indigo-600/5 transition-all text-xs text-end leading-relaxed"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-white text-xs">{template.name}</span>
-                      <span className="text-[9px] text-indigo-400 font-bold bg-indigo-950/40 px-2.5 py-0.5 rounded-full">
+                      <span className="font-bold text-[color:var(--text-heading)] text-xs">{template.name}</span>
+                      <span className="text-[9px] text-indigo-400 font-bold bg-[#E8EDF7]/40 px-2.5 py-0.5 rounded-full">
                         {template.category === 'order_confirm' ? 'تأكيد طلب' : 'متابعة'}
                       </span>
                     </div>
-                    <p className="text-gray-300 font-semibold">{
+                    <p className="text-[color:var(--text-secondary)] font-semibold">{
                       template.content
                         .replace(/{{name}}/g, activeConversation?.contactName || 'العميل')
                         .replace(/{{order_id}}/g, '1084')
@@ -504,7 +504,7 @@ export default function WhatsApp() {
                   </div>
                 ))}
                 {dbTemplates.length === 0 && (
-                  <p className="text-center text-gray-500 text-xs py-4">لا توجد قوالب مخزنة في قاعدة البيانات</p>
+                  <p className="text-center text-[color:var(--text-muted)] text-xs py-4">لا توجد قوالب مخزنة في قاعدة البيانات</p>
                 )}
               </div>
             )}
@@ -526,8 +526,8 @@ export default function WhatsApp() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-xs text-gray-300 leading-relaxed text-end">
-            هل أنت متأكد من رغبتك في حذف المحادثة مع <span className="text-white font-bold">"{conversationToDelete?.contactName}"</span>؟
+          <p className="text-xs text-[color:var(--text-secondary)] leading-relaxed text-end">
+            هل أنت متأكد من رغبتك في حذف المحادثة مع <span className="text-[color:var(--text-heading)] font-bold">"{conversationToDelete?.contactName}"</span>؟
             <br />
             <span className="text-red-400 font-semibold text-xs mt-2 block">
               ⚠️ تحذير: سيتم حذف كافة الرسائل والبيانات المرتبطة بهذه المحادثة نهائياً من قاعدة البيانات ولا يمكن التراجع عن هذا الإجراء.

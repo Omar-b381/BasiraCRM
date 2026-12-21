@@ -118,11 +118,11 @@ export default function CampaignBuilder({
         {/* Basic Campaign Info */}
         <section className="glass rounded-3xl p-6 space-y-5">
           <div className="border-b border-white/5 pb-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[color:var(--text-heading)] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-orange-500" />
               إعدادات الحملة الأساسية
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">أدخل تفاصيل حملتك التسويقية والجمهور المستهدف</p>
+            <p className="text-xs text-[color:var(--text-secondary)] mt-0.5">أدخل تفاصيل حملتك التسويقية والجمهور المستهدف</p>
           </div>
 
           <div className="space-y-4">
@@ -136,11 +136,11 @@ export default function CampaignBuilder({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-400 mb-1.5">شريحة العملاء المستهدفة</label>
+                <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">شريحة العملاء المستهدفة</label>
                 <select
                   value={selectedSegment}
                   onChange={(e) => setSelectedSegment(e.target.value as RFMSegment)}
-                  className="w-full bg-gray-900/50 border border-gray-800 text-xs text-gray-100 focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
+                  className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-xs text-[color:var(--text-heading)] focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
                 >
                   {Object.entries(RFM_SEGMENTS_CONFIG).map(([key, value]) => (
                     <option key={key} value={key} style={{ color: 'var(--bg-sidebar)' }}>
@@ -151,11 +151,11 @@ export default function CampaignBuilder({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-400 mb-1.5">قناة الإرسال (واتساب)</label>
+                <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">قناة الإرسال (واتساب)</label>
                 <select
                   value={selectedProviderId || ''}
                   onChange={(e) => setSelectedProviderId(Number(e.target.value) || null)}
-                  className="w-full bg-gray-900/50 border border-gray-800 text-xs text-gray-100 focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
+                  className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-xs text-[color:var(--text-heading)] focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
                 >
                   {providers.map((p) => (
                     <option key={p.id} value={p.id} style={{ color: 'var(--bg-sidebar)' }}>
@@ -174,16 +174,16 @@ export default function CampaignBuilder({
         {/* Message Formatting */}
         <section className="glass rounded-3xl p-6 space-y-4">
           <div className="border-b border-white/5 pb-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[color:var(--text-heading)] flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-orange-500" />
               محتوى الرسالة والتخصيص
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">قم بصياغة نص الرسالة واستعمال المتغيرات الديناميكية</p>
+            <p className="text-xs text-[color:var(--text-secondary)] mt-0.5">قم بصياغة نص الرسالة واستعمال المتغيرات الديناميكية</p>
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs text-gray-400 font-bold ms-1">إدراج متغير:</span>
+              <span className="text-xs text-[color:var(--text-secondary)] font-bold ms-1">إدراج متغير:</span>
               <button
                 type="button"
                 onClick={() => insertVariable('{name}')}
@@ -200,10 +200,10 @@ export default function CampaignBuilder({
                 placeholder="اكتب رسالتك التسويقية هنا..."
                 value={template}
                 onChange={(e) => setTemplate(e.target.value)}
-                className="w-full bg-gray-900/50 border border-gray-800 text-xs text-gray-100 focus:outline-none focus:ring-1 focus:ring-orange-500 p-4 rounded-2xl leading-relaxed resize-none font-medium"
+                className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-xs text-[color:var(--text-heading)] focus:outline-none focus:ring-1 focus:ring-orange-500 p-4 rounded-2xl leading-relaxed resize-none font-medium"
                 required
               />
-              <span className="text-[9px] text-gray-500 block mt-1 leading-relaxed">
+              <span className="text-[9px] text-[color:var(--text-muted)] block mt-1 leading-relaxed">
                 * سيتم تلقائياً تصفية رقم العميل وصيغته لإرسالها بالشكل الصحيح برمجياً.
               </span>
             </div>
@@ -213,16 +213,16 @@ export default function CampaignBuilder({
         {/* Scheduling Options */}
         <section className="glass rounded-3xl p-6 space-y-5">
           <div className="border-b border-white/5 pb-3">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[color:var(--text-heading)] flex items-center gap-2">
               <Calendar className="w-4 h-4 text-orange-500" />
               وقت الإطلاق والجدولة
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">اختر ما إذا كنت ترغب في إطلاق الحملة الآن أو جدولتها لوقت لاحق</p>
+            <p className="text-xs text-[color:var(--text-secondary)] mt-0.5">اختر ما إذا كنت ترغب في إطلاق الحملة الآن أو جدولتها لوقت لاحق</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col gap-2.5">
-              <label className="flex items-center gap-2 text-xs font-bold text-gray-100 cursor-pointer bg-gray-900/5 p-3.5 rounded-2xl border border-gray-800 hover:border-orange-500/30 transition-all">
+              <label className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)] cursor-pointer bg-[color:var(--bg-card)]/5 p-3.5 rounded-2xl border border-[color:var(--border-subtle)] hover:border-orange-500/30 transition-all">
                 <input
                   type="radio"
                   name="sendMode"
@@ -233,7 +233,7 @@ export default function CampaignBuilder({
                 <span>إطلاق الحملة فوراً الآن</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-gray-100 cursor-pointer bg-gray-900/5 p-3.5 rounded-2xl border border-gray-800 hover:border-orange-500/30 transition-all">
+              <label className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)] cursor-pointer bg-[color:var(--bg-card)]/5 p-3.5 rounded-2xl border border-[color:var(--border-subtle)] hover:border-orange-500/30 transition-all">
                 <input
                   type="radio"
                   name="sendMode"
@@ -247,13 +247,13 @@ export default function CampaignBuilder({
 
             {sendMode === 'schedule' && (
               <div className="animate-fade-in">
-                <label className="block text-xs font-semibold text-gray-400 mb-1.5">تاريخ ووقت الإرسال المجدول</label>
+                <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">تاريخ ووقت الإرسال المجدول</label>
                 <input
                   type="datetime-local"
                   required
                   value={scheduledAt}
                   onChange={(e) => setScheduledAt(e.target.value)}
-                  className="w-full bg-gray-900/50 border border-gray-800 text-xs text-gray-100 focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
+                  className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-xs text-[color:var(--text-heading)] focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
                   min={new Date().toISOString().substring(0, 16)}
                 />
               </div>
@@ -268,8 +268,8 @@ export default function CampaignBuilder({
               <Users className="w-5 h-5 text-orange-400" />
             </div>
             <div>
-              <p className="text-xs font-bold text-white">المستلمون في الشريحة</p>
-              <p className="text-xs text-gray-400 font-semibold">{targetedContacts.length} عملاء سيصلهم العرض</p>
+              <p className="text-xs font-bold text-[color:var(--text-heading)]">المستلمون في الشريحة</p>
+              <p className="text-xs text-[color:var(--text-secondary)] font-semibold">{targetedContacts.length} عملاء سيصلهم العرض</p>
             </div>
           </div>
 
@@ -277,7 +277,7 @@ export default function CampaignBuilder({
             type="submit"
             isLoading={isLoading}
             disabled={targetedContacts.length === 0 || providers.length === 0}
-            className="px-8 py-3 rounded-2xl text-white font-bold"
+            className="px-8 py-3 rounded-2xl text-[color:var(--text-heading)] font-bold"
             style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(14,122,95,0.30)' }}
             icon={<Send className="w-4 h-4 rotate-180" />}
           >
@@ -294,10 +294,10 @@ export default function CampaignBuilder({
 
         {/* Selected Segment Info Summary */}
         <div className="glass border border-white/5 rounded-3xl p-5 space-y-3 flex-1">
-          <h4 className="text-xs font-bold text-white border-b border-white/5 pb-2">تفاصيل الشريحة والعملاء</h4>
+          <h4 className="text-xs font-bold text-[color:var(--text-heading)] border-b border-white/5 pb-2">تفاصيل الشريحة والعملاء</h4>
           
           <div className="flex justify-between items-center text-xs">
-            <span className="text-gray-400 font-medium">اسم الشريحة:</span>
+            <span className="text-[color:var(--text-secondary)] font-medium">اسم الشريحة:</span>
             <span 
               className="px-2.5 py-1 rounded-full text-xs font-bold" 
               style={{
@@ -310,24 +310,24 @@ export default function CampaignBuilder({
           </div>
 
           <div className="flex justify-between items-start text-xs leading-relaxed">
-            <span className="text-gray-400 font-medium shrink-0">التوصية التسويقية:</span>
-            <span className="text-gray-300 font-semibold text-start max-w-[70%]">
+            <span className="text-[color:var(--text-secondary)] font-medium shrink-0">التوصية التسويقية:</span>
+            <span className="text-[color:var(--text-secondary)] font-semibold text-start max-w-[70%]">
               {RFM_SEGMENTS_CONFIG[selectedSegment]?.recommendedAction}
             </span>
           </div>
 
           {targetedContacts.length > 0 ? (
             <div className="pt-2 border-t border-white/5">
-              <p className="text-xs text-gray-400 font-bold mb-2">عينة من العملاء في هذه الشريحة ({targetedContacts.length}):</p>
+              <p className="text-xs text-[color:var(--text-secondary)] font-bold mb-2">عينة من العملاء في هذه الشريحة ({targetedContacts.length}):</p>
               <div className="space-y-1.5 max-h-[140px] overflow-y-auto pe-1">
                 {targetedContacts.slice(0, 5).map((contact, idx) => (
-                  <div key={contact.id || idx} className="flex justify-between items-center text-xs bg-gray-850/50 p-2 rounded-xl border border-gray-800/40">
-                    <span className="text-white font-bold">{contact.name}</span>
-                    <span className="text-gray-400 font-semibold">{contact.phone}</span>
+                  <div key={contact.id || idx} className="flex justify-between items-center text-xs bg-[color:var(--bg-sunken)]/50 p-2 rounded-xl border border-[color:var(--border-subtle)]/40">
+                    <span className="text-[color:var(--text-heading)] font-bold">{contact.name}</span>
+                    <span className="text-[color:var(--text-secondary)] font-semibold">{contact.phone}</span>
                   </div>
                 ))}
                 {targetedContacts.length > 5 && (
-                  <div className="text-center text-[9px] text-gray-500 font-medium pt-1">
+                  <div className="text-center text-[9px] text-[color:var(--text-muted)] font-medium pt-1">
                     + وآخرين ({targetedContacts.length - 5} عميل إضافي)
                   </div>
                 )}

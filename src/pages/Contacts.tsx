@@ -29,8 +29,8 @@ export default function Contacts() {
       {/* الهيدر وبحث */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-white">إدارة جهات الاتصال والعملاء</h1>
-          <p className="text-gray-400 mt-1 text-xs font-semibold">استعراض وتفقد سجلات العملاء المسجلين، فواتير الشراء وعناوين الشحن</p>
+          <h1 className="text-xl font-bold text-[color:var(--text-heading)]">إدارة جهات الاتصال والعملاء</h1>
+          <p className="text-[color:var(--text-secondary)] mt-1 text-xs font-semibold">استعراض وتفقد سجلات العملاء المسجلين، فواتير الشراء وعناوين الشحن</p>
         </div>
 
         {/* شريط البحث */}
@@ -41,19 +41,19 @@ export default function Contacts() {
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pe-10"
           />
-          <Search className="w-4 h-4 text-gray-500 absolute start-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[color:var(--text-muted)] absolute start-3.5 top-1/2 -translate-y-1/2" />
         </div>
       </div>
 
       {/* جدول العملاء */}
       <div className="glass rounded-3xl overflow-hidden">
         {isLoading && contacts.length === 0 ? (
-          <div className="py-20 text-center text-gray-500 text-xs font-semibold">جارٍ تحميل بيانات العملاء...</div>
+          <div className="py-20 text-center text-[color:var(--text-muted)] text-xs font-semibold">جارٍ تحميل بيانات العملاء...</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-end border-collapse">
               <thead>
-                <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold bg-gray-900/10">
+                <tr className="border-b border-[color:var(--border-subtle)]/60 text-xs text-[color:var(--text-secondary)] font-semibold bg-[color:var(--bg-card)]/10">
                   <th className="py-4 pe-6">العميل</th>
                   <th className="py-4">رقم الهاتف الأساسى</th>
                   <th className="py-4">رقم الهاتف الاحتياطى</th>
@@ -62,16 +62,16 @@ export default function Contacts() {
                   <th className="py-4 ps-6 text-center">تفاصيل</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
+              <tbody className="divide-y divide-gray-800/40 text-xs text-[color:var(--text-secondary)]">
                 {contacts.map((c) => (
-                  <tr key={c.id} className="hover:bg-gray-900/10 transition-all">
-                    <td className="py-4 pe-6 font-bold text-white">
+                  <tr key={c.id} className="hover:bg-[color:var(--bg-card)]/10 transition-all">
+                    <td className="py-4 pe-6 font-bold text-[color:var(--text-heading)]">
                       {c.name}
                     </td>
-                    <td className="py-4 font-semibold text-gray-200">{c.phone}</td>
-                    <td className="py-4 text-gray-400">{c.customer_phone_2 || '-'}</td>
-                    <td className="py-4 text-gray-400 max-w-xs truncate">{c.address || '-'}</td>
-                    <td className="py-4 text-gray-500">
+                    <td className="py-4 font-semibold text-[color:var(--text-heading)]">{c.phone}</td>
+                    <td className="py-4 text-[color:var(--text-secondary)]">{c.customer_phone_2 || '-'}</td>
+                    <td className="py-4 text-[color:var(--text-secondary)] max-w-xs truncate">{c.address || '-'}</td>
+                    <td className="py-4 text-[color:var(--text-muted)]">
                       {new Date(c.createdAt).toLocaleDateString('ar-EG')}
                     </td>
                     <td className="py-4 ps-6 text-center">
@@ -87,7 +87,7 @@ export default function Contacts() {
                 ))}
                 {contacts.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-gray-500">
+                    <td colSpan={6} className="py-12 text-center text-[color:var(--text-muted)]">
                       لا يوجد أي عملاء يطابقون بحثك
                     </td>
                   </tr>

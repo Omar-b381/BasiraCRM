@@ -53,7 +53,7 @@ export default function CampaignPreview({
           backgroundImage: `radial-gradient(circle at 10% 20%, rgba(18, 140, 126, 0.05) 0%, transparent 90%), radial-gradient(circle at 90% 80%, rgba(14, 122, 95, 0.03) 0%, transparent 90%)`
         }}
       >
-        <div className="self-center bg-[#182229] border border-white/5 text-gray-400 text-[9px] px-2.5 py-1 rounded-md mb-4 text-center font-medium max-w-[80%] shadow-sm">
+        <div className="self-center bg-[#182229] border border-white/5 text-[color:var(--text-secondary)] text-[9px] px-2.5 py-1 rounded-md mb-4 text-center font-medium max-w-[80%] shadow-sm">
           🔒 الرسائل مشفرة تماماً بين الطرفين.
         </div>
 
@@ -85,7 +85,7 @@ export default function CampaignPreview({
 
       {/* Footer Mock */}
       <div className="bg-[#101d25] px-4 py-3 flex items-center gap-2 border-t border-white/5">
-        <div className="flex-1 bg-[#2a3942] rounded-full px-4 py-1.5 text-xs text-gray-400 text-end font-medium">
+        <div className="flex-1 bg-[#2a3942] rounded-full px-4 py-1.5 text-xs text-[color:var(--text-secondary)] text-end font-medium">
           اكتب رسالة...
         </div>
         <div className="w-7 h-7 rounded-full bg-[#00a884] flex items-center justify-center shadow-lg text-white">

@@ -95,11 +95,11 @@ export default function Onboarding() {
               boxShadow: '0 8px 24px rgba(14,122,95,0.35)',
             }}
           >
-            <Database className="w-8 h-8 text-white" />
+            <Database className="w-8 h-8 text-[color:var(--text-heading)]" />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-white">إعداد الاتصال السحابي لأول مرة</h1>
-            <p className="text-xs text-gray-400 mt-1 font-medium">
+            <h1 className="text-2xl font-black text-[color:var(--text-heading)]">إعداد الاتصال السحابي لأول مرة</h1>
+            <p className="text-xs text-[color:var(--text-secondary)] mt-1 font-medium">
               مرحباً بك في بصيرة CRM. يرجى تهيئة وربط نظامك بمشروع Supabase الخاص بشركتك للبدء.
             </p>
           </div>
@@ -107,14 +107,14 @@ export default function Onboarding() {
 
         {/* Status Alerts */}
         {error && (
-          <div className="bg-red-950/40 border border-red-500/20 text-red-400 p-4 rounded-2xl flex items-start gap-3 text-xs font-semibold">
+          <div className="bg-[#F7E3E1]/40 border border-red-500/20 text-red-400 p-4 rounded-2xl flex items-start gap-3 text-xs font-semibold">
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <span className="leading-relaxed">{error}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="bg-emerald-950/40 border border-emerald-500/20 text-emerald-400 p-4 rounded-2xl flex items-center gap-3 text-xs font-bold animate-pulse">
+          <div className="bg-[#DDEFE7]/40 border border-emerald-500/20 text-emerald-400 p-4 rounded-2xl flex items-center gap-3 text-xs font-bold animate-pulse">
             <CheckCircle2 className="w-5 h-5 shrink-0" />
             <span>{successMsg}</span>
           </div>
@@ -123,31 +123,31 @@ export default function Onboarding() {
         {/* Form */}
         <form onSubmit={handleSetup} className="space-y-5">
           <div className="space-y-1">
-            <label className="text-xs text-gray-400 font-bold block mb-1">رابط مشروع Supabase (Project URL)</label>
+            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">رابط مشروع Supabase (Project URL)</label>
             <div className="relative">
               <input
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://xxxxxx.supabase.co"
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pe-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                className="w-full bg-[color:var(--bg-app)]/50 border border-[color:var(--border-subtle)] text-[color:var(--text-heading)] rounded-2xl px-4 py-3.5 pe-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold"
                 disabled={isLoading}
               />
-              <Wifi className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Wifi className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[color:var(--text-secondary)]" />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs text-gray-400 font-bold block mb-1">مفتاح الاتصال العام (Anon Key)</label>
+            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">مفتاح الاتصال العام (Anon Key)</label>
             <div className="relative">
               <textarea
                 value={anonKey}
                 onChange={(e) => setAnonKey(e.target.value)}
                 placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX..."
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3 pe-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold h-24 resize-none"
+                className="w-full bg-[color:var(--bg-app)]/50 border border-[color:var(--border-subtle)] text-[color:var(--text-heading)] rounded-2xl px-4 py-3 pe-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold h-24 resize-none"
                 disabled={isLoading}
               />
-              <Key className="absolute start-4 top-5 w-5 h-5 text-gray-400" />
+              <Key className="absolute start-4 top-5 w-5 h-5 text-[color:var(--text-secondary)]" />
             </div>
           </div>
 
@@ -173,8 +173,8 @@ export default function Onboarding() {
         </form>
 
         {/* Guidelines / Help */}
-        <div className="bg-slate-950/30 border border-slate-800/40 rounded-2xl p-4 text-xs text-gray-450 leading-relaxed space-y-2">
-          <p className="font-bold text-white">💡 إعداد نظام شركتك:</p>
+        <div className="bg-[color:var(--bg-app)]/30 border border-[color:var(--border-subtle)]/40 rounded-2xl p-4 text-xs text-[color:var(--text-secondary)] leading-relaxed space-y-2">
+          <p className="font-bold text-[color:var(--text-heading)]">💡 إعداد نظام شركتك:</p>
           <ol className="list-decimal list-inside space-y-1 font-medium">
             <li>مسؤول النظام بيجهّز قاعدة بيانات شركتك وينشئ الجداول والحسابات قبل التسليم.</li>
             <li>هتستلم رابط المشروع والمفتاح العام فقط — الصقهم بالأعلى واضغط فحص الاتصال.</li>

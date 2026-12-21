@@ -116,13 +116,13 @@ export default function TopBar() {
         <div className="relative">
           <button
             onClick={() => setShowNotifDropdown(!showNotifDropdown)}
-            className="flex items-center justify-center w-10 h-10 rounded-xl hover:bg-gray-100/5 transition-all relative"
+            className="flex items-center justify-center w-10 h-10 rounded-xl hover:bg-[color:var(--bg-sunken)]/5 transition-all relative"
             style={{ backgroundColor: '#F4F6F7', border: '1px solid #E3D9C6' }}
           >
-            <Bell className="w-5 h-5 text-gray-500" />
+            <Bell className="w-5 h-5 text-[color:var(--text-muted)]" />
             {activeAlerts.length > 0 && (
               <span 
-                className="absolute -top-1 -start-1 w-5 h-5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center animate-pulse" 
+                className="absolute -top-1 -start-1 w-5 h-5 rounded-full bg-[#B02A25] text-[color:var(--text-heading)] text-[9px] font-bold flex items-center justify-center animate-pulse" 
                 style={{ color: '#FFFFFF', backgroundColor: '#EF4444' }}
               >
                 {activeAlerts.length}
@@ -132,43 +132,43 @@ export default function TopBar() {
 
           {/* Dropdown الإشعارات */}
           {showNotifDropdown && (
-            <div className="absolute end-0 mt-2 w-80 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 animate-fadeIn" style={{ direction: 'rtl' }}>
-              <div className="px-4 py-3 border-b border-gray-800/60 bg-gray-950/40 flex items-center justify-between">
-                <span className="text-xs font-bold text-white">تذكيرات عاجلة ومتابعات ({activeAlerts.length})</span>
+            <div className="absolute end-0 mt-2 w-80 bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl shadow-2xl overflow-hidden z-50 animate-fadeIn" style={{ direction: 'rtl' }}>
+              <div className="px-4 py-3 border-b border-[color:var(--border-subtle)]/60 bg-[color:var(--bg-app)]/40 flex items-center justify-between">
+                <span className="text-xs font-bold text-[color:var(--text-heading)]">تذكيرات عاجلة ومتابعات ({activeAlerts.length})</span>
                 {activeAlerts.length > 0 && (
-                  <span className="text-[9px] font-semibold text-red-400 bg-red-950/30 px-2 py-0.5 rounded-full">تنبيه نشط</span>
+                  <span className="text-[9px] font-semibold text-red-400 bg-[#F7E3E1]/30 px-2 py-0.5 rounded-full">تنبيه نشط</span>
                 )}
               </div>
 
               <div className="max-h-60 overflow-y-auto divide-y divide-gray-850/30">
                 {activeAlerts.length === 0 ? (
-                  <div className="px-4 py-6 text-center text-gray-500 text-xs font-semibold">
+                  <div className="px-4 py-6 text-center text-[color:var(--text-muted)] text-xs font-semibold">
                     لا توجد تنبيهات أو مهام عاجلة حالياً 🌸
                   </div>
                 ) : (
                   activeAlerts.map(task => (
-                    <div key={task.id} className="p-3.5 hover:bg-indigo-650/5 transition-all text-end flex flex-col gap-1.5">
+                    <div key={task.id} className="p-3.5 hover:bg-[color:var(--primary)]/5 transition-all text-end flex flex-col gap-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
-                          task.priority === 'عاجلة' ? 'bg-red-950/40 text-red-400 border border-red-500/10' : 'bg-amber-950/40 text-amber-400 border border-amber-500/10'
+                          task.priority === 'عاجلة' ? 'bg-[#F7E3E1]/40 text-red-400 border border-red-500/10' : 'bg-[#FBF3E4]/40 text-amber-400 border border-amber-500/10'
                         }`}>
                           {task.priority === 'عاجلة' ? 'عاجلة' : 'متأخرة'}
                         </span>
                         {task.due_date && (
-                          <span className="text-[9px] text-gray-500 font-medium">
+                          <span className="text-[9px] text-[color:var(--text-muted)] font-medium">
                             {new Date(task.due_date).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' })}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs font-bold text-white line-clamp-1">{task.title}</p>
+                      <p className="text-xs font-bold text-[color:var(--text-heading)] line-clamp-1">{task.title}</p>
                       {task.customerName && (
-                        <p className="text-xs text-gray-400 font-semibold">العميل: {task.customerName}</p>
+                        <p className="text-xs text-[color:var(--text-secondary)] font-semibold">العميل: {task.customerName}</p>
                       )}
                     </div>
                   ))
                 )}
               </div>
-              <div className="px-4 py-2 bg-gray-950/40 text-center border-t border-gray-800/60">
+              <div className="px-4 py-2 bg-[color:var(--bg-app)]/40 text-center border-t border-[color:var(--border-subtle)]/60">
                 <a href="#/tasks" onClick={() => setShowNotifDropdown(false)} className="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-all block">
                   عرض كل المهام والجدول الزمني ←
                 </a>

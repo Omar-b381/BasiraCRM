@@ -77,7 +77,7 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
         {/* Identity Details */}
         <div className="flex-1 text-center md:text-end space-y-3.5">
           <div className="flex flex-col md:flex-row items-center gap-3 justify-center md:justify-start">
-            <h2 className="text-xl font-bold text-gray-50">{profile.name}</h2>
+            <h2 className="text-xl font-bold text-[color:var(--text-heading)]">{profile.name}</h2>
             
             {segmentInfo ? (
               <span 
@@ -91,36 +91,36 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
                 {segmentInfo.nameAr}
               </span>
             ) : (
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/5 border border-white/10 text-gray-400">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/5 border border-white/10 text-[color:var(--text-secondary)]">
                 غير مصنف بعد
               </span>
             )}
           </div>
 
           {/* Contact Details Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-semibold text-gray-500">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-semibold text-[color:var(--text-heading)]0">
             <div className="flex items-center justify-center md:justify-start gap-2">
-              <Phone className="w-4 h-4 text-gray-400 shrink-0" />
+              <Phone className="w-4 h-4 text-[color:var(--text-secondary)] shrink-0" />
               <span>{profile.phone}</span>
-              {profile.phone2 && <span className="text-gray-400"> / {profile.phone2}</span>}
+              {profile.phone2 && <span className="text-[color:var(--text-secondary)]"> / {profile.phone2}</span>}
             </div>
 
             {profile.address && (
               <div className="flex items-center justify-center md:justify-start gap-2">
-                <MapPin className="w-4 h-4 text-gray-400 shrink-0" />
+                <MapPin className="w-4 h-4 text-[color:var(--text-secondary)] shrink-0" />
                 <span className="truncate">{profile.address}</span>
               </div>
             )}
 
             {profile.email && (
               <div className="flex items-center justify-center md:justify-start gap-2">
-                <Mail className="w-4 h-4 text-gray-400 shrink-0" />
+                <Mail className="w-4 h-4 text-[color:var(--text-secondary)] shrink-0" />
                 <span className="truncate">{profile.email}</span>
               </div>
             )}
 
             <div className="flex items-center justify-center md:justify-start gap-2 sm:col-span-2 lg:col-span-1">
-              <Calendar className="w-4 h-4 text-gray-400 shrink-0" />
+              <Calendar className="w-4 h-4 text-[color:var(--text-secondary)] shrink-0" />
               <span>عضو منذ: {joinedDate}</span>
             </div>
           </div>
@@ -148,9 +148,9 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
 
           <button
             onClick={handleCreateTask}
-            className="flex-1 md:w-40 py-2.5 px-4 rounded-xl text-xs font-bold text-gray-900 flex items-center justify-center gap-2 bg-[var(--bg-sidebar)] hover:bg-[#0f074a] transition-all border border-white/10 shadow-md"
+            className="flex-1 md:w-40 py-2.5 px-4 rounded-xl text-xs font-bold text-[color:var(--text-heading)] flex items-center justify-center gap-2 bg-[var(--bg-sidebar)] hover:bg-[#0f074a] transition-all border border-white/10 shadow-md"
           >
-            <ClipboardList className="w-4 h-4 text-gray-900" />
+            <ClipboardList className="w-4 h-4 text-[color:var(--text-heading)]" />
             مهمة جديدة
           </button>
         </div>

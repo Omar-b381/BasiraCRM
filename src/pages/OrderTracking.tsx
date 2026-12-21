@@ -439,7 +439,7 @@ export default function OrderTracking() {
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-[color:var(--text-muted)]">
                     <div className="flex flex-col items-center gap-2">
-                      <Package className="w-8 h-8 text-gray-600" />
+                      <Package className="w-8 h-8 text-[color:var(--text-muted)]" />
                       <span>لا توجد طلبات مطابقة للفلاتر المحددة</span>
                     </div>
                   </td>

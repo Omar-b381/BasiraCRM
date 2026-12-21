@@ -42,7 +42,7 @@ export default function CampaignProgressBar({
               {isDone ? 'اكتمل إرسال الحملة التسويقية' : 'جاري إرسال الحملة حالياً'}
             </h3>
           </div>
-          <span className="text-xs text-gray-400 font-semibold bg-white/5 px-2.5 py-1 rounded-full">
+          <span className="text-xs text-[color:var(--text-secondary)] font-semibold bg-white/5 px-2.5 py-1 rounded-full">
             {current} / {total} رسائل
           </span>
         </div>
@@ -51,7 +51,7 @@ export default function CampaignProgressBar({
         <div className="space-y-2">
           <div className="flex justify-between items-center text-xs font-semibold">
             <span className="text-orange-400">{percentage}% مكتمل</span>
-            <span className="text-gray-400 flex items-center gap-1">
+            <span className="text-[color:var(--text-secondary)] flex items-center gap-1">
               <Users className="w-3.5 h-3.5" />
               العدد الإجمالي: {total}
             </span>
@@ -68,7 +68,7 @@ export default function CampaignProgressBar({
         {/* Current / Last processed client */}
         {!isDone && lastContactName && (
           <div className="bg-white/5 rounded-2xl p-3 border border-white/5 flex items-center justify-between">
-            <span className="text-xs text-gray-400 font-bold">آخر مستلم تم مراسلته:</span>
+            <span className="text-xs text-[color:var(--text-secondary)] font-bold">آخر مستلم تم مراسلته:</span>
             <span className="text-xs text-white font-bold">{lastContactName}</span>
           </div>
         )}
@@ -76,7 +76,7 @@ export default function CampaignProgressBar({
         {isDone && (
           <div className="bg-emerald-950/20 border border-emerald-500/10 rounded-2xl p-4 text-center space-y-1">
             <p className="text-emerald-400 text-xs font-bold">تم إنهاء إرسال جميع الرسائل بنجاح!</p>
-            <p className="text-xs text-gray-400 font-semibold">تم مراعاة فترة التأخير الزمني لحماية رقم الواتساب من الحظر.</p>
+            <p className="text-xs text-[color:var(--text-secondary)] font-semibold">تم مراعاة فترة التأخير الزمني لحماية رقم الواتساب من الحظر.</p>
           </div>
         )}
 

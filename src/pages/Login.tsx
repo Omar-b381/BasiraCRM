@@ -77,17 +77,17 @@ export default function Login() {
               boxShadow: '0 8px 24px rgba(14,122,95,0.35)',
             }}
           >
-            <Bot className="w-8 h-8 text-white" />
+            <Bot className="w-8 h-8 text-[color:var(--text-heading)]" />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-white">تسجيل الدخول</h1>
-            <p className="text-xs text-gray-400 mt-1 font-medium">بصيرة CRM — نظام إدارة علاقات العملاء</p>
+            <h1 className="text-2xl font-black text-[color:var(--text-heading)]">تسجيل الدخول</h1>
+            <p className="text-xs text-[color:var(--text-secondary)] mt-1 font-medium">بصيرة CRM — نظام إدارة علاقات العملاء</p>
           </div>
         </div>
 
         {/* Error Alert */}
         {error && (
-          <div className="bg-red-950/40 border border-red-500/20 text-red-400 p-4 rounded-2xl flex items-center gap-3 text-xs font-semibold">
+          <div className="bg-[#F7E3E1]/40 border border-red-500/20 text-red-400 p-4 rounded-2xl flex items-center gap-3 text-xs font-semibold">
             <AlertCircle className="w-5 h-5 shrink-0" />
             <span>{error}</span>
           </div>
@@ -96,30 +96,30 @@ export default function Login() {
         {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs text-gray-400 font-bold block mb-1">البريد الإلكتروني</label>
+            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">البريد الإلكتروني</label>
             <div className="relative">
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="أدخل البريد الإلكتروني"
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pe-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                className="w-full bg-[color:var(--bg-app)]/50 border border-[color:var(--border-subtle)] text-[color:var(--text-heading)] rounded-2xl px-4 py-3.5 pe-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
               />
-              <User className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <User className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[color:var(--text-secondary)]" />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs text-gray-400 font-bold block mb-1">كلمة المرور</label>
+            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">كلمة المرور</label>
             <div className="relative">
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="أدخل كلمة المرور"
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pe-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                className="w-full bg-[color:var(--bg-app)]/50 border border-[color:var(--border-subtle)] text-[color:var(--text-heading)] rounded-2xl px-4 py-3.5 pe-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
               />
-              <Lock className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Lock className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[color:var(--text-secondary)]" />
             </div>
           </div>
 
@@ -138,7 +138,7 @@ export default function Login() {
         </form>
 
         <div className="text-center">
-          <p className="text-xs text-gray-500 font-semibold text-center">
+          <p className="text-xs text-[color:var(--text-muted)] font-semibold text-center">
             إذا لم يكن لديك حساب، يرجى مراجعة مدير النظام لإضافة حسابك وصلاحياتك.
           </p>
         </div>

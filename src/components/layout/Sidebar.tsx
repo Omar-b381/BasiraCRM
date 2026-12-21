@@ -118,7 +118,7 @@ export default function Sidebar() {
           <div className="flex items-center justify-between gap-2 text-end">
             <div className="min-w-0">
               <p className="text-xs font-bold text-white truncate">{currentEmployee.name}</p>
-              <p className="text-xs text-gray-400 font-semibold truncate mt-0.5">
+              <p className="text-xs text-[color:var(--text-secondary)] font-semibold truncate mt-0.5">
                 {currentEmployee.role === 'admin'
                   ? 'مدير النظام 👑'
                   : currentEmployee.role === 'supervisor'
@@ -129,7 +129,7 @@ export default function Sidebar() {
             <button
               onClick={() => logout()}
               title="تسجيل الخروج"
-              className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="p-2 rounded-xl text-[color:var(--text-secondary)] hover:text-white hover:bg-white/5 transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>
