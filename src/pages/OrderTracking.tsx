@@ -4,6 +4,8 @@ import {
   Calendar, Check, X, AlertTriangle, AlertCircle, Package, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import Button from '../components/ui/Button';
+import Drawer from '../components/ui/Drawer';
+import StatusJourney from '../components/ui/StatusJourney';
 import DataTable, { type DataTableColumn } from '../components/data/DataTable';
 import { useSavedViews } from '../lib/useSavedViews';
 import { ORDER_STATUS_LABELS, normalizeOrderStatus, legacyValuesFor, type OrderStatus } from '../lib/orderStatus';
@@ -75,6 +77,9 @@ export default function OrderTracking() {
   const [matchData, setMatchData] = useState<ExcelMatchRow[]>([]);
   const [showMatchModal, setShowMatchModal] = useState(false);
   const [isMatching, setIsMatching] = useState(false);
+
+  // ── الطلب المفتوح في الدرج ──
+  const [activeOrder, setActiveOrder] = useState<any | null>(null);
 
   // ─────────────────────────────────────────────────────────
   //  جلب البيانات
@@ -367,6 +372,7 @@ export default function OrderTracking() {
               aria-label={`حالة الفاتورة ${order.invoice_id}`}
               value={order.status || ORDER_STATUS_LABELS.review}
               onChange={(event) => handleUpdateSingleStatus(order.invoice_id, event.target.value)}
+              onClick={(event) => event.stopPropagation()}
               className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${statusChipClass(order.status)}`}
             >
               {CANONICAL_STATUSES.map(([, label]) => (
@@ -606,6 +612,7 @@ export default function OrderTracking() {
         selectedKeys={selectedKeys}
         onSelectionChange={setSelectedKeys}
         isLoading={isLoading}
+        onRowClick={(order) => setActiveOrder(order)}
         emptyState={
           <div className="flex flex-col items-center gap-2 px-4 py-12 text-center text-sm text-[color:var(--text-muted)]">
             <Package className="h-8 w-8" aria-hidden="true" />
@@ -613,6 +620,60 @@ export default function OrderTracking() {
           </div>
         }
       />
+
+      {/* 5ب. درج تفاصيل الطلب ورحلته */}
+      <Drawer
+        isOpen={activeOrder !== null}
+        onClose={() => setActiveOrder(null)}
+        title={activeOrder ? `الطلب #${activeOrder.invoice_id}` : 'تفاصيل الطلب'}
+        description="ملخص الطلب وحالته في الرحلة"
+      >
+        {activeOrder && (
+          <div className="space-y-5">
+            <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-app)] p-4">
+              <StatusJourney status={activeOrder.status} />
+            </div>
+
+            <dl className="space-y-3 text-sm">
+              {[
+                { label: 'اسم العميل', value: activeOrder.customer_name },
+                { label: 'رقم الهاتف', value: activeOrder.customer_phone, ltr: true },
+                { label: 'العنوان', value: activeOrder.customer_address },
+                {
+                  label: 'تاريخ الفاتورة',
+                  value: activeOrder.invoice_date
+                    ? new Date(activeOrder.invoice_date).toLocaleDateString('ar-EG', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      })
+                    : '—',
+                },
+                {
+                  label: 'المبلغ الكلي',
+                  value: `${Number(activeOrder.final_total || 0).toLocaleString('en-US')} ج.م`,
+                },
+                { label: 'الحالة كما هي في البيانات', value: activeOrder.status || '—' },
+              ].map((row) => (
+                <div key={row.label} className="flex items-start justify-between gap-4">
+                  <dt className="text-xs font-bold text-[color:var(--text-muted)]">{row.label}</dt>
+                  <dd
+                    className="max-w-[60%] text-end text-xs font-semibold text-[color:var(--text-heading)]"
+                    dir={row.ltr ? 'ltr' : undefined}
+                  >
+                    {row.value || '—'}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="text-[11px] leading-relaxed text-[color:var(--text-muted)]">
+              الرحلة تعرض الحالة الحالية على مسار الحالات المعيارية. سجل التغييرات الزمني يحتاج جدول
+              أحداث في قاعدة البيانات، وهو غير موجود بعد.
+            </p>
+          </div>
+        )}
+      </Drawer>
 
       {/* 6. نافذة مطابقة ملف شركة الشحن (Match Excel Modal) */}
       {showMatchModal && (
