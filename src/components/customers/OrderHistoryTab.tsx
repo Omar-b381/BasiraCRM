@@ -164,7 +164,11 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
       {/* Invoice Details Modal */}
       {selectedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedInvoice(null)} />
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setSelectedInvoice(null)}
+            aria-hidden="true"
+          />
           
           <div className="relative w-full max-w-2xl bg-[var(--bg-sidebar)] border border-white/10 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col max-h-[90vh] dark-container text-end">
             {/* Modal Header */}
