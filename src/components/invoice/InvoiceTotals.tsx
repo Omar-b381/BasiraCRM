@@ -65,8 +65,8 @@ export default function InvoiceTotals() {
 
       {/* Shipping Region Dropdown */}
       <div>
-        <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">تسعيرة شحن المنطقة</label>
-        <select
+        <label htmlFor="invoicetotals-69" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">تسعيرة شحن المنطقة</label>
+        <select id="invoicetotals-69"
           value={selectedRegionId}
           onChange={handleRegionChange}
           className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
@@ -82,8 +82,8 @@ export default function InvoiceTotals() {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">الخصم (ج.م)</label>
-          <input
+          <label htmlFor="invoicetotals-86" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">الخصم (ج.م)</label>
+          <input id="invoicetotals-86"
             type="number"
             min={0}
             value={draft.discount_amount === 0 ? '' : draft.discount_amount}
@@ -93,8 +93,8 @@ export default function InvoiceTotals() {
           />
         </div>
         <div>
-          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">تكلفة الشحن (ج.م)</label>
-          <input
+          <label htmlFor="invoicetotals-97" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">تكلفة الشحن (ج.م)</label>
+          <input id="invoicetotals-97"
             type="number"
             min={0}
             value={draft.shipping_cost === 0 ? '' : draft.shipping_cost}
@@ -106,8 +106,8 @@ export default function InvoiceTotals() {
       </div>
 
       <div>
-        <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">حالة الفاتورة</label>
-        <select
+        <label htmlFor="invoicetotals-110" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">حالة الفاتورة</label>
+        <select id="invoicetotals-110"
           value={draft.status}
           onChange={(e) => setStatus(e.target.value as typeof draft.status)}
           className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
@@ -121,8 +121,8 @@ export default function InvoiceTotals() {
       </div>
 
       <div>
-        <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">ملاحظات الفاتورة</label>
-        <textarea
+        <label htmlFor="invoicetotals-125" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">ملاحظات الفاتورة</label>
+        <textarea id="invoicetotals-125"
           value={draft.notes || ''}
           onChange={(e) => setNotes(e.target.value)}
           rows={3}

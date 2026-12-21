@@ -67,8 +67,8 @@ export default function DiscountAdjustPanel() {
 
       {/* Shipping Region Dropdown */}
       <div>
-        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">تسعيرة شحن المنطقة</label>
-        <select
+        <label htmlFor="discountadjustpanel-71" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">تسعيرة شحن المنطقة</label>
+        <select id="discountadjustpanel-71"
           value={selectedRegionId}
           onChange={handleRegionChange}
           className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
@@ -84,8 +84,8 @@ export default function DiscountAdjustPanel() {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">الخصم</label>
-          <input
+          <label htmlFor="discountadjustpanel-88" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">الخصم</label>
+          <input id="discountadjustpanel-88"
             type="number"
             min={0}
             value={state.discount_amount}
@@ -94,8 +94,8 @@ export default function DiscountAdjustPanel() {
           />
         </div>
         <div>
-          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">تكلفة الشحن</label>
-          <input
+          <label htmlFor="discountadjustpanel-98" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">تكلفة الشحن</label>
+          <input id="discountadjustpanel-98"
             type="number"
             min={0}
             value={state.shipping_cost}
@@ -106,8 +106,8 @@ export default function DiscountAdjustPanel() {
       </div>
 
       <div>
-        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">حالة الفاتورة</label>
-        <select
+        <label htmlFor="discountadjustpanel-110" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">حالة الفاتورة</label>
+        <select id="discountadjustpanel-110"
           value={state.status}
           onChange={(e) => setStatus(e.target.value)}
           className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
@@ -119,8 +119,8 @@ export default function DiscountAdjustPanel() {
       </div>
 
       <div>
-        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">ملاحظات الفاتورة</label>
-        <textarea
+        <label htmlFor="discountadjustpanel-123" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">ملاحظات الفاتورة</label>
+        <textarea id="discountadjustpanel-123"
           value={state.notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={2}

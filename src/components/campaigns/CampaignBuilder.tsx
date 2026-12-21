@@ -136,8 +136,8 @@ export default function CampaignBuilder({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">شريحة العملاء المستهدفة</label>
-                <select
+                <label htmlFor="campaignbuilder-140" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">شريحة العملاء المستهدفة</label>
+                <select id="campaignbuilder-140"
                   value={selectedSegment}
                   onChange={(e) => setSelectedSegment(e.target.value as RFMSegment)}
                   className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-xs text-[color:var(--text-heading)] focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
@@ -151,8 +151,8 @@ export default function CampaignBuilder({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">قناة الإرسال (واتساب)</label>
-                <select
+                <label htmlFor="campaignbuilder-155" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">قناة الإرسال (واتساب)</label>
+                <select id="campaignbuilder-155"
                   value={selectedProviderId || ''}
                   onChange={(e) => setSelectedProviderId(Number(e.target.value) || null)}
                   className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-xs text-[color:var(--text-heading)] focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
@@ -223,8 +223,8 @@ export default function CampaignBuilder({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col gap-2.5">
-              <label className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)] cursor-pointer bg-[color:var(--bg-card)]/5 p-3.5 rounded-2xl border border-[color:var(--border-subtle)] hover:border-orange-500/30 transition-all">
-                <input
+              <label htmlFor="campaignbuilder-227" className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)] cursor-pointer bg-[color:var(--bg-card)]/5 p-3.5 rounded-2xl border border-[color:var(--border-subtle)] hover:border-orange-500/30 transition-all">
+                <input id="campaignbuilder-227"
                   type="radio"
                   name="sendMode"
                   checked={sendMode === 'now'}
@@ -234,8 +234,8 @@ export default function CampaignBuilder({
                 <span>إطلاق الحملة فوراً الآن</span>
               </label>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)] cursor-pointer bg-[color:var(--bg-card)]/5 p-3.5 rounded-2xl border border-[color:var(--border-subtle)] hover:border-orange-500/30 transition-all">
-                <input
+              <label htmlFor="campaignbuilder-238" className="flex items-center gap-2 text-xs font-bold text-[color:var(--text-heading)] cursor-pointer bg-[color:var(--bg-card)]/5 p-3.5 rounded-2xl border border-[color:var(--border-subtle)] hover:border-orange-500/30 transition-all">
+                <input id="campaignbuilder-238"
                   type="radio"
                   name="sendMode"
                   checked={sendMode === 'schedule'}
@@ -248,8 +248,8 @@ export default function CampaignBuilder({
 
             {sendMode === 'schedule' && (
               <div className="animate-fade-in">
-                <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">تاريخ ووقت الإرسال المجدول</label>
-                <input
+                <label htmlFor="campaignbuilder-252" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">تاريخ ووقت الإرسال المجدول</label>
+                <input id="campaignbuilder-252"
                   type="datetime-local"
                   required
                   value={scheduledAt}

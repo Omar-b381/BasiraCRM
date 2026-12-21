@@ -25,8 +25,8 @@ export default function EditCustomerInfoPanel() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">رقم الهاتف الأساسي</label>
-          <input
+          <label htmlFor="editcustomerinfopanel-29" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">رقم الهاتف الأساسي</label>
+          <input id="editcustomerinfopanel-29"
             value={state.customer_phone}
             onChange={(e) => updateCustomerField('customer_phone', e.target.value)}
             dir="ltr"
@@ -34,8 +34,8 @@ export default function EditCustomerInfoPanel() {
           />
         </div>
         <div>
-          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">رقم هاتف إضافي</label>
-          <input
+          <label htmlFor="editcustomerinfopanel-38" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">رقم هاتف إضافي</label>
+          <input id="editcustomerinfopanel-38"
             value={state.customer_phone_2}
             onChange={(e) => updateCustomerField('customer_phone_2', e.target.value)}
             placeholder="إضافة رقم ثانٍ..."
@@ -46,8 +46,8 @@ export default function EditCustomerInfoPanel() {
       </div>
 
       <div className="mb-4">
-        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">العنوان</label>
-        <textarea
+        <label htmlFor="editcustomerinfopanel-50" className="block text-xs text-[color:var(--text-secondary)] mb-1.5">العنوان</label>
+        <textarea id="editcustomerinfopanel-50"
           value={state.customer_address}
           onChange={(e) => updateCustomerField('customer_address', e.target.value)}
           rows={2}
@@ -56,8 +56,8 @@ export default function EditCustomerInfoPanel() {
       </div>
 
       {state.customer_id && (
-        <label className="flex items-start gap-2.5 bg-blue-950/25 border border-blue-800/40 rounded-xl p-3 cursor-pointer select-none">
-          <input
+        <label htmlFor="editcustomerinfopanel-60" className="flex items-start gap-2.5 bg-blue-950/25 border border-blue-800/40 rounded-xl p-3 cursor-pointer select-none">
+          <input id="editcustomerinfopanel-60"
             type="checkbox"
             checked={state.syncCustomerProfile}
             onChange={(e) => toggleSyncProfile(e.target.checked)}

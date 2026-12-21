@@ -123,9 +123,9 @@ export default function Onboarding() {
         {/* Form */}
         <form onSubmit={handleSetup} className="space-y-5">
           <div className="space-y-1">
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">رابط مشروع Supabase (Project URL)</label>
+            <label htmlFor="onboarding-128" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">رابط مشروع Supabase (Project URL)</label>
             <div className="relative">
-              <input
+              <input id="onboarding-128"
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
@@ -138,9 +138,9 @@ export default function Onboarding() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">مفتاح الاتصال العام (Anon Key)</label>
+            <label htmlFor="onboarding-143" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">مفتاح الاتصال العام (Anon Key)</label>
             <div className="relative">
-              <textarea
+              <textarea id="onboarding-143"
                 value={anonKey}
                 onChange={(e) => setAnonKey(e.target.value)}
                 placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX..."

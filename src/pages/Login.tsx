@@ -96,9 +96,9 @@ export default function Login() {
         {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">البريد الإلكتروني</label>
+            <label htmlFor="login-101" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">البريد الإلكتروني</label>
             <div className="relative">
-              <input
+              <input id="login-101"
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -110,9 +110,9 @@ export default function Login() {
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">كلمة المرور</label>
+            <label htmlFor="login-115" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">كلمة المرور</label>
             <div className="relative">
-              <input
+              <input id="login-115"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

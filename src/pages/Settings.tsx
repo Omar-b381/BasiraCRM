@@ -707,8 +707,8 @@ export default function Settings() {
               />
 
               <div className="space-y-1">
-                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">الدور الوظيفي</label>
-                <select
+                <label htmlFor="settings-711" className="text-xs text-[color:var(--text-secondary)] font-bold block">الدور الوظيفي</label>
+                <select id="settings-711"
                   value={newEmpRole}
                   onChange={(e: any) => setNewEmpRole(e.target.value)}
                   className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)]/80 rounded-2xl px-4 py-2 text-xs text-[color:var(--text-heading)] focus:outline-none focus:border-indigo-500"
@@ -801,8 +801,8 @@ export default function Settings() {
                   onChange={(e) => setNewTemplateName(e.target.value)}
                 />
                 <div className="space-y-1">
-                  <label className="text-xs text-[color:var(--text-secondary)] font-bold block">التصنيف</label>
-                  <select
+                  <label htmlFor="settings-805" className="text-xs text-[color:var(--text-secondary)] font-bold block">التصنيف</label>
+                  <select id="settings-805"
                     value={newTemplateCategory}
                     onChange={(e) => setNewTemplateCategory(e.target.value)}
                     className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)]/80 rounded-2xl px-3 py-1.5 text-xs text-[color:var(--text-heading)] focus:outline-none focus:border-indigo-500"
@@ -814,8 +814,8 @@ export default function Settings() {
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">محتوى القالب</label>
-                <textarea
+                <label htmlFor="settings-818" className="text-xs text-[color:var(--text-secondary)] font-bold block">محتوى القالب</label>
+                <textarea id="settings-818"
                   placeholder="مرحباً {{name}}، تم شحن طلبك رقم {{order_id}} بقيمة {{total}}..."
                   value={newTemplateContent}
                   onChange={(e) => setNewTemplateContent(e.target.value)}
@@ -966,8 +966,8 @@ export default function Settings() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
-              <textarea
+              <label htmlFor="settings-970" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
+              <textarea id="settings-970"
                 value={localSettings.printSettings?.termsText || ''}
                 onChange={(e) => setLocalSettings(s => ({
                   ...s,
@@ -1030,8 +1030,8 @@ export default function Settings() {
               <div className="space-y-4">
                 <label className="text-xs text-[color:var(--text-secondary)] font-bold block">خيارات الطباعة الإضافية</label>
                 <div className="space-y-3">
-                  <label className="flex items-center gap-2.5 text-xs text-[color:var(--text-secondary)] cursor-pointer font-semibold">
-                    <input
+                  <label htmlFor="settings-1034" className="flex items-center gap-2.5 text-xs text-[color:var(--text-secondary)] cursor-pointer font-semibold">
+                    <input id="settings-1034"
                       type="checkbox"
                       checked={localSettings.printSettings?.showLogo !== false}
                       onChange={(e) => setLocalSettings(s => ({
@@ -1044,8 +1044,8 @@ export default function Settings() {
                   </label>
 
                   <div className="space-y-1">
-                    <label className="text-xs text-[color:var(--text-secondary)] font-bold block">مقاس الورق الافتراضي</label>
-                    <select
+                    <label htmlFor="settings-1048" className="text-xs text-[color:var(--text-secondary)] font-bold block">مقاس الورق الافتراضي</label>
+                    <select id="settings-1048"
                       value={localSettings.printSettings?.paperSize || 'A4'}
                       onChange={(e) => setLocalSettings(s => ({
                         ...s,

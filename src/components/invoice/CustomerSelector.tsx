@@ -123,8 +123,8 @@ export default function CustomerSelector() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">اسم العميل *</label>
-          <input
+          <label htmlFor="customerselector-127" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">اسم العميل *</label>
+          <input id="customerselector-127"
             value={draft.customer_name}
             onChange={(e) => setCustomer({ customer_name: e.target.value })}
             disabled={!isNewCustomer && !!draft.customer_id}
@@ -133,8 +133,8 @@ export default function CustomerSelector() {
           />
         </div>
         <div>
-          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">رقم الهاتف *</label>
-          <input
+          <label htmlFor="customerselector-137" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">رقم الهاتف *</label>
+          <input id="customerselector-137"
             value={draft.customer_phone}
             onChange={(e) => setCustomer({ customer_phone: e.target.value })}
             dir="ltr"
@@ -144,8 +144,8 @@ export default function CustomerSelector() {
           />
         </div>
         <div className="col-span-1 md:col-span-2">
-          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">العنوان</label>
-          <input
+          <label htmlFor="customerselector-148" className="block text-sm text-[color:var(--text-secondary)] mb-1.5">العنوان</label>
+          <input id="customerselector-148"
             value={draft.customer_address || ''}
             onChange={(e) => setCustomer({ customer_address: e.target.value })}
             disabled={!isNewCustomer && !!draft.customer_id}

@@ -317,9 +317,9 @@ export default function OrderTracking() {
       <div className="glass rounded-3xl p-5 border border-[color:var(--border-subtle)]/40 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">بحث بالعميل أو الهاتف أو الطلب</label>
+            <label htmlFor="ordertracking-322" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">بحث بالعميل أو الهاتف أو الطلب</label>
             <div className="relative">
-              <input
+              <input id="ordertracking-322"
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
@@ -331,8 +331,8 @@ export default function OrderTracking() {
             </div>
           </div>
           <div>
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">الحالة في النظام</label>
-            <select
+            <label htmlFor="ordertracking-335" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">الحالة في النظام</label>
+            <select id="ordertracking-335"
               value={selectedStatus}
               onChange={e => setSelectedStatus(e.target.value)}
               className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)] rounded-2xl px-4 py-2.5 text-xs text-[color:var(--text-heading)] focus:outline-none focus:border-indigo-500 transition-colors"
@@ -344,9 +344,9 @@ export default function OrderTracking() {
             </select>
           </div>
           <div>
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">تاريخ البداية</label>
+            <label htmlFor="ordertracking-349" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">تاريخ البداية</label>
             <div className="relative">
-              <input
+              <input id="ordertracking-349"
                 type="date"
                 value={dateFrom}
                 onChange={e => setDateFrom(e.target.value)}
@@ -356,9 +356,9 @@ export default function OrderTracking() {
             </div>
           </div>
           <div>
-            <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">تاريخ النهاية</label>
+            <label htmlFor="ordertracking-361" className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1.5">تاريخ النهاية</label>
             <div className="relative">
-              <input
+              <input id="ordertracking-361"
                 type="date"
                 value={dateTo}
                 onChange={e => setDateTo(e.target.value)}

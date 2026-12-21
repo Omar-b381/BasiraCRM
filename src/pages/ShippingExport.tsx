@@ -387,8 +387,8 @@ export default function ShippingExport() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* من تاريخ */}
           <div className="space-y-1.5">
-            <label className="text-xs text-[color:var(--text-secondary)] flex items-center gap-1.5"><Calendar className="w-3 h-3" />من تاريخ</label>
-            <input
+            <label htmlFor="shippingexport-391" className="text-xs text-[color:var(--text-secondary)] flex items-center gap-1.5"><Calendar className="w-3 h-3" />من تاريخ</label>
+            <input id="shippingexport-391"
               type="date"
               value={filters.dateFrom || ''}
               onChange={e => setFilters(f => ({ ...f, dateFrom: e.target.value }))}
@@ -398,8 +398,8 @@ export default function ShippingExport() {
 
           {/* إلى تاريخ */}
           <div className="space-y-1.5">
-            <label className="text-xs text-[color:var(--text-secondary)] flex items-center gap-1.5"><Calendar className="w-3 h-3" />إلى تاريخ</label>
-            <input
+            <label htmlFor="shippingexport-402" className="text-xs text-[color:var(--text-secondary)] flex items-center gap-1.5"><Calendar className="w-3 h-3" />إلى تاريخ</label>
+            <input id="shippingexport-402"
               type="date"
               value={filters.dateTo || ''}
               onChange={e => setFilters(f => ({ ...f, dateTo: e.target.value }))}
@@ -409,10 +409,10 @@ export default function ShippingExport() {
 
           {/* بحث بالعميل */}
           <div className="space-y-1.5">
-            <label className="text-xs text-[color:var(--text-secondary)] flex items-center gap-1.5"><Search className="w-3 h-3" />بحث بالعميل</label>
+            <label htmlFor="shippingexport-415" className="text-xs text-[color:var(--text-secondary)] flex items-center gap-1.5"><Search className="w-3 h-3" />بحث بالعميل</label>
             <div className="relative">
               <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[color:var(--text-muted)]" />
-              <input
+              <input id="shippingexport-415"
                 type="text"
                 value={filters.customerQuery || ''}
                 onChange={e => setFilters(f => ({ ...f, customerQuery: e.target.value }))}

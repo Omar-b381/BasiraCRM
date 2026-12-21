@@ -215,8 +215,8 @@ export default function TaskForm({
 
         {/* Description */}
         <div>
-          <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">ملاحظات / وصف المهمة</label>
-          <textarea
+          <label htmlFor="taskform-219" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">ملاحظات / وصف المهمة</label>
+          <textarea id="taskform-219"
             placeholder="تفاصيل إضافية للمتابعة..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -228,8 +228,8 @@ export default function TaskForm({
         <div className="grid grid-cols-2 gap-4">
           {/* Type */}
           <div>
-            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">نوع المهمة</label>
-            <select
+            <label htmlFor="taskform-232" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">نوع المهمة</label>
+            <select id="taskform-232"
               value={type}
               onChange={(e) => setType(e.target.value as TaskType)}
               className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
@@ -245,8 +245,8 @@ export default function TaskForm({
 
           {/* Priority */}
           <div>
-            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">أولوية المهمة</label>
-            <select
+            <label htmlFor="taskform-249" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">أولوية المهمة</label>
+            <select id="taskform-249"
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
               className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
@@ -277,8 +277,8 @@ export default function TaskForm({
 
           {/* Status (Only in Edit mode) */}
           <div>
-            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">حالة المهمة</label>
-            <select
+            <label htmlFor="taskform-281" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">حالة المهمة</label>
+            <select id="taskform-281"
               value={status}
               disabled={!task}
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
@@ -294,9 +294,9 @@ export default function TaskForm({
 
         {/* Customer Search Autocomplete */}
         <div className="relative" ref={dropdownRef}>
-          <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">ربط بعميل من جهات الاتصال (اختياري)</label>
+          <label htmlFor="taskform-299" className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">ربط بعميل من جهات الاتصال (اختياري)</label>
           <div className="relative">
-            <input
+            <input id="taskform-299"
               type="text"
               placeholder="ابحث بالاسم أو رقم الهاتف..."
               value={customerSearch}
@@ -383,8 +383,8 @@ export default function TaskForm({
 
           {enableReminder && (
             <div className="animate-fadeIn">
-              <label className="block text-xs font-bold text-[color:var(--text-secondary)] mb-1">وقت التنبيه</label>
-              <input
+              <label htmlFor="taskform-387" className="block text-xs font-bold text-[color:var(--text-secondary)] mb-1">وقت التنبيه</label>
+              <input id="taskform-387"
                 type="datetime-local"
                 value={reminderAt}
                 onChange={(e) => setReminderAt(e.target.value)}
