@@ -1,7 +1,52 @@
-import test from 'node:test'; import assert from 'node:assert';
-// Mirror of src/lib/orderStatus.ts legacy map (kept in sync by review)
-const MAP={'جديد':'review','قيد المراجعة':'review','قيد التنفيذ':'review','مؤكد':'confirmed','تم الشحن':'shipped','قيد التوصيل':'in_transit','في الطريق':'in_transit','تم التسليم':'delivered','تسليم ناجح':'delivered','مرتجع':'returned','ملغاة':'cancelled','ملغي':'cancelled'};
-const counts=s=>{const v=MAP[s];return !!v&&v!=='cancelled'&&v!=='returned'};
-test('cancelled variants never count as sale',()=>{assert.equal(counts('ملغاة'),false);assert.equal(counts('ملغي'),false)});
-test('returned does not count, delivered does',()=>{assert.equal(counts('مرتجع'),false);assert.equal(counts('تسليم ناجح'),true);assert.equal(counts('تم التسليم'),true)});
-test('unknown status does not count',()=>{assert.equal(counts('؟'),false)});
+import { test } from 'node:test';
+import assert from 'node:assert';
+import ts from 'typescript';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+// Import the real module (transpiled), never a hand-copied mirror:
+// a mirror passes while the shipped map drifts.
+const src = readFileSync(new URL('../src/lib/orderStatus.ts', import.meta.url), 'utf8');
+const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+const dir = mkdtempSync(join(tmpdir(), 'basira-orderstatus-'));
+const file = join(dir, 'orderStatus.mjs');
+writeFileSync(file, js);
+const { normalizeOrderStatus, countsAsSale } = await import(pathToFileURL(file).href);
+
+const EXPECTED = {
+  'جديد': 'review', 'قيد المراجعة': 'review', 'قيد التنفيذ': 'review', 'قيد الانتظار': 'review',
+  'مؤكد': 'confirmed', 'مؤكدة': 'confirmed', 'تم التأكيد': 'confirmed',
+  'تم الشحن': 'shipped',
+  'قيد التوصيل': 'in_transit', 'في الطريق': 'in_transit',
+  'تم التسليم': 'delivered', 'تسليم ناجح': 'delivered', 'تسليم جزئي': 'delivered',
+  'مرتجع': 'returned', 'مرتجعة': 'returned', 'تم الإرجاع': 'returned',
+  'تم الارتجاع للراسل': 'returned', 'تم الارتجاع للمخزن': 'returned',
+  'ملغاة': 'cancelled', 'ملغي': 'cancelled', 'ملغية': 'cancelled',
+};
+
+test('every legacy status in the codebase normalizes', () => {
+  for (const [raw, canonical] of Object.entries(EXPECTED)) {
+    assert.equal(normalizeOrderStatus(raw), canonical, raw);
+  }
+});
+
+test('confirmed and pending orders count as sales (regression: مؤكدة was excluded)', () => {
+  assert.equal(countsAsSale('مؤكدة'), true);
+  assert.equal(countsAsSale('قيد الانتظار'), true);
+  assert.equal(countsAsSale('تم التسليم'), true);
+});
+
+test('cancelled and returned never count as sales', () => {
+  for (const raw of ['ملغاة', 'ملغي', 'ملغية', 'مرتجع', 'مرتجعة', 'تم الارتجاع للراسل']) {
+    assert.equal(countsAsSale(raw), false, raw);
+  }
+});
+
+test('unknown or empty status does not count', () => {
+  assert.equal(countsAsSale('؟'), false);
+  assert.equal(countsAsSale(''), false);
+  assert.equal(countsAsSale(null), false);
+  assert.equal(normalizeOrderStatus(undefined), null);
+});

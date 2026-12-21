@@ -15,18 +15,27 @@ const LEGACY_MAP: Record<string, OrderStatus> = {
   'جديد': 'review',
   'قيد المراجعة': 'review',
   'قيد التنفيذ': 'review',
+  'قيد الانتظار': 'review',
   'مؤكد': 'confirmed',
+  'مؤكدة': 'confirmed',
   'تم التأكيد': 'confirmed',
   'تم الشحن': 'shipped',
   'قيد التوصيل': 'in_transit',
   'في الطريق': 'in_transit',
   'تم التسليم': 'delivered',
   'تسليم ناجح': 'delivered',
+  'تسليم جزئي': 'delivered',
   'مرتجع': 'returned',
+  'مرتجعة': 'returned',
   'تم الإرجاع': 'returned',
+  'تم الارتجاع للراسل': 'returned',
+  'تم الارتجاع للمخزن': 'returned',
   'ملغاة': 'cancelled',
   'ملغي': 'cancelled',
   'ملغية': 'cancelled',
+  // Unmapped on purpose, pending Omar's canonical-status decision:
+  // 'طلب بيك أب', 'تم الاستلام في المخزن', 'استبدال او استلام طرد'
+  // Unknown values normalize to null and never count as sales.
 };
 
 export function normalizeOrderStatus(raw: string | null | undefined): OrderStatus | null {

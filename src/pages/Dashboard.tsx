@@ -42,9 +42,11 @@ export default function Dashboard() {
         const invoices: InvoiceRecord[] = rfmRes.data || [];
 
         // حساب KPIs
-        const totalSales = invoices.filter((inv:any)=>countsAsSale(inv.status)).reduce((sum, inv) => sum + (inv.final_total || 0), 0);
+        const saleInvoices = invoices.filter((inv:any)=>countsAsSale(inv.status));
+        const totalSales = saleInvoices.reduce((sum, inv) => sum + (inv.final_total || 0), 0);
         const totalOrders = invoices.length;
-        const avgOrderValue = totalOrders > 0 ? Math.round(totalSales / totalOrders) : 0;
+        // AOV divides by sale invoices only, matching the sales numerator.
+        const avgOrderValue = saleInvoices.length > 0 ? Math.round(totalSales / saleInvoices.length) : 0;
 
         setKpis({
           totalCustomers: currentContacts.length,
@@ -134,7 +136,7 @@ export default function Dashboard() {
           <div className="space-y-1">
             <span className="text-[11px] text-gray-400 font-bold">إجمالي المبيعات</span>
             <h3 className="text-2xl font-extrabold text-white">{kpis.totalSales.toLocaleString()} ج.م</h3>
-            <span className="text-xs text-indigo-400 font-semibold">تاريخياً</span>
+            <span className="text-xs text-indigo-400 font-semibold">آخر 365 يوم</span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 text-emerald-400">
             <DollarSign className="w-6 h-6" />
