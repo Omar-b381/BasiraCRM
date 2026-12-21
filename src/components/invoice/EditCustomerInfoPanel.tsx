@@ -7,50 +7,50 @@ export default function EditCustomerInfoPanel() {
   if (!state) return null;
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <h3 className="text-white font-semibold mb-4 text-sm">بيانات العميل</h3>
+    <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl">
+      <h3 className="text-[color:var(--text-heading)] font-semibold mb-4 text-sm">بيانات العميل</h3>
 
       <div className="mb-4">
-        <label className="flex items-center gap-1.5 text-xs text-slate-400 mb-1.5">
-          <Lock className="w-3.5 h-3.5 text-slate-500" />
+        <label className="flex items-center gap-1.5 text-xs text-[color:var(--text-secondary)] mb-1.5">
+          <Lock className="w-3.5 h-3.5 text-[color:var(--text-muted)]" />
           اسم العميل (غير قابل للتعديل من هنا)
         </label>
         <input
           value={state.customer_name}
           disabled
-          className="w-full bg-slate-950 text-slate-550 rounded-xl px-4 py-2.5 text-sm border border-slate-850 cursor-not-allowed"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-muted)] rounded-xl px-4 py-2.5 text-sm border border-[color:var(--border-subtle)] cursor-not-allowed"
         />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">رقم الهاتف الأساسي</label>
+          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">رقم الهاتف الأساسي</label>
           <input
             value={state.customer_phone}
             onChange={(e) => updateCustomerField('customer_phone', e.target.value)}
             dir="ltr"
-            className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono"
           />
         </div>
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">رقم هاتف إضافي</label>
+          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">رقم هاتف إضافي</label>
           <input
             value={state.customer_phone_2}
             onChange={(e) => updateCustomerField('customer_phone_2', e.target.value)}
             placeholder="إضافة رقم ثانٍ..."
             dir="ltr"
-            className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono"
           />
         </div>
       </div>
 
       <div className="mb-4">
-        <label className="block text-xs text-slate-400 mb-1.5">العنوان</label>
+        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">العنوان</label>
         <textarea
           value={state.customer_address}
           onChange={(e) => updateCustomerField('customer_address', e.target.value)}
           rows={2}
-          className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 resize-none"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 resize-none"
         />
       </div>
 

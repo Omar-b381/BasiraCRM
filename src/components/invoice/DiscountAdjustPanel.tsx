@@ -62,20 +62,20 @@ export default function DiscountAdjustPanel() {
   if (!state) return null;
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-      <h3 className="text-white font-semibold text-sm">الخصم والإجماليات</h3>
+    <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl space-y-4">
+      <h3 className="text-[color:var(--text-heading)] font-semibold text-sm">الخصم والإجماليات</h3>
 
       {/* Shipping Region Dropdown */}
       <div>
-        <label className="block text-xs text-slate-400 mb-1.5">تسعيرة شحن المنطقة</label>
+        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">تسعيرة شحن المنطقة</label>
         <select
           value={selectedRegionId}
           onChange={handleRegionChange}
-          className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 cursor-pointer"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
         >
           <option value="">-- شحن يدوي / مخصص --</option>
           {shippingRates.map((r) => (
-            <option key={r.id} value={r.id} className="bg-slate-900 text-white">
+            <option key={r.id} value={r.id} className="bg-[color:var(--bg-card)] text-[color:var(--text-heading)]">
               {r.region_name} ({r.rate} ج.م)
             </option>
           ))}
@@ -84,33 +84,33 @@ export default function DiscountAdjustPanel() {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">الخصم</label>
+          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">الخصم</label>
           <input
             type="number"
             min={0}
             value={state.discount_amount}
             onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
-            className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono"
           />
         </div>
         <div>
-          <label className="block text-xs text-slate-400 mb-1.5">تكلفة الشحن</label>
+          <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">تكلفة الشحن</label>
           <input
             type="number"
             min={0}
             value={state.shipping_cost}
             onChange={(e) => setShipping(parseFloat(e.target.value) || 0)}
-            className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs text-slate-400 mb-1.5">حالة الفاتورة</label>
+        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">حالة الفاتورة</label>
         <select
           value={state.status}
           onChange={(e) => setStatus(e.target.value)}
-          className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 cursor-pointer"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
         >
           {STATUS_OPTIONS.map((s) => (
             <option key={s} value={s}>{s}</option>
@@ -119,21 +119,21 @@ export default function DiscountAdjustPanel() {
       </div>
 
       <div>
-        <label className="block text-xs text-slate-400 mb-1.5">ملاحظات الفاتورة</label>
+        <label className="block text-xs text-[color:var(--text-secondary)] mb-1.5">ملاحظات الفاتورة</label>
         <textarea
           value={state.notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={2}
-          className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 resize-none"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 resize-none"
         />
       </div>
 
-      <div className="border-t border-slate-800 pt-4 space-y-2">
-        <div className="flex justify-between text-slate-400 text-xs">
+      <div className="border-t border-[color:var(--border-subtle)] pt-4 space-y-2">
+        <div className="flex justify-between text-[color:var(--text-secondary)] text-xs">
           <span>إجمالي المنتجات</span>
           <span className="font-mono">{formatCurrency(state.sub_total)}</span>
         </div>
-        <div className="flex justify-between text-white text-base font-bold pt-3 border-t border-slate-850">
+        <div className="flex justify-between text-[color:var(--text-heading)] text-base font-bold pt-3 border-t border-[color:var(--border-subtle)]">
           <span>الإجمالي النهائي</span>
           <span className="text-emerald-400 font-mono">{formatCurrency(state.final_total)}</span>
         </div>

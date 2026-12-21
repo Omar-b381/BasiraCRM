@@ -59,15 +59,15 @@ export default function CustomerSelector() {
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+    <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-white font-semibold">بيانات العميل</h3>
+        <h3 className="text-[color:var(--text-heading)] font-semibold">بيانات العميل</h3>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setIsNewCustomer(false)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              !isNewCustomer ? 'bg-indigo-600 text-white' : 'bg-slate-850 text-slate-400 hover:text-slate-200'
+              !isNewCustomer ? 'bg-indigo-600 text-[color:var(--text-heading)]' : 'bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)]'
             }`}
           >
             عميل موجود
@@ -76,7 +76,7 @@ export default function CustomerSelector() {
             type="button"
             onClick={startNewCustomer}
             className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-              isNewCustomer ? 'bg-indigo-600 text-white' : 'bg-slate-850 text-slate-400 hover:text-slate-200'
+              isNewCustomer ? 'bg-indigo-600 text-[color:var(--text-heading)]' : 'bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)]'
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
@@ -87,25 +87,25 @@ export default function CustomerSelector() {
 
       {!isNewCustomer && (
         <div className="relative mb-4">
-          <Search className="absolute start-3 top-3 w-4 h-4 text-slate-500" />
+          <Search className="absolute start-3 top-3 w-4 h-4 text-[color:var(--text-muted)]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث بالاسم أو رقم الهاتف..."
-            className="w-full bg-slate-950 text-white rounded-lg py-2.5 pe-9 ps-3 outline-none border border-slate-800 focus:border-indigo-500 text-sm"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg py-2.5 pe-9 ps-3 outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 text-sm"
           />
           {showDropdown && results.length > 0 && (
-            <div className="absolute z-10 w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden shadow-xl max-h-60 overflow-y-auto">
+            <div className="absolute z-10 w-full mt-1 bg-[color:var(--bg-app)] border border-[color:var(--border-subtle)] rounded-lg overflow-hidden shadow-xl max-h-60 overflow-y-auto">
               {results.map((c) => (
                 <button
                   key={c.customer_id}
                   type="button"
                   onClick={() => selectCustomer(c)}
-                  className="w-full text-end px-4 py-2.5 hover:bg-slate-800 transition-colors flex items-center justify-between border-b border-slate-900 last:border-none"
+                  className="w-full text-end px-4 py-2.5 hover:bg-[color:var(--bg-sunken)] transition-colors flex items-center justify-between border-b border-[color:var(--border-subtle)] last:border-none"
                 >
                   <div>
-                    <p className="text-white text-sm font-medium">{c.name}</p>
-                    <p className="text-slate-500 text-xs font-mono">{c.phone}</p>
+                    <p className="text-[color:var(--text-heading)] text-sm font-medium">{c.name}</p>
+                    <p className="text-[color:var(--text-muted)] text-xs font-mono">{c.phone}</p>
                   </div>
                   {draft.customer_id === c.customer_id && <Check className="w-4 h-4 text-emerald-400" />}
                 </button>
@@ -113,7 +113,7 @@ export default function CustomerSelector() {
             </div>
           )}
           {showDropdown && results.length === 0 && query.trim().length >= 2 && (
-            <div className="absolute z-10 w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg p-3 text-center text-slate-500 text-sm">
+            <div className="absolute z-10 w-full mt-1 bg-[color:var(--bg-app)] border border-[color:var(--border-subtle)] rounded-lg p-3 text-center text-[color:var(--text-muted)] text-sm">
               لا توجد نتائج مطابقة
             </div>
           )}
@@ -122,33 +122,33 @@ export default function CustomerSelector() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-slate-400 mb-1.5">اسم العميل *</label>
+          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">اسم العميل *</label>
           <input
             value={draft.customer_name}
             onChange={(e) => setCustomer({ customer_name: e.target.value })}
             disabled={!isNewCustomer && !!draft.customer_id}
-            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 disabled:opacity-60"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 disabled:opacity-60"
             placeholder="الاسم الثلاثي أو الثنائي"
           />
         </div>
         <div>
-          <label className="block text-sm text-slate-400 mb-1.5">رقم الهاتف *</label>
+          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">رقم الهاتف *</label>
           <input
             value={draft.customer_phone}
             onChange={(e) => setCustomer({ customer_phone: e.target.value })}
             dir="ltr"
             disabled={!isNewCustomer && !!draft.customer_id}
-            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono disabled:opacity-60 text-end"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono disabled:opacity-60 text-end"
             placeholder="01xxxxxxxxx"
           />
         </div>
         <div className="col-span-1 md:col-span-2">
-          <label className="block text-sm text-slate-400 mb-1.5">العنوان</label>
+          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">العنوان</label>
           <input
             value={draft.customer_address || ''}
             onChange={(e) => setCustomer({ customer_address: e.target.value })}
             disabled={!isNewCustomer && !!draft.customer_id}
-            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 disabled:opacity-60"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 disabled:opacity-60"
             placeholder="المحافظة، المدينة، الشارع، تفاصيل الشحن..."
           />
         </div>

@@ -60,20 +60,20 @@ export default function InvoiceTotals() {
   }, [draft.shipping_cost, shippingRates]);
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
-      <h3 className="text-white font-semibold">الإجماليات والحالة</h3>
+    <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl space-y-5">
+      <h3 className="text-[color:var(--text-heading)] font-semibold">الإجماليات والحالة</h3>
 
       {/* Shipping Region Dropdown */}
       <div>
-        <label className="block text-sm text-slate-400 mb-1.5">تسعيرة شحن المنطقة</label>
+        <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">تسعيرة شحن المنطقة</label>
         <select
           value={selectedRegionId}
           onChange={handleRegionChange}
-          className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 cursor-pointer"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
         >
           <option value="">-- شحن يدوي / مخصص --</option>
           {shippingRates.map((r) => (
-            <option key={r.id} value={r.id} className="bg-slate-900 text-white">
+            <option key={r.id} value={r.id} className="bg-[color:var(--bg-card)] text-[color:var(--text-heading)]">
               {r.region_name} ({r.rate} ج.م)
             </option>
           ))}
@@ -82,38 +82,38 @@ export default function InvoiceTotals() {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm text-slate-400 mb-1.5">الخصم (ج.م)</label>
+          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">الخصم (ج.م)</label>
           <input
             type="number"
             min={0}
             value={draft.discount_amount === 0 ? '' : draft.discount_amount}
             onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
             placeholder="0.00"
-            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono"
           />
         </div>
         <div>
-          <label className="block text-sm text-slate-400 mb-1.5">تكلفة الشحن (ج.م)</label>
+          <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">تكلفة الشحن (ج.م)</label>
           <input
             type="number"
             min={0}
             value={draft.shipping_cost === 0 ? '' : draft.shipping_cost}
             onChange={(e) => setShipping(parseFloat(e.target.value) || 0)}
             placeholder="0.00"
-            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono"
+            className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 font-mono"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-sm text-slate-400 mb-1.5">حالة الفاتورة</label>
+        <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">حالة الفاتورة</label>
         <select
           value={draft.status}
           onChange={(e) => setStatus(e.target.value as typeof draft.status)}
-          className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 cursor-pointer"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 cursor-pointer"
         >
           {STATUS_OPTIONS.map((s) => (
-            <option key={s} value={s} className="bg-slate-900 text-white">
+            <option key={s} value={s} className="bg-[color:var(--bg-card)] text-[color:var(--text-heading)]">
               {s}
             </option>
           ))}
@@ -121,18 +121,18 @@ export default function InvoiceTotals() {
       </div>
 
       <div>
-        <label className="block text-sm text-slate-400 mb-1.5">ملاحظات الفاتورة</label>
+        <label className="block text-sm text-[color:var(--text-secondary)] mb-1.5">ملاحظات الفاتورة</label>
         <textarea
           value={draft.notes || ''}
           onChange={(e) => setNotes(e.target.value)}
           rows={3}
           placeholder="شروط التسليم، مواعيد الاستلام، أو تفاصيل شحن إضافية..."
-          className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 resize-none"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-lg px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 resize-none"
         />
       </div>
 
-      <div className="border-t border-slate-800 pt-4 space-y-3">
-        <div className="flex justify-between text-slate-400 text-sm">
+      <div className="border-t border-[color:var(--border-subtle)] pt-4 space-y-3">
+        <div className="flex justify-between text-[color:var(--text-secondary)] text-sm">
           <span>إجمالي المنتجات</span>
           <span className="font-mono">{formatCurrency(draft.sub_total)}</span>
         </div>
@@ -143,12 +143,12 @@ export default function InvoiceTotals() {
           </div>
         )}
         {draft.shipping_cost > 0 && (
-          <div className="flex justify-between text-slate-400 text-sm">
+          <div className="flex justify-between text-[color:var(--text-secondary)] text-sm">
             <span>تكلفة الشحن</span>
             <span className="font-mono">+ {formatCurrency(draft.shipping_cost)}</span>
           </div>
         )}
-        <div className="flex justify-between text-white text-lg font-bold pt-2 border-t border-slate-800">
+        <div className="flex justify-between text-[color:var(--text-heading)] text-lg font-bold pt-2 border-t border-[color:var(--border-subtle)]">
           <span>الإجمالي النهائي</span>
           <span className="text-xl text-indigo-400 font-mono">{formatCurrency(draft.final_total)}</span>
         </div>

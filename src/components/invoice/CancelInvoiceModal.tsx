@@ -27,16 +27,16 @@ export default function CancelInvoiceModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-50 p-6" dir="rtl">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+    <div className="fixed inset-0 bg-[color:var(--bg-app)]/80 backdrop-blur-sm flex items-center justify-center z-50 p-6" dir="rtl">
+      <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl w-full max-w-md p-6 shadow-2xl">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-full bg-red-950/30 flex items-center justify-center shrink-0 border border-red-850">
+          <div className="w-10 h-10 rounded-full bg-[#F7E3E1]/30 flex items-center justify-center shrink-0 border border-red-850">
             <Ban className="w-5 h-5 text-red-400" />
           </div>
-          <h3 className="text-white font-semibold text-sm">إلغاء الفاتورة رقم #{invoiceId}</h3>
+          <h3 className="text-[color:var(--text-heading)] font-semibold text-sm">إلغاء الفاتورة رقم #{invoiceId}</h3>
         </div>
 
-        <p className="text-slate-400 text-xs mb-4 leading-relaxed">
+        <p className="text-[color:var(--text-secondary)] text-xs mb-4 leading-relaxed">
           سيتم تغيير حالة الفاتورة إلى "ملغاة". لن يتم حذفها نهائياً وستظل في السجل المالي لأغراض التتبع والتدقيق المحاسبي.
         </p>
 
@@ -45,7 +45,7 @@ export default function CancelInvoiceModal({
           onChange={(e) => setReason(e.target.value)}
           placeholder="سبب الإلغاء (اختياري)..."
           rows={2}
-          className="w-full bg-slate-950 text-white rounded-xl px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 resize-none mb-4"
+          className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-heading)] rounded-xl px-4 py-2.5 text-sm outline-none border border-[color:var(--border-subtle)] focus:border-indigo-500 resize-none mb-4"
         />
 
         {error && <p className="text-red-400 text-xs mb-3 font-semibold">{error}</p>}
@@ -54,14 +54,14 @@ export default function CancelInvoiceModal({
           <button
             onClick={onClose}
             disabled={loading}
-            className="flex-1 bg-slate-850 hover:bg-slate-800 text-slate-350 py-2.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50"
+            className="flex-1 bg-[color:var(--bg-sunken)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] py-2.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50"
           >
             تراجع
           </button>
           <button
             onClick={confirmCancel}
             disabled={loading}
-            className="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-550 text-white py-2.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-2 bg-[#B02A25] hover:bg-red-550 text-[color:var(--text-heading)] py-2.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
