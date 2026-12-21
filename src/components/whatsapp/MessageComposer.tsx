@@ -207,7 +207,7 @@ export default function MessageComposer({
   };
 
   return (
-    <div className="p-4 border-t border-gray-800 bg-gray-900/10 flex flex-col gap-3 backdrop-blur-md relative">
+    <div className="p-4 border-t border-[color:var(--border-subtle)] bg-[color:var(--bg-card)]/10 flex flex-col gap-3 backdrop-blur-md relative">
       
       {/* مدخل ملف مخفي */}
       <input
@@ -219,7 +219,7 @@ export default function MessageComposer({
 
       {/* توست الذكاء الاصطناعي */}
       {showAiToast && (
-        <div className="absolute top-[-45px] start-4 bg-indigo-650/90 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-indigo-500/30 flex items-center gap-1.5 animate-bounce shadow-lg">
+        <div className="absolute top-[-45px] start-4 bg-[color:var(--primary)]/90 text-[color:var(--text-heading)] text-xs font-bold px-3 py-1.5 rounded-xl border border-indigo-500/30 flex items-center gap-1.5 animate-bounce shadow-lg">
           <Brain className="w-3.5 h-3.5 text-amber-400" />
           <span>تم توليد الرد الذكي المقترح بنجاح!</span>
         </div>
@@ -231,7 +231,7 @@ export default function MessageComposer({
           <button
             key={idx}
             onClick={() => setMessage(reply)}
-            className="text-xs font-bold bg-gray-955/40 hover:bg-indigo-600/10 border border-gray-850 hover:border-indigo-500/20 text-gray-400 hover:text-white px-2.5 py-1.5 rounded-xl transition-all shrink-0 active:scale-95"
+            className="text-xs font-bold bg-[color:var(--bg-card)]/40 hover:bg-indigo-600/10 border border-[color:var(--border-subtle)] hover:border-indigo-500/20 text-[color:var(--text-secondary)] hover:text-white px-2.5 py-1.5 rounded-xl transition-all shrink-0 active:scale-95"
           >
             {reply.length > 30 ? reply.substring(0, 30) + '...' : reply}
           </button>
@@ -239,14 +239,14 @@ export default function MessageComposer({
       </div>
 
       {/* شريط أدوات الكتابة */}
-      <div className="flex items-center justify-between border-t border-gray-800/40 pt-2 pb-0.5">
+      <div className="flex items-center justify-between border-t border-[color:var(--border-subtle)]/40 pt-2 pb-0.5">
         <div className="flex items-center gap-2">
           {/* القوالب الجاهزة */}
           {hasTemplates && (
             <button aria-label="قوالب واتساب الذكية"
               onClick={onOpenTemplates}
               title="قوالب واتساب الذكية"
-              className="p-2 bg-gray-950/40 hover:bg-indigo-600/10 text-indigo-400 border border-gray-850 hover:border-indigo-500/20 rounded-xl transition-all active:scale-95"
+              className="p-2 bg-[color:var(--bg-app)]/40 hover:bg-indigo-600/10 text-indigo-400 border border-[color:var(--border-subtle)] hover:border-indigo-500/20 rounded-xl transition-all active:scale-95"
             >
               <Sparkles className="w-3.5 h-3.5" />
             </button>
@@ -260,7 +260,7 @@ export default function MessageComposer({
             className={`p-2 border rounded-xl transition-all active:scale-95 ${
               attachment 
                 ? 'bg-emerald-600/10 text-emerald-400 border-emerald-500/30' 
-                : 'bg-gray-950/40 hover:bg-gray-900 text-gray-500 border-gray-850'
+                : 'bg-[color:var(--bg-app)]/40 hover:bg-[color:var(--bg-card)] text-[color:var(--text-muted)] border-[color:var(--border-subtle)]'
             }`}
           >
             <Paperclip className="w-3.5 h-3.5" />
@@ -270,7 +270,7 @@ export default function MessageComposer({
           <button aria-label="اقتراح ذكي بالرد (AI)"
             onClick={handleSmartReply}
             title="اقتراح ذكي بالرد (AI)"
-            className="p-2 bg-gray-950/40 hover:bg-indigo-600/10 text-amber-400 border border-gray-850 hover:border-amber-500/20 rounded-xl transition-all active:scale-95"
+            className="p-2 bg-[color:var(--bg-app)]/40 hover:bg-indigo-600/10 text-amber-400 border border-[color:var(--border-subtle)] hover:border-amber-500/20 rounded-xl transition-all active:scale-95"
           >
             <Brain className="w-3.5 h-3.5" />
           </button>
@@ -279,7 +279,7 @@ export default function MessageComposer({
           <button aria-label="ترجمة النص المكتوب"
             onClick={handleTranslate}
             title="ترجمة النص المكتوب"
-            className="p-2 bg-gray-950/40 hover:bg-indigo-600/10 text-cyan-400 border border-gray-850 hover:border-cyan-500/20 rounded-xl transition-all active:scale-95"
+            className="p-2 bg-[color:var(--bg-app)]/40 hover:bg-indigo-600/10 text-cyan-400 border border-[color:var(--border-subtle)] hover:border-cyan-500/20 rounded-xl transition-all active:scale-95"
           >
             <Languages className="w-3.5 h-3.5" />
           </button>
@@ -291,7 +291,7 @@ export default function MessageComposer({
           className={`flex items-center gap-1.5 px-3 py-1.5 border rounded-xl text-xs font-bold transition-all active:scale-95 ${
             isInternal
               ? 'bg-amber-600/10 text-amber-400 border-amber-500/30 shadow-inner'
-              : 'bg-gray-950/40 hover:bg-gray-900 text-gray-500 border-gray-850'
+              : 'bg-[color:var(--bg-app)]/40 hover:bg-[color:var(--bg-card)] text-[color:var(--text-muted)] border-[color:var(--border-subtle)]'
           }`}
         >
           <Lock className="w-3 h-3" />
@@ -301,7 +301,7 @@ export default function MessageComposer({
 
       {/* المرفق المحدد أو جاري الرفع */}
       {isUploading && (
-        <div className="flex items-center gap-2 bg-gray-950/40 border border-gray-800 p-2 rounded-xl text-xs text-indigo-400 font-bold">
+        <div className="flex items-center gap-2 bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)] p-2 rounded-xl text-xs text-indigo-400 font-bold">
           <svg className="animate-spin h-3.5 w-3.5 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
@@ -311,7 +311,7 @@ export default function MessageComposer({
       )}
 
       {attachment && (
-        <div className="flex items-center gap-2 bg-emerald-950/20 border border-emerald-500/15 p-2 rounded-xl text-xs text-emerald-400 font-bold justify-between font-sans">
+        <div className="flex items-center gap-2 bg-[#DDEFE7]/20 border border-emerald-500/15 p-2 rounded-xl text-xs text-emerald-400 font-bold justify-between font-sans">
           <div className="flex items-center gap-1.5 min-w-0">
             <FileText className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{attachment.name}</span>
@@ -324,10 +324,10 @@ export default function MessageComposer({
 
       {/* حقل الإدخال والإرسال */}
       <div className="flex items-end gap-3">
-        <div className={`flex-1 bg-gray-950/40 border rounded-2xl overflow-hidden transition-all duration-200 ${
+        <div className={`flex-1 bg-[color:var(--bg-app)]/40 border rounded-2xl overflow-hidden transition-all duration-200 ${
           isInternal 
-            ? 'border-amber-500/50 bg-amber-955/5 focus-within:border-amber-500' 
-            : 'border-gray-800/80 focus-within:border-indigo-500/50'
+            ? 'border-amber-500/50 bg-[#FBF3E4]/5 focus-within:border-amber-500' 
+            : 'border-[color:var(--border-subtle)]/80 focus-within:border-indigo-500/50'
         }`}>
           <textarea
             ref={textareaRef}
@@ -336,7 +336,7 @@ export default function MessageComposer({
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={isInternal ? "اكتب ملاحظة داخلية للفريق..." : "اكتب رسالتك هنا..."}
-            className="w-full bg-transparent border-0 px-4 py-3 text-xs text-gray-200 focus:outline-none resize-none font-semibold leading-relaxed placeholder-gray-500"
+            className="w-full bg-transparent border-0 px-4 py-3 text-xs text-[color:var(--text-heading)] focus:outline-none resize-none font-semibold leading-relaxed placeholder-gray-500"
             style={{ minHeight: '40px', maxHeight: '120px' }}
           />
         </div>
@@ -345,7 +345,7 @@ export default function MessageComposer({
           onClick={handleSend}
           disabled={(!message.trim() && !attachment) || isUploading}
           isLoading={isSending}
-          className={`h-[40px] px-5 rounded-2xl ${isInternal ? 'bg-amber-600 hover:bg-amber-500 text-white' : ''}`}
+          className={`h-[40px] px-5 rounded-2xl ${isInternal ? 'bg-amber-600 hover:bg-amber-500 text-[color:var(--text-heading)]' : ''}`}
           icon={<Send className="w-4 h-4 rotate-180" />}
         >
           {isInternal ? 'حفظ الملاحظة' : 'إرسال'}
