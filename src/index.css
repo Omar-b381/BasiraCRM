@@ -193,10 +193,10 @@ aside .text-slate-100, aside .text-slate-200 {
 .text-cyan-400    { color: #0369A1 !important; }
 .text-purple-400  { color: #7C3AED !important; }
 .text-red-400     { color: #DC2626 !important; }
-.text-gray-300, .text-gray-400,
-.text-slate-300, .text-slate-400 { color: #4A5A52 !important; }
-.text-gray-500, .text-slate-500,
-.text-gray-600, .text-slate-600   { color: #7A877E !important; }
+
+/* gray/slate 300-600 no longer need an override: after the matrix fix they
+   resolve to --text-secondary (6.74:1) and --text-tertiary (5.19:1) on their
+   own, and the old #7A877E override was actually *worse* at 3.46:1. */
 
 /* ── hover:text-white → داكن بدلاً من أبيض ──────────────────── */
 /* الهوفر على الخلفيات الرمادية/السجيل: يصبح نص داكن */
