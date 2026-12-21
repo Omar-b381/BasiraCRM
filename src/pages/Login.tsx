@@ -39,13 +39,16 @@ export default function Login() {
         setError('الحساب غير مفعّل في النظام. راجع مدير النظام.');
         return;
       }
-      login({
+      const employee = {
         id: profile.user_id,
         name: profile.display_name,
         username: authData.user.email || username.trim(),
         role: profile.role === 'manager' ? 'supervisor' : profile.role === 'viewer' ? 'agent' : profile.role,
         permissions: profile.permissions || [],
-      });
+      };
+      login(employee as any);
+      // Hand the fresh Auth token to the main process immediately.
+      window.electronAPI?.auth?.sessionLogin({ ...employee, accessToken: authData.session?.access_token ?? null });
     } catch (err) {
       console.error(err);
       setError('حدث خطأ في الاتصال بالخادم، يرجى التحقق من إعدادات الاتصال السحابي.');

@@ -29,7 +29,8 @@ export const updateSupabaseClient = (url: string, anonKey: string) => {
 
 // Proxy to allow dynamic redirection of calls to the active client
 export const supabase = new Proxy({} as SupabaseClient, {
-  get(target, prop, receiver) {
-    return Reflect.get(activeClient, prop, receiver);
+  get(_target, prop) {
+    const value = Reflect.get(activeClient, prop, activeClient);
+    return typeof value === 'function' ? value.bind(activeClient) : value;
   }
 });
