@@ -568,6 +568,7 @@ export function setupSettingsIPC(store: Store) {
   // إدارة الجلسة النشطة (Session Management)
   // ═══════════════════════════════════════════
   ipcMain.handle('auth:sessionLogin', async (_, employee) => {
+    console.log('sessionLogin token:', employee?.accessToken ? `present (${employee.accessToken.length})` : 'MISSING');
     if (employee?.accessToken) setSessionToken(employee.accessToken);
     setSessionEmployee(employee);
     return { success: true };
