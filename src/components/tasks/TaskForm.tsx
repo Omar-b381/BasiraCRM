@@ -198,7 +198,7 @@ export default function TaskForm({
     >
       <form onSubmit={handleSubmit} className="space-y-4" dir="rtl">
         {error && (
-          <div className="p-3 bg-red-950/30 border border-red-500/20 text-red-400 text-xs rounded-xl flex items-center gap-2">
+          <div className="p-3 bg-[#F7E3E1] border border-[#E4BCB8] text-[#B02A25] text-xs rounded-xl flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span className="font-semibold">{error}</span>
           </div>
@@ -215,24 +215,24 @@ export default function TaskForm({
 
         {/* Description */}
         <div>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5">ملاحظات / وصف المهمة</label>
+          <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">ملاحظات / وصف المهمة</label>
           <textarea
             placeholder="تفاصيل إضافية للمتابعة..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
-            className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 resize-none"
+            className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 resize-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           {/* Type */}
           <div>
-            <label className="block text-xs font-semibold text-gray-400 mb-1.5">نوع المهمة</label>
+            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">نوع المهمة</label>
             <select
               value={type}
               onChange={(e) => setType(e.target.value as TaskType)}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
+              className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             >
               <option value="متابعة" style={{ color: 'var(--bg-sidebar)' }}>متابعة عامة</option>
               <option value="مكالمة" style={{ color: 'var(--bg-sidebar)' }}>مكالمة هاتفية</option>
@@ -245,11 +245,11 @@ export default function TaskForm({
 
           {/* Priority */}
           <div>
-            <label className="block text-xs font-semibold text-gray-400 mb-1.5">أولوية المهمة</label>
+            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">أولوية المهمة</label>
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
+              className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             >
               <option value="عاجلة" style={{ color: 'var(--bg-sidebar)' }}>🔴 عاجلة جداً</option>
               <option value="عالية" style={{ color: 'var(--bg-sidebar)' }}>🟡 عالية الأهمية</option>
@@ -262,7 +262,7 @@ export default function TaskForm({
         <div className="grid grid-cols-2 gap-4">
           {/* Due Date */}
           <div>
-            <label className="block text-xs font-semibold text-gray-400 mb-1.5 flex items-center gap-1.5">
+            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" />
               <span>تاريخ الاستحقاق</span>
             </label>
@@ -270,18 +270,18 @@ export default function TaskForm({
               type="datetime-local"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
+              className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             />
           </div>
 
           {/* Status (Only in Edit mode) */}
           <div>
-            <label className="block text-xs font-semibold text-gray-400 mb-1.5">حالة المهمة</label>
+            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">حالة المهمة</label>
             <select
               value={status}
               disabled={!task}
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-50"
+              className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-50"
             >
               <option value="معلقة" style={{ color: 'var(--bg-sidebar)' }}>معلقة</option>
               <option value="قيد التنفيذ" style={{ color: 'var(--bg-sidebar)' }}>قيد التنفيذ</option>
@@ -293,7 +293,7 @@ export default function TaskForm({
 
         {/* Customer Search Autocomplete */}
         <div className="relative" ref={dropdownRef}>
-          <label className="block text-xs font-semibold text-gray-400 mb-1.5">ربط بعميل من جهات الاتصال (اختياري)</label>
+          <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5">ربط بعميل من جهات الاتصال (اختياري)</label>
           <div className="relative">
             <input
               type="text"
@@ -301,18 +301,18 @@ export default function TaskForm({
               value={customerSearch}
               onChange={(e) => setCustomerSearch(e.target.value)}
               disabled={!!selectedCustomerId}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl pe-10 ps-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-70 disabled:bg-gray-950/20"
+              className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl pe-10 ps-4 py-2.5 text-sm text-[color:var(--text-heading)] placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-70 disabled:bg-[color:var(--bg-app)]/20"
             />
             {selectedCustomerId ? (
               <button
                 type="button"
                 onClick={handleClearCustomer}
-                className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 bg-gray-800/40 hover:bg-gray-700/60 p-0.5 rounded-lg transition-all"
+                className="absolute start-3 top-1/2 -translate-y-1/2 text-[color:var(--text-secondary)] hover:text-[color:#B02A25] bg-[color:var(--bg-sunken)]/40 hover:bg-[color:var(--bg-sunken)] p-0.5 rounded-lg transition-all"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             ) : (
-              <Search className="w-4 h-4 text-gray-500 absolute start-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[color:var(--text-muted)] absolute start-3.5 top-1/2 -translate-y-1/2" />
             )}
 
             {searchLoading && (
@@ -322,15 +322,15 @@ export default function TaskForm({
 
           {/* Autocomplete Dropdown */}
           {showDropdown && searchResults.length > 0 && (
-            <div className="absolute z-10 w-full mt-1 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl overflow-hidden max-h-48 overflow-y-auto">
+            <div className="absolute z-10 w-full mt-1 bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-xl shadow-2xl overflow-hidden max-h-48 overflow-y-auto">
               {searchResults.map((cust) => (
                 <div
                   key={cust.id}
                   onClick={() => handleSelectCustomer(cust)}
-                  className="px-4 py-2.5 hover:bg-indigo-600/10 cursor-pointer text-xs font-semibold border-b border-gray-850/30 last:border-0 flex items-center justify-between text-gray-300 hover:text-white"
+                  className="px-4 py-2.5 hover:bg-[color:var(--bg-sunken)] cursor-pointer text-xs font-semibold border-b border-[color:var(--border-subtle)] last:border-0 flex items-center justify-between text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)]"
                 >
                   <span>{cust.name}</span>
-                  <span className="text-gray-500 text-xs">{cust.phone}</span>
+                  <span className="text-[color:var(--text-muted)] text-xs">{cust.phone}</span>
                 </div>
               ))}
             </div>
@@ -340,14 +340,14 @@ export default function TaskForm({
         {/* Assignee Selection (Only visible to Admin or Supervisor) */}
         {isAdminOrSupervisor ? (
           <div>
-            <label className="block text-xs font-semibold text-gray-400 mb-1.5 flex items-center gap-1.5">
+            <label className="block text-xs font-semibold text-[color:var(--text-secondary)] mb-1.5 flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
               <span>تكليف الموظف المسؤول</span>
             </label>
             <select
               value={assignedTo}
               onChange={(e) => setAssignedTo(e.target.value)}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
+              className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2.5 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             >
               {employees.map((emp: any) => (
                 <option key={emp.id} value={emp.id} style={{ color: 'var(--bg-sidebar)' }}>
@@ -357,38 +357,38 @@ export default function TaskForm({
             </select>
           </div>
         ) : (
-          <div className="text-xs text-gray-500 bg-gray-800/10 px-3 py-2 rounded-xl flex items-center gap-1.5">
+          <div className="text-xs text-[color:var(--text-muted)] bg-[color:var(--bg-sunken)]/10 px-3 py-2 rounded-xl flex items-center gap-1.5">
             <Info className="w-3.5 h-3.5" />
             <span>سيتم تعيينك تلقائياً كمسؤول عن تنفيذ هذه المهمة.</span>
           </div>
         )}
 
         {/* Reminder Settings */}
-        <div className="p-4 bg-gray-950/20 border border-gray-850 rounded-2xl space-y-3">
+        <div className="p-4 bg-[color:var(--bg-app)]/20 border border-[color:var(--border-subtle)] rounded-2xl space-y-3">
           <div className="flex items-center gap-2">
             <input
               type="checkbox"
               id="enableReminder"
               checked={enableReminder}
               onChange={(e) => setEnableReminder(e.target.checked)}
-              className="w-4 h-4 rounded text-indigo-650 bg-gray-900 border-gray-800 focus:ring-indigo-500"
+              className="w-4 h-4 rounded text-indigo-650 bg-[color:var(--bg-card)] border-[color:var(--border-subtle)] focus:ring-indigo-500"
             />
-            <label htmlFor="enableReminder" className="text-xs font-bold text-gray-300 cursor-pointer">
+            <label htmlFor="enableReminder" className="text-xs font-bold text-[color:var(--text-secondary)] cursor-pointer">
               تفعيل منبه التذكير التلقائي (Desktop Notification)
             </label>
           </div>
 
           {enableReminder && (
             <div className="animate-fadeIn">
-              <label className="block text-xs font-bold text-gray-400 mb-1">وقت التنبيه</label>
+              <label className="block text-xs font-bold text-[color:var(--text-secondary)] mb-1">وقت التنبيه</label>
               <input
                 type="datetime-local"
                 value={reminderAt}
                 onChange={(e) => setReminderAt(e.target.value)}
                 required={enableReminder}
-                className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
+                className="w-full bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] rounded-xl px-4 py-2 text-sm text-[color:var(--text-heading)] focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
               />
-              <p className="text-[9px] text-gray-500 mt-1 leading-relaxed">
+              <p className="text-[9px] text-[color:var(--text-muted)] mt-1 leading-relaxed">
                 سيقوم النظام بإرسال إشعار للنظام عند حلول هذا الوقت لتذكيرك بالمتابعة الفورية.
               </p>
             </div>
@@ -396,7 +396,7 @@ export default function TaskForm({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex gap-3 pt-3 border-t border-gray-800/30">
+        <div className="flex gap-3 pt-3 border-t border-[color:var(--border-subtle)]/30">
           <Button
             type="button"
             variant="outline"
