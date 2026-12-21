@@ -262,6 +262,9 @@ export function setupSupabaseIPC(store: Store) {
       const fromDate = dateRange?.from || new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
       const toDate = dateRange?.to || new Date().toISOString();
 
+      // Paginate: Supabase caps a single response at 1000 rows; totals must not truncate.
+      const PAGE = 1000; const all: any[] = [];
+      for (let offset = 0; ; offset += PAGE) {
       const { data, error } = await client
         .from('invoices')
         .select(`
@@ -284,11 +287,14 @@ export function setupSupabaseIPC(store: Store) {
         `)
         .gte('invoice_date', fromDate)
         .lte('invoice_date', toDate)
-        .order('invoice_date', { ascending: false });
+        .order('invoice_date', { ascending: false })
+        .range(offset, offset + PAGE - 1);
 
       if (error) throw error;
-
-      return { success: true, data: data || [] };
+      all.push(...(data || []));
+      if (!data || data.length < PAGE) break;
+      }
+      return { success: true, data: all };
     } catch (err) {
       return {
         success: false,

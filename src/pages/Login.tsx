@@ -43,7 +43,7 @@ export default function Login() {
         id: profile.user_id,
         name: profile.display_name,
         username: authData.user.email || username.trim(),
-        role: profile.role === 'manager' ? 'supervisor' : profile.role === 'viewer' ? 'agent' : profile.role,
+        role: profile.role, // canonical DB role, no UI remapping (viewer must not see agent actions)
         permissions: profile.permissions || [],
       };
       login(employee as any);

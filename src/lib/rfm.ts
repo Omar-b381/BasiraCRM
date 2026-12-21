@@ -1,4 +1,5 @@
 import type { Contact, RFMScore, RFMSegment } from '../types/contact.types';
+import { countsAsSale } from './orderStatus';
 
 export interface InvoiceItemRecord {
   product_name: string;
@@ -43,7 +44,7 @@ export function calculateRawMetrics(invoices: InvoiceRecord[]): Map<string, Cust
 
   for (const inv of invoices) {
     if (!inv.customer_id) continue;
-    if (inv.status === 'ملغي') continue; // Exclude cancelled invoices
+    if (!countsAsSale(inv.status)) continue; // Exclude cancelled/returned (canonical statuses)
     const existing = metricsMap.get(inv.customer_id);
     const orderDate = new Date(inv.invoice_date).getTime();
     const daysSince = Math.floor((now - orderDate) / (1000 * 60 * 60 * 24));

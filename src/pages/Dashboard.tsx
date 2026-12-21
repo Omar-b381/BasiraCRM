@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { countsAsSale } from '../lib/orderStatus';
 import { Users, DollarSign, ShoppingBag, MessageSquare, ArrowUpRight, TrendingUp, Sparkles, Loader2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
 import { useContactsStore } from '../store/useContactsStore';
@@ -41,7 +42,7 @@ export default function Dashboard() {
         const invoices: InvoiceRecord[] = rfmRes.data || [];
 
         // حساب KPIs
-        const totalSales = invoices.reduce((sum, inv) => sum + (inv.final_total || 0), 0);
+        const totalSales = invoices.filter((inv:any)=>countsAsSale(inv.status)).reduce((sum, inv) => sum + (inv.final_total || 0), 0);
         const totalOrders = invoices.length;
         const avgOrderValue = totalOrders > 0 ? Math.round(totalSales / totalOrders) : 0;
 

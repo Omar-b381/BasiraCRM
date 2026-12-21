@@ -1,0 +1,55 @@
+// Single source of truth for order statuses (Phase 0, UI rebuild plan).
+// Legacy Arabic values found in code/data are normalized here; every
+// screen and metric must go through this module, never compare raw strings.
+
+export type OrderStatus =
+  | 'review'     // قيد المراجعة / جديد
+  | 'confirmed'  // مؤكد
+  | 'shipped'    // تم الشحن
+  | 'in_transit' // قيد التوصيل / في الطريق
+  | 'delivered'  // تم التسليم / تسليم ناجح
+  | 'returned'   // مرتجع
+  | 'cancelled'; // ملغاة / ملغي
+
+const LEGACY_MAP: Record<string, OrderStatus> = {
+  'جديد': 'review',
+  'قيد المراجعة': 'review',
+  'قيد التنفيذ': 'review',
+  'مؤكد': 'confirmed',
+  'تم التأكيد': 'confirmed',
+  'تم الشحن': 'shipped',
+  'قيد التوصيل': 'in_transit',
+  'في الطريق': 'in_transit',
+  'تم التسليم': 'delivered',
+  'تسليم ناجح': 'delivered',
+  'مرتجع': 'returned',
+  'تم الإرجاع': 'returned',
+  'ملغاة': 'cancelled',
+  'ملغي': 'cancelled',
+  'ملغية': 'cancelled',
+};
+
+export function normalizeOrderStatus(raw: string | null | undefined): OrderStatus | null {
+  if (!raw) return null;
+  return LEGACY_MAP[raw.trim()] ?? null;
+}
+
+export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
+  review: 'قيد المراجعة',
+  confirmed: 'مؤكد',
+  shipped: 'تم الشحن',
+  in_transit: 'في الطريق',
+  delivered: 'تم التسليم',
+  returned: 'مرتجع',
+  cancelled: 'ملغاة',
+};
+
+/** Statuses that count as real sales in RFM and sales totals. */
+export function countsAsSale(raw: string | null | undefined): boolean {
+  const s = normalizeOrderStatus(raw);
+  return s !== null && s !== 'cancelled' && s !== 'returned';
+}
+
+export function isCancelled(raw: string | null | undefined): boolean {
+  return normalizeOrderStatus(raw) === 'cancelled';
+}

@@ -28,7 +28,7 @@ export interface Employee {
   name: string;
   username: string;
   password?: string;
-  role: 'admin' | 'supervisor' | 'agent';
+  role: 'admin' | 'manager' | 'supervisor' | 'agent' | 'viewer';
   permissions: string[];
 }
 
