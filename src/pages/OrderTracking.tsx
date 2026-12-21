@@ -153,7 +153,11 @@ export default function OrderTracking() {
       if (res.success && res.data) {
         const mapped: ExcelMatchRow[] = res.data.map((row: any) => ({
           ...row,
-          selected: row.crmStatus !== null, // تحديد الفواتير الموجودة بالنظام تلقائياً
+          // نحدد تلقائيًا ما تغيّرت حالته فعلًا فقط. الصف الموجود بحالة مطابقة
+          // ليس تغييرًا، وتحديده يملأ المراجعة بضجيج بلا معنى.
+          selected:
+            row.crmStatus !== null &&
+            normalizeOrderStatus(row.crmStatus) !== normalizeOrderStatus(row.proposedStatus),
         }));
         setMatchData(mapped);
         setShowMatchModal(true);
@@ -717,7 +721,13 @@ export default function OrderTracking() {
                 </span>
               </div>
               <div className="text-xs">
-                <span className="text-indigo-500 font-semibold block">المحدد للتحديث</span>
+                <span className="text-[color:var(--text-muted)] font-semibold block">حالة مختلفة فعلًا</span>
+                <span className="text-sm font-bold text-[color:var(--text-heading)] mt-0.5 block">
+                  {matchData.filter(r => r.crmStatus !== null && normalizeOrderStatus(r.crmStatus) !== normalizeOrderStatus(r.proposedStatus)).length}
+                </span>
+              </div>
+              <div className="text-xs">
+                <span className="text-[color:var(--text-muted)] font-semibold block">المحدد للتحديث</span>
                 <span className="text-sm font-bold text-indigo-400 mt-0.5 block">
                   {matchData.filter(r => r.selected).length}
                 </span>
@@ -747,7 +757,7 @@ export default function OrderTracking() {
                       <th className="py-3 px-4">رقم البوليصة</th>
                       <th className="py-3 px-4">الحالة في Excel</th>
                       <th className="py-3 px-4">الحالة الحالية في النظام</th>
-                      <th className="py-3 px-6 text-center">الحالة الجديدة (مطابقة Excel)</th>
+                      <th className="py-3 px-6 text-center">الفرق: الحالية ← المقترحة من الملف</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800/30 text-[11px] text-[color:var(--text-secondary)] bg-[color:var(--bg-card)]/10">
@@ -760,7 +770,7 @@ export default function OrderTracking() {
                               aria-label="تحديد هذا الصف"
                               type="checkbox"
                               checked={row.selected}
-                              disabled={!exists}
+                              disabled={!exists || normalizeOrderStatus(row.crmStatus) === normalizeOrderStatus(row.proposedStatus)}
                               onChange={e => {
                                 const val = e.target.checked;
                                 setMatchData(prev =>
@@ -787,12 +797,20 @@ export default function OrderTracking() {
                             )}
                           </td>
                           <td className="py-3 px-6 text-center">
-                            {exists ? (
-                              <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${statusChipClass(row.proposedStatus)}`}>
-                                {row.proposedStatus}
-                              </span>
-                            ) : (
+                            {!exists ? (
                               <span className="text-[color:var(--text-muted)]">—</span>
+                            ) : normalizeOrderStatus(row.crmStatus) === normalizeOrderStatus(row.proposedStatus) ? (
+                              <span className="text-[10px] font-semibold text-[color:var(--text-muted)]">لا تغيير</span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="text-[10px] font-semibold text-[color:var(--text-muted)] line-through">
+                                  {row.crmStatus}
+                                </span>
+                                <span aria-hidden="true" className="text-[color:var(--text-muted)]">←</span>
+                                <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold border ${statusChipClass(row.proposedStatus)}`}>
+                                  {row.proposedStatus}
+                                </span>
+                              </span>
                             )}
                           </td>
                         </tr>
