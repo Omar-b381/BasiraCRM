@@ -59,7 +59,7 @@ export default function CampaignProgressBar({
 
           <div className="w-full bg-white/5 h-3.5 rounded-full overflow-hidden p-0.5 border border-white/5">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-orange-500 to-[var(--primary)] shadow-[0_0_12px_rgba(255,102,50,0.5)] transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-gradient-to-l from-emerald-600 to-[var(--primary)] shadow-[0_0_12px_rgba(14,122,95,0.5)] transition-all duration-500 ease-out"
               style={{ width: `${percentage}%` }}
             />
           </div>
@@ -86,7 +86,7 @@ export default function CampaignProgressBar({
             <Button
               onClick={onClose}
               className="px-6 py-2 rounded-xl text-white font-bold"
-              style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.30)' }}
+              style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(14,122,95,0.30)' }}
             >
               إغلاق
             </Button>

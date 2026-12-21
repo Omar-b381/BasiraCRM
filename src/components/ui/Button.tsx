@@ -23,11 +23,11 @@ export default function Button({
     <button
       disabled={disabled || isLoading}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none disabled:scale-100',
+        'inline-flex items-center justify-center gap-2 font-extrabold rounded-[10px] transition-all duration-150 active:translate-y-px disabled:opacity-45 disabled:cursor-not-allowed',
         {
-          'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20': variant === 'primary',
-          'bg-gray-800 hover:bg-gray-700 text-gray-100 border border-gray-700': variant === 'secondary',
-          'bg-transparent hover:bg-gray-950 text-gray-300 border border-gray-800 hover:border-gray-700': variant === 'outline',
+          'text-white shadow-md hover:brightness-110': variant === 'primary',
+          'bg-white border hover:bg-[#FBF7EE]': variant === 'secondary',
+          'bg-transparent border hover:bg-[#FBF7EE]': variant === 'outline',
           'bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/20': variant === 'danger',
         },
         {
@@ -37,6 +37,9 @@ export default function Button({
         },
         className
       )}
+      style={variant === 'primary' ? { background: 'var(--primary)', color: '#fff', boxShadow: 'var(--shadow-primary)' }
+        : variant === 'danger' ? { background: 'var(--danger)', color: '#fff' }
+        : { color: 'var(--text-heading)', borderColor: 'var(--border-strong)' }}
       {...props}
     >
       {isLoading ? (

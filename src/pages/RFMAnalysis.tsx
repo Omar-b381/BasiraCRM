@@ -239,7 +239,7 @@ export default function RFMAnalysis() {
                     }}
                     disabled={segmentCustomers.length === 0}
                     className="w-full py-3 rounded-2xl text-white font-bold"
-                    style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.20)' }}
+                    style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(14,122,95,0.20)' }}
                     icon={<Send className="w-4 h-4 rotate-180" />}
                   >
                     تجهيز وإطلاق الحملة التسويقية

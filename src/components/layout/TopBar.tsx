@@ -182,12 +182,12 @@ export default function TopBar() {
           className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl"
           style={{
             background: 'linear-gradient(135deg, #E6F2EC, #FFF8EE)',
-            border: '1px solid rgba(255,102,50,0.25)'
+            border: '1px solid rgba(14,122,95,0.25)'
           }}
         >
           <div
             className="w-6 h-6 rounded-lg flex items-center justify-center"
-            style={{ background: 'var(--primary)', boxShadow: '0 2px 8px rgba(255,102,50,0.35)' }}
+            style={{ background: 'var(--primary)', boxShadow: '0 2px 8px rgba(14,122,95,0.35)' }}
           >
             <User className="w-3.5 h-3.5" style={{ color: '#FFFFFF' }} />
           </div>

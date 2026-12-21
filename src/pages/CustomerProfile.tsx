@@ -158,7 +158,7 @@ export default function CustomerProfile() {
                     ? 'text-white bg-orange-600'
                     : 'text-gray-700 hover:text-gray-900'
                 }`}
-                style={isActive ? { boxShadow: '0 4px 16px rgba(255,102,50,0.30)' } : {}}
+                style={isActive ? { boxShadow: '0 4px 16px rgba(14,122,95,0.30)' } : {}}
               >
                 <Icon className="w-4 h-4" />
                 {tab.label}

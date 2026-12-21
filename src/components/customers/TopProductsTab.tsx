@@ -79,7 +79,7 @@ export default function TopProductsTab({ products }: TopProductsTabProps) {
                 </div>
                 <div className="w-full bg-white/5 h-2 rounded-full overflow-hidden p-0.5">
                   <div
-                    className="h-full rounded-full bg-gradient-to-l from-orange-500 to-[var(--primary)] shadow-[0_0_8px_rgba(255,102,50,0.3)] transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-l from-emerald-600 to-[var(--primary)] shadow-[0_0_8px_rgba(14,122,95,0.3)] transition-all duration-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>

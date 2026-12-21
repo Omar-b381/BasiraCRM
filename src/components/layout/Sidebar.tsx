@@ -41,7 +41,7 @@ export default function Sidebar() {
       >
         <div
           className="w-10 h-10 rounded-2xl flex items-center justify-center"
-          style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.40)' }}
+          style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(14,122,95,0.40)' }}
         >
           <Bot className="w-5 h-5" style={{ color: '#FFFFFF' }} />
         </div>
@@ -71,7 +71,7 @@ export default function Sidebar() {
                       fontSize: '14px', fontWeight: 700,
                       background: 'var(--primary)',
                       color: '#FFFFFF',
-                      boxShadow: '0 4px 20px rgba(255,102,50,0.40)',
+                      boxShadow: '0 4px 20px rgba(14,122,95,0.40)',
                       transition: 'all 0.2s',
                       textDecoration: 'none',
                     }

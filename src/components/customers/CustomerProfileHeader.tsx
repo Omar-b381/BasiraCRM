@@ -140,7 +140,7 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
           <button
             onClick={handleCreateInvoice}
             className="flex-1 md:w-40 py-2.5 px-4 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-md bg-orange-600"
-            style={{ boxShadow: '0 4px 12px rgba(255,102,50,0.2)' }}
+            style={{ boxShadow: '0 4px 12px rgba(14,122,95,0.2)' }}
           >
             <FileText className="w-4 h-4" />
             📄 فاتورة جديدة

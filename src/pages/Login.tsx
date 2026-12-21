@@ -70,8 +70,8 @@ export default function Login() {
           <div
             className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto"
             style={{
-              background: 'linear-gradient(135deg, var(--primary) 0%, #FF8D3B 100%)',
-              boxShadow: '0 8px 24px rgba(255,102,50,0.35)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #C49A3C 100%)',
+              boxShadow: '0 8px 24px rgba(14,122,95,0.35)',
             }}
           >
             <Bot className="w-8 h-8 text-white" />
@@ -125,9 +125,9 @@ export default function Login() {
             isLoading={isLoading}
             className="w-full py-3.5 rounded-2xl font-bold text-sm mt-2"
             style={{
-              background: 'linear-gradient(135deg, var(--primary) 0%, #FF8D3B 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #C49A3C 100%)',
               color: '#FFFFFF',
-              boxShadow: '0 4px 16px rgba(255,102,50,0.30)',
+              boxShadow: '0 4px 16px rgba(14,122,95,0.30)',
             }}
           >
             دخول النظام

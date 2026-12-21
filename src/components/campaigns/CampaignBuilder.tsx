@@ -278,7 +278,7 @@ export default function CampaignBuilder({
             isLoading={isLoading}
             disabled={targetedContacts.length === 0 || providers.length === 0}
             className="px-8 py-3 rounded-2xl text-white font-bold"
-            style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.30)' }}
+            style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(14,122,95,0.30)' }}
             icon={<Send className="w-4 h-4 rotate-180" />}
           >
             {sendMode === 'schedule' ? 'حفظ وجدولة الحملة' : 'بدء إطلاق الحملة الآن'}

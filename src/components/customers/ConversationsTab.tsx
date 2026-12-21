@@ -64,7 +64,7 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
         <button
           onClick={handleOpenChat}
           className="py-2 px-4 bg-orange-500 hover:bg-[var(--primary)] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-md"
-          style={{ background: 'var(--primary)', boxShadow: '0 4px 12px rgba(255,102,50,0.2)' }}
+          style={{ background: 'var(--primary)', boxShadow: '0 4px 12px rgba(14,122,95,0.2)' }}
         >
           <MessageSquare className="w-3.5 h-3.5" />
           متابعة المحادثة الكاملة

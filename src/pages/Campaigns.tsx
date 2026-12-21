@@ -246,7 +246,7 @@ export default function Campaigns() {
                 ? 'text-white bg-orange-600'
                 : 'text-gray-700 hover:text-gray-900'
             }`}
-            style={activeTab === 'build' ? { boxShadow: '0 4px 16px rgba(255,102,50,0.30)' } : {}}
+            style={activeTab === 'build' ? { boxShadow: '0 4px 16px rgba(14,122,95,0.30)' } : {}}
           >
             <Sparkles className="w-4 h-4" />
             بناء حملة جديدة
@@ -262,7 +262,7 @@ export default function Campaigns() {
                 ? 'text-white bg-orange-600'
                 : 'text-gray-700 hover:text-gray-900'
             }`}
-            style={activeTab === 'history' ? { boxShadow: '0 4px 16px rgba(255,102,50,0.30)' } : {}}
+            style={activeTab === 'history' ? { boxShadow: '0 4px 16px rgba(14,122,95,0.30)' } : {}}
           >
             <History className="w-4 h-4" />
             سجل الحملات السابقة
