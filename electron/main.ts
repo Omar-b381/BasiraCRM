@@ -32,6 +32,22 @@ function loadStoreKey(): string {
 }
 let store: Store;
 
+// Existing installs may hold a settings file encrypted with the old
+// hard-coded key; the new per-install key cannot read it. Back the
+// unreadable file up and start fresh instead of crashing on launch.
+function createStore(): Store {
+  const key = loadStoreKey();
+  try {
+    const s = new Store({ name: 'arabic-crm-settings', encryptionKey: key });
+    s.get('__probe__');
+    return s;
+  } catch {
+    const file = path.join(app.getPath('userData'), 'arabic-crm-settings.json');
+    try { fs.renameSync(file, `${file}.bak-${Date.now()}`); } catch { /* nothing to back up */ }
+    return new Store({ name: 'arabic-crm-settings', encryptionKey: key });
+  }
+}
+
 let mainWindow: BrowserWindow | null = null;
 
 async function createWindow() {
@@ -144,7 +160,7 @@ process.on('unhandledRejection', (reason) => {
 });
 
 app.whenReady().then(async () => {
-  store = new Store({ name: 'arabic-crm-settings', encryptionKey: loadStoreKey() });
+  store = createStore();
   if (!store.get('localMessageToken')) {
     store.set('localMessageToken', crypto.randomBytes(24).toString('hex'));
   }
