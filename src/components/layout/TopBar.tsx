@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { User, Bell } from 'lucide-react';
+import { User, Bell, Menu } from 'lucide-react';
 import { useTasksStore } from '../../store/useTasksStore';
 import { useAuthStore } from '../../store/useAuthStore';
 
-export default function TopBar() {
+type TopBarProps = {
+  onOpenNav?: () => void;
+};
+
+export default function TopBar({ onOpenNav }: TopBarProps) {
   const location = useLocation();
   const { tasks } = useTasksStore();
   const { currentEmployee } = useAuthStore();
@@ -46,10 +50,21 @@ export default function TopBar() {
       }}
     >
       {/* عنوان الصفحة */}
-      <div>
-        <h2 className="text-lg font-bold leading-none text-[color:var(--text-heading)]">
-          {getPageTitle()}
-        </h2>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onOpenNav}
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-sunken)] transition-colors hover:border-[color:var(--border-strong)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--primary)] lg:hidden"
+          aria-label="فتح القائمة"
+          aria-controls="app-sidebar"
+        >
+          <Menu className="h-5 w-5 text-[color:var(--text-heading)]" aria-hidden="true" />
+        </button>
+        <div>
+          <h2 className="text-lg font-bold leading-none text-[color:var(--text-heading)]">
+            {getPageTitle()}
+          </h2>
+        </div>
       </div>
 
       {/* الحالة والمستخدم */}
