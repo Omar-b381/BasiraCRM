@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+
+# ملحوظة: ملف CI محفوظ هنا لأن صلاحية الدفع الحالية لا تسمح بإنشاء workflows.
+# انقله إلى .github/workflows/ci.yml من واجهة GitHub أو بصلاحية workflow لتفعيله.name: CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
+
+# ملحوظة: ملف CI محفوظ هنا لأن صلاحية الدفع الحالية لا تسمح بإنشاء workflows.
+# انقله إلى .github/workflows/ci.yml من واجهة GitHub أو بصلاحية workflow لتفعيله.
