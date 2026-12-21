@@ -57,12 +57,12 @@ export default function Login() {
   return (
     <div
       className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden"
-      style={{ backgroundColor: '#070033' }}
+      style={{ backgroundColor: 'var(--bg-sidebar)' }}
       dir="rtl"
     >
       {/* Background blobs for premium glassmorphic vibe */}
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px] animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-pink-600/10 rounded-full blur-[100px] animate-pulse delay-1000" />
+      <div className="absolute top-1/4 end-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px] animate-pulse" />
+      <div className="absolute bottom-1/4 start-1/4 w-80 h-80 bg-pink-600/10 rounded-full blur-[100px] animate-pulse delay-1000" />
 
       <div className="w-full max-w-md glass rounded-[32px] p-8 border border-white/10 relative z-10 space-y-6 shadow-2xl">
         {/* Header / Logo */}
@@ -70,7 +70,7 @@ export default function Login() {
           <div
             className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto"
             style={{
-              background: 'linear-gradient(135deg, #FF6632 0%, #FF8D3B 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #FF8D3B 100%)',
               boxShadow: '0 8px 24px rgba(255,102,50,0.35)',
             }}
           >
@@ -93,30 +93,30 @@ export default function Login() {
         {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-[10px] text-gray-400 font-bold block mb-1">البريد الإلكتروني</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1">البريد الإلكتروني</label>
             <div className="relative">
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="أدخل البريد الإلكتروني"
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pr-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pe-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
               />
-              <User className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <User className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] text-gray-400 font-bold block mb-1">كلمة المرور</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1">كلمة المرور</label>
             <div className="relative">
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="أدخل كلمة المرور"
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pr-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pe-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
               />
-              <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Lock className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
           </div>
 
@@ -125,7 +125,7 @@ export default function Login() {
             isLoading={isLoading}
             className="w-full py-3.5 rounded-2xl font-bold text-sm mt-2"
             style={{
-              background: 'linear-gradient(135deg, #FF6632 0%, #FF8D3B 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #FF8D3B 100%)',
               color: '#FFFFFF',
               boxShadow: '0 4px 16px rgba(255,102,50,0.30)',
             }}
@@ -135,7 +135,7 @@ export default function Login() {
         </form>
 
         <div className="text-center">
-          <p className="text-[10px] text-gray-500 font-semibold text-center">
+          <p className="text-xs text-gray-500 font-semibold text-center">
             إذا لم يكن لديك حساب، يرجى مراجعة مدير النظام لإضافة حسابك وصلاحياتك.
           </p>
         </div>

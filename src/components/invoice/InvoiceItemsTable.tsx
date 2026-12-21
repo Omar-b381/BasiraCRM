@@ -125,7 +125,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
                 key={p.name}
                 type="button"
                 onClick={() => handleSelectProduct(p.name)}
-                className="w-full text-right px-3 py-2 hover:bg-slate-800 transition-colors text-xs text-white border-b border-slate-900/50 last:border-none"
+                className="w-full text-end px-3 py-2 hover:bg-slate-800 transition-colors text-xs text-white border-b border-slate-900/50 last:border-none"
               >
                 {p.name}
               </button>
@@ -141,10 +141,10 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
             <button
               type="button"
               onClick={() => setShowVariantDropdown(!showVariantDropdown)}
-              className="w-full bg-slate-950 text-white rounded-lg px-3 py-2.5 text-xs outline-none border border-slate-800 focus:border-indigo-500 text-right flex items-center justify-between"
+              className="w-full bg-slate-950 text-white rounded-lg px-3 py-2.5 text-xs outline-none border border-slate-800 focus:border-indigo-500 text-end flex items-center justify-between"
             >
               <span className="truncate">{item.variant_name || 'اختر المتغير (مقاس/لون)...'}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0 mr-1" />
+              <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0 me-1" />
             </button>
             {showVariantDropdown && (
               <div className="absolute z-50 w-[95%] mt-1 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden shadow-2xl max-h-48 overflow-y-auto">
@@ -153,7 +153,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
                     key={v.id}
                     type="button"
                     onClick={() => handleSelectVariant(v.variant_name, Number(v.price))}
-                    className="w-full text-right px-3 py-2 hover:bg-slate-800 transition-colors text-xs text-white border-b border-slate-900/50 last:border-none flex justify-between items-center"
+                    className="w-full text-end px-3 py-2 hover:bg-slate-800 transition-colors text-xs text-white border-b border-slate-900/50 last:border-none flex justify-between items-center"
                   >
                     <span>{v.variant_name}</span>
                     <span className="text-indigo-400 font-mono">{formatCurrency(Number(v.price))}</span>
@@ -192,7 +192,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
           value={item.unit_price === 0 ? '' : item.unit_price}
           onChange={(e) => onUpdate('unit_price', parseFloat(e.target.value) || 0)}
           placeholder="0.00"
-          className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 text-right font-mono"
+          className="w-full bg-slate-950 text-white rounded-lg px-3 py-2 text-sm outline-none border border-slate-800 focus:border-indigo-500 text-end font-mono"
         />
       </td>
 
@@ -203,7 +203,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
 
       {/* Delete button */}
       <td className="py-3 px-2">
-        <button
+        <button aria-label="حذف الصنف"
           type="button"
           onClick={onRemove}
           className="p-2 text-red-400 hover:bg-red-950/30 rounded-lg transition-colors"
@@ -248,7 +248,7 @@ export default function InvoiceItemsTable() {
       <div className="overflow-visible">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-slate-400 text-right border-b border-slate-800">
+            <tr className="text-slate-400 text-end border-b border-slate-800">
               <th className="py-3 px-2 font-medium">الصنف *</th>
               <th className="py-3 px-2 font-medium">المتغير (مقاس/لون)</th>
               <th className="py-3 px-2 font-medium w-24">الكمية *</th>

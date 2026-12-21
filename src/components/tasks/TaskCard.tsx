@@ -189,9 +189,9 @@ export default function TaskCard({
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
             <span>العميل:</span>
             <span className="text-white font-bold">{task.customerName}</span>
-            <button 
+            <button aria-label="محادثة واتساب" 
               onClick={handleWhatsAppChat}
-              className="text-emerald-500 hover:text-emerald-400 p-0.5 rounded transition-all mr-1"
+              className="text-emerald-500 hover:text-emerald-400 p-0.5 rounded transition-all me-1"
               title="محادثة واتساب"
             >
               <MessageCircle className="w-3 h-3" />
@@ -209,14 +209,14 @@ export default function TaskCard({
         </div>
 
         {task.created_by !== task.assigned_to && (
-          <div className="flex items-center gap-1 text-[10px] text-gray-500 self-center">
+          <div className="flex items-center gap-1 text-xs text-gray-500 self-center">
             <span>منشئ: {creatorName}</span>
           </div>
         )}
       </div>
 
       {/* Bottom Row: Metadata Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-[10px] font-semibold text-gray-500 border-t border-gray-800/30 pt-3 mt-auto">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-gray-500 border-t border-gray-800/30 pt-3 mt-auto">
         <div className="flex items-center gap-2">
           {/* Type Icon */}
           <div className="flex items-center gap-1 bg-gray-850 px-2 py-1 rounded-lg text-gray-400">
@@ -249,7 +249,7 @@ export default function TaskCard({
             >
               <Clock className="w-3 h-3" />
               <span>{isCompleted ? 'اكتملت في: ' : 'استحقاق: '}{formatDateTime(isCompleted ? task.completed_at : task.due_date)}</span>
-              {!isCompleted && isOverdue && <span className="font-bold text-[9px] mr-1">(متأخرة)</span>}
+              {!isCompleted && isOverdue && <span className="font-bold text-[9px] me-1">(متأخرة)</span>}
             </div>
           )}
         </div>

@@ -31,7 +31,7 @@ export default function Sidebar() {
   return (
     <aside
       className="w-64 flex flex-col h-screen shrink-0"
-      style={{ backgroundColor: '#070033' }}
+      style={{ backgroundColor: 'var(--bg-sidebar)' }}
     >
       {/* هيدر الشريط الجانبي */}
       <div
@@ -40,7 +40,7 @@ export default function Sidebar() {
       >
         <div
           className="w-10 h-10 rounded-2xl flex items-center justify-center"
-          style={{ background: '#FF6632', boxShadow: '0 4px 16px rgba(255,102,50,0.40)' }}
+          style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.40)' }}
         >
           <Bot className="w-5 h-5" style={{ color: '#FFFFFF' }} />
         </div>
@@ -48,7 +48,7 @@ export default function Sidebar() {
           <h1 className="text-base font-bold tracking-wide leading-none" style={{ color: '#FFFFFF' }}>
             بصيرة CRM
           </h1>
-          <span className="text-[10px] font-semibold mt-1 block" style={{ color: 'rgba(255,255,255,0.45)' }}>
+          <span className="text-xs font-semibold mt-1 block" style={{ color: 'rgba(255,255,255,0.45)' }}>
             إدارة ذكية ومبيعات أسرع
           </span>
         </div>
@@ -68,7 +68,7 @@ export default function Sidebar() {
                       display: 'flex', alignItems: 'center', gap: '14px',
                       padding: '14px 16px', borderRadius: '16px',
                       fontSize: '14px', fontWeight: 700,
-                      background: '#FF6632',
+                      background: 'var(--primary)',
                       color: '#FFFFFF',
                       boxShadow: '0 4px 20px rgba(255,102,50,0.40)',
                       transition: 'all 0.2s',
@@ -101,7 +101,7 @@ export default function Sidebar() {
               <Icon className="w-5 h-5 shrink-0" style={{ color: 'inherit' }} />
               <span style={{ color: 'inherit' }}>{item.name}</span>
               {item.path === '/tasks' && (
-                <TasksBadge className="mr-auto" />
+                <TasksBadge className="me-auto" />
               )}
             </NavLink>
           );
@@ -114,10 +114,10 @@ export default function Sidebar() {
           className="p-4 border-t space-y-3"
           style={{ borderColor: 'rgba(255,255,255,0.08)' }}
         >
-          <div className="flex items-center justify-between gap-2 text-right">
+          <div className="flex items-center justify-between gap-2 text-end">
             <div className="min-w-0">
               <p className="text-xs font-bold text-white truncate">{currentEmployee.name}</p>
-              <p className="text-[10px] text-gray-400 font-semibold truncate mt-0.5">
+              <p className="text-xs text-gray-400 font-semibold truncate mt-0.5">
                 {currentEmployee.role === 'admin'
                   ? 'مدير النظام 👑'
                   : currentEmployee.role === 'supervisor'

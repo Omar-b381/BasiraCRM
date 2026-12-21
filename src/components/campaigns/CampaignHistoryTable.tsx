@@ -42,35 +42,35 @@ export default function CampaignHistoryTable({
     switch (status) {
       case 'done':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <CheckCircle2 className="w-3.5 h-3.5" />
             مكتملة
           </span>
         );
       case 'sending':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
             قيد الإرسال
           </span>
         );
       case 'scheduled':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
             <Calendar className="w-3.5 h-3.5" />
             مجدولة
           </span>
         );
       case 'failed':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">
             <AlertCircle className="w-3.5 h-3.5" />
             فشلت
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-gray-500/10 text-gray-400 border border-gray-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gray-500/10 text-gray-400 border border-gray-500/20">
             مسودة
           </span>
         );
@@ -79,7 +79,7 @@ export default function CampaignHistoryTable({
 
   return (
     <div className="overflow-x-auto rounded-3xl border border-white/5 bg-[#0a071e]/20" dir="rtl">
-      <table className="w-full text-right border-collapse">
+      <table className="w-full text-end border-collapse">
         <thead>
           <tr className="border-b border-white/5 bg-white/[0.02]">
             <th className="px-6 py-4 text-xs font-bold text-gray-400">الحملة والتاريخ</th>
@@ -87,7 +87,7 @@ export default function CampaignHistoryTable({
             <th className="px-6 py-4 text-xs font-bold text-gray-400">حالة الإرسال</th>
             <th className="px-6 py-4 text-xs font-bold text-gray-400">إحصائيات النجاح</th>
             <th className="px-6 py-4 text-xs font-bold text-gray-400">معدل التسليم</th>
-            <th className="px-6 py-4 text-xs font-bold text-gray-400 text-left">الخيارات</th>
+            <th className="px-6 py-4 text-xs font-bold text-gray-400 text-start">الخيارات</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-white/5">
@@ -103,7 +103,7 @@ export default function CampaignHistoryTable({
                 <td className="px-6 py-4">
                   <div>
                     <p className="text-xs font-bold text-white">{camp.name}</p>
-                    <span className="text-[10px] text-gray-500 font-semibold block mt-1">
+                    <span className="text-xs text-gray-500 font-semibold block mt-1">
                       {new Date(camp.created_at).toLocaleString('ar-EG', {
                         dateStyle: 'medium',
                         timeStyle: 'short'
@@ -115,7 +115,7 @@ export default function CampaignHistoryTable({
                 <td className="px-6 py-4">
                   {segmentInfo ? (
                     <span
-                      className="px-2.5 py-1 rounded-full text-[10px] font-bold inline-block"
+                      className="px-2.5 py-1 rounded-full text-xs font-bold inline-block"
                       style={{
                         color: segmentInfo.color,
                         backgroundColor: `${segmentInfo.color}15`
@@ -142,7 +142,7 @@ export default function CampaignHistoryTable({
 
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="text-xs text-emerald-400 font-bold">
                         {camp.sent_count || 0} <span className="text-[9px] text-gray-500 font-semibold">ناجحة</span>
                       </p>
@@ -168,10 +168,10 @@ export default function CampaignHistoryTable({
                   </div>
                 </td>
 
-                <td className="px-6 py-4 text-left">
+                <td className="px-6 py-4 text-start">
                   <button
                     onClick={() => onViewDetails(camp)}
-                    className="p-2 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 flex items-center justify-center gap-1.5 text-[10px] font-bold group-hover:border-orange-500/20"
+                    className="p-2 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 flex items-center justify-center gap-1.5 text-xs font-bold group-hover:border-orange-500/20"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     عرض التفاصيل

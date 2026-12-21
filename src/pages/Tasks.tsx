@@ -214,7 +214,7 @@ export default function Tasks() {
         {/* Pending KPI */}
         <div className="glass rounded-2xl p-5 border border-gray-800/80 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-bold text-gray-500">مهامي المعلقة</span>
+            <span className="text-xs font-bold text-gray-500">مهامي المعلقة</span>
             <h3 className="text-2xl font-bold text-white">{stats.pending}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-blue-950/30 border border-blue-500/10 flex items-center justify-center">
@@ -225,7 +225,7 @@ export default function Tasks() {
         {/* Overdue KPI */}
         <div className="glass rounded-2xl p-5 border border-gray-800/80 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-bold text-gray-500">مهامي المتأخرة</span>
+            <span className="text-xs font-bold text-gray-500">مهامي المتأخرة</span>
             <h3 className="text-2xl font-bold text-red-400">{stats.overdue}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-red-950/30 border border-red-500/10 flex items-center justify-center">
@@ -236,7 +236,7 @@ export default function Tasks() {
         {/* Urgent KPI */}
         <div className="glass rounded-2xl p-5 border border-gray-800/80 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-bold text-gray-500">مهام عاجلة</span>
+            <span className="text-xs font-bold text-gray-500">مهام عاجلة</span>
             <h3 className="text-2xl font-bold text-amber-400">{stats.urgent}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-950/30 border border-amber-500/10 flex items-center justify-center">
@@ -247,7 +247,7 @@ export default function Tasks() {
         {/* Completed KPI */}
         <div className="glass rounded-2xl p-5 border border-gray-800/80 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-bold text-gray-500">المهام المكتملة</span>
+            <span className="text-xs font-bold text-gray-500">المهام المكتملة</span>
             <h3 className="text-2xl font-bold text-emerald-400">{stats.completed}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-950/30 border border-emerald-500/10 flex items-center justify-center">
@@ -304,9 +304,9 @@ export default function Tasks() {
               placeholder="البحث في المهام أو العملاء..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-gray-950/40 border border-gray-800 rounded-xl pr-10 pl-4 py-2.5 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
+              className="w-full bg-gray-950/40 border border-gray-800 rounded-xl pe-10 ps-4 py-2.5 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             />
-            <Search className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-gray-500 absolute start-3.5 top-1/2 -translate-y-1/2" />
           </div>
         </div>
 
@@ -325,11 +325,11 @@ export default function Tasks() {
               onChange={(e) => setPriorityFilter(e.target.value)}
               className="bg-gray-950/40 border border-gray-800 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-300 focus:outline-none focus:border-indigo-500"
             >
-              <option value="all" style={{ color: '#070033' }}>الكل</option>
-              <option value="عاجلة" style={{ color: '#070033' }}>عاجلة</option>
-              <option value="عالية" style={{ color: '#070033' }}>عالية</option>
-              <option value="متوسطة" style={{ color: '#070033' }}>متوسطة</option>
-              <option value="منخفضة" style={{ color: '#070033' }}>منخفضة</option>
+              <option value="all" style={{ color: 'var(--bg-sidebar)' }}>الكل</option>
+              <option value="عاجلة" style={{ color: 'var(--bg-sidebar)' }}>عاجلة</option>
+              <option value="عالية" style={{ color: 'var(--bg-sidebar)' }}>عالية</option>
+              <option value="متوسطة" style={{ color: 'var(--bg-sidebar)' }}>متوسطة</option>
+              <option value="منخفضة" style={{ color: 'var(--bg-sidebar)' }}>منخفضة</option>
             </select>
           </div>
 
@@ -341,13 +341,13 @@ export default function Tasks() {
               onChange={(e) => setTypeFilter(e.target.value)}
               className="bg-gray-950/40 border border-gray-800 rounded-lg px-2.5 py-1.5 text-[11px] text-gray-300 focus:outline-none focus:border-indigo-500"
             >
-              <option value="all" style={{ color: '#070033' }}>الكل</option>
-              <option value="متابعة" style={{ color: '#070033' }}>متابعة عامة</option>
-              <option value="مكالمة" style={{ color: '#070033' }}>مكالمات</option>
-              <option value="اجتماع" style={{ color: '#070033' }}>اجتماعات</option>
-              <option value="واتساب" style={{ color: '#070033' }}>واتساب</option>
-              <option value="بريد" style={{ color: '#070033' }}>بريد إلكتروني</option>
-              <option value="أخرى" style={{ color: '#070033' }}>أخرى</option>
+              <option value="all" style={{ color: 'var(--bg-sidebar)' }}>الكل</option>
+              <option value="متابعة" style={{ color: 'var(--bg-sidebar)' }}>متابعة عامة</option>
+              <option value="مكالمة" style={{ color: 'var(--bg-sidebar)' }}>مكالمات</option>
+              <option value="اجتماع" style={{ color: 'var(--bg-sidebar)' }}>اجتماعات</option>
+              <option value="واتساب" style={{ color: 'var(--bg-sidebar)' }}>واتساب</option>
+              <option value="بريد" style={{ color: 'var(--bg-sidebar)' }}>بريد إلكتروني</option>
+              <option value="أخرى" style={{ color: 'var(--bg-sidebar)' }}>أخرى</option>
             </select>
           </div>
         </div>
@@ -362,7 +362,7 @@ export default function Tasks() {
           <div className="py-20 text-center text-gray-500 border border-dashed border-gray-800 rounded-2xl space-y-3">
             <ClipboardList className="w-8 h-8 mx-auto text-gray-655 opacity-40" />
             <p className="text-xs font-bold">لا توجد مهام مطابقة للتصفية الحالية</p>
-            <p className="text-[10px] text-gray-655">قم بإضافة مهمة جديدة لبدء المتابعة</p>
+            <p className="text-xs text-gray-655">قم بإضافة مهمة جديدة لبدء المتابعة</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -389,7 +389,7 @@ export default function Tasks() {
 
       {/* screen toast notifications */}
       {toast && (
-        <div className="fixed bottom-5 left-5 z-[100]">
+        <div className="fixed bottom-5 end-5 z-[100]">
           <Toast toast={toast} onClose={() => setToast(null)} />
         </div>
       )}

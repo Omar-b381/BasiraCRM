@@ -234,12 +234,12 @@ export default function TaskForm({
               onChange={(e) => setType(e.target.value as TaskType)}
               className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             >
-              <option value="متابعة" style={{ color: '#070033' }}>متابعة عامة</option>
-              <option value="مكالمة" style={{ color: '#070033' }}>مكالمة هاتفية</option>
-              <option value="اجتماع" style={{ color: '#070033' }}>اجتماع عمل</option>
-              <option value="واتساب" style={{ color: '#070033' }}>رسالة واتساب</option>
-              <option value="بريد" style={{ color: '#070033' }}>بريد إلكتروني</option>
-              <option value="أخرى" style={{ color: '#070033' }}>أخرى</option>
+              <option value="متابعة" style={{ color: 'var(--bg-sidebar)' }}>متابعة عامة</option>
+              <option value="مكالمة" style={{ color: 'var(--bg-sidebar)' }}>مكالمة هاتفية</option>
+              <option value="اجتماع" style={{ color: 'var(--bg-sidebar)' }}>اجتماع عمل</option>
+              <option value="واتساب" style={{ color: 'var(--bg-sidebar)' }}>رسالة واتساب</option>
+              <option value="بريد" style={{ color: 'var(--bg-sidebar)' }}>بريد إلكتروني</option>
+              <option value="أخرى" style={{ color: 'var(--bg-sidebar)' }}>أخرى</option>
             </select>
           </div>
 
@@ -251,10 +251,10 @@ export default function TaskForm({
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
               className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             >
-              <option value="عاجلة" style={{ color: '#070033' }}>🔴 عاجلة جداً</option>
-              <option value="عالية" style={{ color: '#070033' }}>🟡 عالية الأهمية</option>
-              <option value="متوسطة" style={{ color: '#070033' }}>🔵 متوسطة الأولوية</option>
-              <option value="منخفضة" style={{ color: '#070033' }}>⚪ منخفضة</option>
+              <option value="عاجلة" style={{ color: 'var(--bg-sidebar)' }}>🔴 عاجلة جداً</option>
+              <option value="عالية" style={{ color: 'var(--bg-sidebar)' }}>🟡 عالية الأهمية</option>
+              <option value="متوسطة" style={{ color: 'var(--bg-sidebar)' }}>🔵 متوسطة الأولوية</option>
+              <option value="منخفضة" style={{ color: 'var(--bg-sidebar)' }}>⚪ منخفضة</option>
             </select>
           </div>
         </div>
@@ -283,10 +283,10 @@ export default function TaskForm({
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
               className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-50"
             >
-              <option value="معلقة" style={{ color: '#070033' }}>معلقة</option>
-              <option value="قيد التنفيذ" style={{ color: '#070033' }}>قيد التنفيذ</option>
-              <option value="مكتملة" style={{ color: '#070033' }}>مكتملة</option>
-              <option value="ملغاة" style={{ color: '#070033' }}>ملغاة</option>
+              <option value="معلقة" style={{ color: 'var(--bg-sidebar)' }}>معلقة</option>
+              <option value="قيد التنفيذ" style={{ color: 'var(--bg-sidebar)' }}>قيد التنفيذ</option>
+              <option value="مكتملة" style={{ color: 'var(--bg-sidebar)' }}>مكتملة</option>
+              <option value="ملغاة" style={{ color: 'var(--bg-sidebar)' }}>ملغاة</option>
             </select>
           </div>
         </div>
@@ -301,22 +301,22 @@ export default function TaskForm({
               value={customerSearch}
               onChange={(e) => setCustomerSearch(e.target.value)}
               disabled={!!selectedCustomerId}
-              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl pr-10 pl-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-70 disabled:bg-gray-950/20"
+              className="w-full bg-gray-900/50 border border-gray-800 rounded-xl pe-10 ps-4 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200 disabled:opacity-70 disabled:bg-gray-950/20"
             />
             {selectedCustomerId ? (
               <button
                 type="button"
                 onClick={handleClearCustomer}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 bg-gray-800/40 hover:bg-gray-700/60 p-0.5 rounded-lg transition-all"
+                className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 bg-gray-800/40 hover:bg-gray-700/60 p-0.5 rounded-lg transition-all"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             ) : (
-              <Search className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-gray-500 absolute start-3.5 top-1/2 -translate-y-1/2" />
             )}
 
             {searchLoading && (
-              <Loader2 className="w-4 h-4 text-indigo-500 animate-spin absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Loader2 className="w-4 h-4 text-indigo-500 animate-spin absolute end-3.5 top-1/2 -translate-y-1/2" />
             )}
           </div>
 
@@ -330,7 +330,7 @@ export default function TaskForm({
                   className="px-4 py-2.5 hover:bg-indigo-600/10 cursor-pointer text-xs font-semibold border-b border-gray-850/30 last:border-0 flex items-center justify-between text-gray-300 hover:text-white"
                 >
                   <span>{cust.name}</span>
-                  <span className="text-gray-500 text-[10px]">{cust.phone}</span>
+                  <span className="text-gray-500 text-xs">{cust.phone}</span>
                 </div>
               ))}
             </div>
@@ -350,14 +350,14 @@ export default function TaskForm({
               className="w-full bg-gray-900/50 border border-gray-800 rounded-xl px-4 py-2.5 text-sm text-gray-100 focus:outline-none focus:ring-2 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all duration-200"
             >
               {employees.map((emp: any) => (
-                <option key={emp.id} value={emp.id} style={{ color: '#070033' }}>
+                <option key={emp.id} value={emp.id} style={{ color: 'var(--bg-sidebar)' }}>
                   {emp.name} ({emp.role === 'admin' ? 'مدير' : emp.role === 'supervisor' ? 'مشرف' : 'دعم'})
                 </option>
               ))}
             </select>
           </div>
         ) : (
-          <div className="text-[10px] text-gray-500 bg-gray-800/10 px-3 py-2 rounded-xl flex items-center gap-1.5">
+          <div className="text-xs text-gray-500 bg-gray-800/10 px-3 py-2 rounded-xl flex items-center gap-1.5">
             <Info className="w-3.5 h-3.5" />
             <span>سيتم تعيينك تلقائياً كمسؤول عن تنفيذ هذه المهمة.</span>
           </div>
@@ -380,7 +380,7 @@ export default function TaskForm({
 
           {enableReminder && (
             <div className="animate-fadeIn">
-              <label className="block text-[10px] font-bold text-gray-400 mb-1">وقت التنبيه</label>
+              <label className="block text-xs font-bold text-gray-400 mb-1">وقت التنبيه</label>
               <input
                 type="datetime-local"
                 value={reminderAt}

@@ -1,4 +1,6 @@
-import { app, BrowserWindow, ipcMain, shell, dialog } from 'electron';
+import { app, BrowserWindow, ipcMain, shell, dialog, safeStorage } from 'electron';
+import fs from 'fs';
+import crypto from 'crypto';
 import path from 'path';
 import Store from 'electron-store';
 import http from 'http';
@@ -11,10 +13,24 @@ import { setupTasksIPC } from './ipc/tasks.ipc';
 
 
 // ⚠️ المتجر المحلي للإعدادات — لا يصل إلى Supabase مباشرة
-const store = new Store({
-  name: 'arabic-crm-settings',
-  encryptionKey: 'arabic-crm-secure-key-2024',
-});
+// Settings encryption key: random per-install, wrapped by the OS keychain
+// via safeStorage. Never a hard-coded key shipped in the source.
+function loadStoreKey(): string {
+  const keyPath = path.join(app.getPath('userData'), 'settings-key.bin');
+  try {
+    if (fs.existsSync(keyPath) && safeStorage.isEncryptionAvailable()) {
+      return safeStorage.decryptString(fs.readFileSync(keyPath));
+    }
+  } catch { /* fall through and rotate */ }
+  const key = crypto.randomBytes(32).toString('hex');
+  try {
+    if (safeStorage.isEncryptionAvailable()) {
+      fs.writeFileSync(keyPath, safeStorage.encryptString(key), { mode: 0o600 });
+    }
+  } catch { /* key stays in-memory for this install session */ }
+  return key;
+}
+let store: Store;
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -28,7 +44,7 @@ async function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
+      sandbox: true,
     },
     backgroundColor: '#0F172A',
     show: false,
@@ -57,8 +73,12 @@ async function createWindow() {
 
   // فتح روابط خارجية في المتصفح الافتراضي
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    if (url.startsWith('https://')) shell.openExternal(url);
     return { action: 'deny' };
+  });
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    const allowed = url.startsWith('file://') || url.startsWith('http://localhost:5173');
+    if (!allowed) event.preventDefault();
   });
 }
 
@@ -66,9 +86,17 @@ async function createWindow() {
 function startLocalMessageServer() {
   const server = http.createServer((req, res) => {
     if (req.method === 'POST' && req.url === '/incoming') {
+      const expected = process.env.BASIRA_LOCAL_TOKEN || (store.get('localMessageToken') as string);
+      const provided = req.headers['x-basira-local-token'];
+      if (!expected || provided !== expected) {
+        res.writeHead(401, { 'Content-Type': 'text/plain' });
+        res.end('Unauthorized');
+        return;
+      }
       let body = '';
       req.on('data', chunk => {
         body += chunk.toString();
+        if (body.length > 1_000_000) req.destroy();
       });
       req.on('end', () => {
         try {
@@ -116,6 +144,10 @@ process.on('unhandledRejection', (reason) => {
 });
 
 app.whenReady().then(async () => {
+  store = new Store({ name: 'arabic-crm-settings', encryptionKey: loadStoreKey() });
+  if (!store.get('localMessageToken')) {
+    store.set('localMessageToken', crypto.randomBytes(24).toString('hex'));
+  }
   // تسجيل IPC handlers
   setupSettingsIPC(store);
   setupWhatsAppIPC(store);

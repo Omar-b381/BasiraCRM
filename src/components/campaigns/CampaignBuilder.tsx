@@ -122,7 +122,7 @@ export default function CampaignBuilder({
               <Sparkles className="w-4 h-4 text-orange-500" />
               إعدادات الحملة الأساسية
             </h3>
-            <p className="text-[10px] text-gray-400 mt-0.5">أدخل تفاصيل حملتك التسويقية والجمهور المستهدف</p>
+            <p className="text-xs text-gray-400 mt-0.5">أدخل تفاصيل حملتك التسويقية والجمهور المستهدف</p>
           </div>
 
           <div className="space-y-4">
@@ -143,7 +143,7 @@ export default function CampaignBuilder({
                   className="w-full bg-gray-900/50 border border-gray-800 text-xs text-gray-100 focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
                 >
                   {Object.entries(RFM_SEGMENTS_CONFIG).map(([key, value]) => (
-                    <option key={key} value={key} style={{ color: '#070033' }}>
+                    <option key={key} value={key} style={{ color: 'var(--bg-sidebar)' }}>
                       {value.nameAr} ({value.description})
                     </option>
                   ))}
@@ -158,12 +158,12 @@ export default function CampaignBuilder({
                   className="w-full bg-gray-900/50 border border-gray-800 text-xs text-gray-100 focus:outline-none focus:ring-1 focus:ring-orange-500 p-3.5 rounded-2xl font-bold"
                 >
                   {providers.map((p) => (
-                    <option key={p.id} value={p.id} style={{ color: '#070033' }}>
+                    <option key={p.id} value={p.id} style={{ color: 'var(--bg-sidebar)' }}>
                       {p.name} ({p.type === 'meta' ? 'Meta Cloud API' : 'Twilio API'}) {p.is_default ? '⭐' : ''}
                     </option>
                   ))}
                   {providers.length === 0 && (
-                    <option value="" style={{ color: '#070033' }}>لا يوجد قنوات ربط نشطة</option>
+                    <option value="" style={{ color: 'var(--bg-sidebar)' }}>لا يوجد قنوات ربط نشطة</option>
                   )}
                 </select>
               </div>
@@ -178,16 +178,16 @@ export default function CampaignBuilder({
               <MessageSquare className="w-4 h-4 text-orange-500" />
               محتوى الرسالة والتخصيص
             </h3>
-            <p className="text-[10px] text-gray-400 mt-0.5">قم بصياغة نص الرسالة واستعمال المتغيرات الديناميكية</p>
+            <p className="text-xs text-gray-400 mt-0.5">قم بصياغة نص الرسالة واستعمال المتغيرات الديناميكية</p>
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] text-gray-400 font-bold ml-1">إدراج متغير:</span>
+              <span className="text-xs text-gray-400 font-bold ms-1">إدراج متغير:</span>
               <button
                 type="button"
                 onClick={() => insertVariable('{name}')}
-                className="bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 text-[10px] px-3 py-1.5 rounded-full border border-orange-500/20 font-bold transition-all"
+                className="bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 text-xs px-3 py-1.5 rounded-full border border-orange-500/20 font-bold transition-all"
               >
                 اسم العميل {"{name}"}
               </button>
@@ -217,7 +217,7 @@ export default function CampaignBuilder({
               <Calendar className="w-4 h-4 text-orange-500" />
               وقت الإطلاق والجدولة
             </h3>
-            <p className="text-[10px] text-gray-400 mt-0.5">اختر ما إذا كنت ترغب في إطلاق الحملة الآن أو جدولتها لوقت لاحق</p>
+            <p className="text-xs text-gray-400 mt-0.5">اختر ما إذا كنت ترغب في إطلاق الحملة الآن أو جدولتها لوقت لاحق</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -269,7 +269,7 @@ export default function CampaignBuilder({
             </div>
             <div>
               <p className="text-xs font-bold text-white">المستلمون في الشريحة</p>
-              <p className="text-[10px] text-gray-400 font-semibold">{targetedContacts.length} عملاء سيصلهم العرض</p>
+              <p className="text-xs text-gray-400 font-semibold">{targetedContacts.length} عملاء سيصلهم العرض</p>
             </div>
           </div>
 
@@ -278,7 +278,7 @@ export default function CampaignBuilder({
             isLoading={isLoading}
             disabled={targetedContacts.length === 0 || providers.length === 0}
             className="px-8 py-3 rounded-2xl text-white font-bold"
-            style={{ background: '#FF6632', boxShadow: '0 4px 16px rgba(255,102,50,0.30)' }}
+            style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.30)' }}
             icon={<Send className="w-4 h-4 rotate-180" />}
           >
             {sendMode === 'schedule' ? 'حفظ وجدولة الحملة' : 'بدء إطلاق الحملة الآن'}
@@ -299,7 +299,7 @@ export default function CampaignBuilder({
           <div className="flex justify-between items-center text-xs">
             <span className="text-gray-400 font-medium">اسم الشريحة:</span>
             <span 
-              className="px-2.5 py-1 rounded-full text-[10px] font-bold" 
+              className="px-2.5 py-1 rounded-full text-xs font-bold" 
               style={{
                 color: RFM_SEGMENTS_CONFIG[selectedSegment]?.color,
                 backgroundColor: `${RFM_SEGMENTS_CONFIG[selectedSegment]?.color}15`
@@ -311,17 +311,17 @@ export default function CampaignBuilder({
 
           <div className="flex justify-between items-start text-xs leading-relaxed">
             <span className="text-gray-400 font-medium shrink-0">التوصية التسويقية:</span>
-            <span className="text-gray-300 font-semibold text-left max-w-[70%]">
+            <span className="text-gray-300 font-semibold text-start max-w-[70%]">
               {RFM_SEGMENTS_CONFIG[selectedSegment]?.recommendedAction}
             </span>
           </div>
 
           {targetedContacts.length > 0 ? (
             <div className="pt-2 border-t border-white/5">
-              <p className="text-[10px] text-gray-400 font-bold mb-2">عينة من العملاء في هذه الشريحة ({targetedContacts.length}):</p>
-              <div className="space-y-1.5 max-h-[140px] overflow-y-auto pr-1">
+              <p className="text-xs text-gray-400 font-bold mb-2">عينة من العملاء في هذه الشريحة ({targetedContacts.length}):</p>
+              <div className="space-y-1.5 max-h-[140px] overflow-y-auto pe-1">
                 {targetedContacts.slice(0, 5).map((contact, idx) => (
-                  <div key={contact.id || idx} className="flex justify-between items-center text-[10px] bg-gray-850/50 p-2 rounded-xl border border-gray-800/40">
+                  <div key={contact.id || idx} className="flex justify-between items-center text-xs bg-gray-850/50 p-2 rounded-xl border border-gray-800/40">
                     <span className="text-white font-bold">{contact.name}</span>
                     <span className="text-gray-400 font-semibold">{contact.phone}</span>
                   </div>
@@ -334,7 +334,7 @@ export default function CampaignBuilder({
               </div>
             </div>
           ) : (
-            <div className="p-3 bg-orange-950 border border-orange-500/15 rounded-2xl text-[10px] text-orange-600 leading-relaxed font-semibold">
+            <div className="p-3 bg-orange-950 border border-orange-500/15 rounded-2xl text-xs text-orange-600 leading-relaxed font-semibold">
               ⚠️ لا يوجد أي عملاء مسجلين في هذه الشريحة حالياً. يرجى تحديث تحليل RFM أولاً.
             </div>
           )}

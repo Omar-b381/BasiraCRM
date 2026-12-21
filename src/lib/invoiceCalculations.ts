@@ -3,17 +3,20 @@ import type { InvoiceItemDraft, InvoiceEditItem, InvoiceUpdatePayload } from '..
 /**
  * حساب الإجمالي الفرعي لبند واحد
  */
+const toPiasters = (egp: number) => Math.round((egp || 0) * 100);
+const fromPiasters = (p: number) => p / 100;
+
 export function calculateItemSubTotal(quantity: number, unitPrice: number): number {
-  const result = quantity * unitPrice;
-  return Math.round(result * 100) / 100; // تقريب لمنزلتين عشريتين
+  // Integer piasters internally: no float drift on money.
+  return fromPiasters(Math.round(quantity * toPiasters(unitPrice)));
 }
 
 /**
  * حساب إجمالي كل البنود
  */
 export function calculateSubTotal(items: InvoiceItemDraft[]): number {
-  const total = items.reduce((sum, item) => sum + (item.sub_total || 0), 0);
-  return Math.round(total * 100) / 100;
+  const total = items.reduce((sum, item) => sum + toPiasters(item.sub_total || 0), 0);
+  return fromPiasters(total);
 }
 
 /**
@@ -25,8 +28,8 @@ export function calculateFinalTotal(
   discountAmount: number,
   shippingCost: number
 ): number {
-  const final = subTotal - (discountAmount || 0) + (shippingCost || 0);
-  return Math.max(0, Math.round(final * 100) / 100); // لا يقل عن صفر
+  const final = toPiasters(subTotal) - toPiasters(discountAmount || 0) + toPiasters(shippingCost || 0);
+  return fromPiasters(Math.max(0, final)); // لا يقل عن صفر
 }
 
 /**

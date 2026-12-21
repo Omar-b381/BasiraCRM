@@ -101,17 +101,17 @@ export default function InvoicePreviewModal({
                   <p className="text-slate-500 text-[11px]">التاريخ: {formatDate(invoiceData.invoice_date)}</p>
                 </div>
                 
-                <div className="text-left space-y-1">
+                <div className="text-start space-y-1">
                   {printSettings?.companyLogo && printSettings.showLogo !== false ? (
                     <img 
                       src={printSettings.companyLogo} 
                       alt="Logo" 
-                      className="max-w-[100px] max-h-[70px] object-contain ml-0 mr-auto"
+                      className="max-w-[100px] max-h-[70px] object-contain ms-0 me-auto"
                     />
                   ) : null}
                   <div className="text-xs font-bold text-slate-950">{printSettings?.companyName || ''}</div>
-                  {printSettings?.companyAddress && <div className="text-[10px] text-slate-500">{printSettings.companyAddress}</div>}
-                  {printSettings?.companyPhone && <div className="text-[10px] text-slate-500">{printSettings.companyPhone}</div>}
+                  {printSettings?.companyAddress && <div className="text-xs text-slate-500">{printSettings.companyAddress}</div>}
+                  {printSettings?.companyPhone && <div className="text-xs text-slate-500">{printSettings.companyPhone}</div>}
                 </div>
               </div>
 
@@ -132,12 +132,12 @@ export default function InvoicePreviewModal({
               )}
 
               {/* Items Table */}
-              <table className="w-full text-xs text-right border-collapse mb-6">
+              <table className="w-full text-xs text-end border-collapse mb-6">
                 <thead>
                   <tr className="bg-slate-100 text-slate-700 font-bold border border-slate-250">
                     <th className="p-2 border border-slate-250">الصنف</th>
                     <th className="p-2 border border-slate-250 w-24 text-center">الكمية</th>
-                    <th className="p-2 border border-slate-250 w-32 text-left">الإجمالي الفرعي</th>
+                    <th className="p-2 border border-slate-250 w-32 text-start">الإجمالي الفرعي</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -159,7 +159,7 @@ export default function InvoicePreviewModal({
                           <td className="p-2 border border-slate-200 text-center font-mono">
                             {item.quantity}
                           </td>
-                          <td className="p-2 border border-slate-200 text-left font-mono">
+                          <td className="p-2 border border-slate-200 text-start font-mono">
                             {formatCurrency(item.sub_total)}
                           </td>
                         </tr>
@@ -175,23 +175,23 @@ export default function InvoicePreviewModal({
                   <tbody>
                     <tr className="border-b border-slate-100">
                       <td className="py-2 text-slate-500 font-medium">إجمالي المنتجات:</td>
-                      <td className="py-2 text-left font-mono">{formatCurrency(invoiceData.sub_total)}</td>
+                      <td className="py-2 text-start font-mono">{formatCurrency(invoiceData.sub_total)}</td>
                     </tr>
                     {discountAmount > 0 && (
                       <tr className="border-b border-slate-100 text-amber-600">
                         <td className="py-2 font-medium">الخصم المطبق:</td>
-                        <td className="py-2 text-left font-mono">- {formatCurrency(discountAmount)}</td>
+                        <td className="py-2 text-start font-mono">- {formatCurrency(discountAmount)}</td>
                       </tr>
                     )}
                     {shippingCost > 0 && (
                       <tr className="border-b border-slate-100">
                         <td className="py-2 text-slate-500 font-medium">تكلفة الشحن:</td>
-                        <td className="py-2 text-left font-mono">+ {formatCurrency(shippingCost)}</td>
+                        <td className="py-2 text-start font-mono">+ {formatCurrency(shippingCost)}</td>
                       </tr>
                     )}
                     <tr className="bg-slate-100 font-bold text-slate-950 border-t border-slate-300">
                       <td className="p-2 text-xs">الإجمالي النهائي:</td>
-                      <td className="p-2 text-left text-xs font-bold text-slate-950 font-mono">
+                      <td className="p-2 text-start text-xs font-bold text-slate-950 font-mono">
                         {formatCurrency(invoiceData.final_total)}
                       </td>
                     </tr>
@@ -203,7 +203,7 @@ export default function InvoicePreviewModal({
               <div className="mt-8 text-center text-slate-500 text-[11px] border-t border-slate-100 pt-4 space-y-1">
                 <p className="font-bold">{printSettings?.termsText || 'نشكركم لثقتكم في منتجاتنا 🌸'}</p>
                 {printSettings?.taxNumber && (
-                  <p className="text-[10px] text-slate-400">الرقم الضريبي: {printSettings.taxNumber}</p>
+                  <p className="text-xs text-slate-400">الرقم الضريبي: {printSettings.taxNumber}</p>
                 )}
               </div>
             </div>

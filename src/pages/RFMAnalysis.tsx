@@ -94,19 +94,19 @@ export default function RFMAnalysis() {
                 <div
                   key={key}
                   onClick={() => setSelectedSegment(key as RFMSegment)}
-                  className={`p-5 rounded-3xl border text-right cursor-pointer transition-all duration-200 relative ${
+                  className={`p-5 rounded-3xl border text-end cursor-pointer transition-all duration-200 relative ${
                     isSelected
                       ? 'bg-indigo-600/10 border-indigo-500/40 text-white shadow-lg shadow-indigo-600/5'
                       : 'bg-gray-900/30 border-gray-800/80 hover:border-gray-700 text-gray-400'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full" style={{ backgroundColor: info.bgColor + '20', color: info.color }}>
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ backgroundColor: info.bgColor + '20', color: info.color }}>
                       {info.nameAr}
                     </span>
                     <span className="text-base font-extrabold text-white">{count} عميل</span>
                   </div>
-                  <p className="text-[10px] text-gray-500 font-semibold leading-relaxed mt-2">{info.description}</p>
+                  <p className="text-xs text-gray-500 font-semibold leading-relaxed mt-2">{info.description}</p>
                 </div>
               );
             })}
@@ -138,20 +138,20 @@ export default function RFMAnalysis() {
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full text-right border-collapse">
+                    <table className="w-full text-end border-collapse">
                       <thead>
                         <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold">
-                          <th className="pb-3 pr-2">المنتج</th>
+                          <th className="pb-3 pe-2">المنتج</th>
                           <th className="pb-3 text-center">الكمية المشتراة</th>
-                          <th className="pb-3 text-center pl-2">عدد مرات الشراء</th>
+                          <th className="pb-3 text-center ps-2">عدد مرات الشراء</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
                         {affinities.slice(0, 5).map((aff: any, idx: number) => (
                           <tr key={idx} className="hover:bg-gray-900/10 transition-all">
-                            <td className="py-4 pr-2 font-bold text-white">{aff.productName}</td>
+                            <td className="py-4 pe-2 font-bold text-white">{aff.productName}</td>
                             <td className="py-4 text-center font-semibold text-gray-200">{aff.quantity} قطعة</td>
-                            <td className="py-4 text-center text-gray-400 pl-2">{aff.purchaseCount} مرة</td>
+                            <td className="py-4 text-center text-gray-400 ps-2">{aff.purchaseCount} مرة</td>
                           </tr>
                         ))}
                         {affinities.length === 0 && (
@@ -172,20 +172,20 @@ export default function RFMAnalysis() {
                   </div>
 
                   <div className="overflow-x-auto max-h-80">
-                    <table className="w-full text-right border-collapse">
+                    <table className="w-full text-end border-collapse">
                       <thead>
                         <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold">
-                          <th className="pb-3 pr-2">الاسم</th>
+                          <th className="pb-3 pe-2">الاسم</th>
                           <th className="pb-3">رقم الهاتف</th>
-                          <th className="pb-3 pl-2">إجمالي الشراء</th>
+                          <th className="pb-3 ps-2">إجمالي الشراء</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
                         {segmentCustomers.map((cust) => (
                           <tr key={cust.id} className="hover:bg-gray-900/10 transition-all">
-                            <td className="py-3.5 pr-2 font-bold text-white">{cust.name}</td>
+                            <td className="py-3.5 pe-2 font-bold text-white">{cust.name}</td>
                             <td className="py-3.5 text-gray-400 font-semibold">{cust.phone}</td>
-                            <td className="py-3.5 text-indigo-400 font-bold pl-2">{(cust.totalSpend || 0).toLocaleString()} ج.م</td>
+                            <td className="py-3.5 text-indigo-400 font-bold ps-2">{(cust.totalSpend || 0).toLocaleString()} ج.م</td>
                           </tr>
                         ))}
                         {segmentCustomers.length === 0 && (
@@ -203,14 +203,14 @@ export default function RFMAnalysis() {
               {/* إطلاق حملة تسويقية جماعية للشريحة */}
               <div className="space-y-6">
                 <section className="glass rounded-3xl p-6 space-y-4 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                  <div className="absolute top-0 start-0 w-32 h-32 bg-orange-500/5 rounded-full blur-2xl pointer-events-none"></div>
                   
                   <div className="border-b border-gray-800/60 pb-3">
                     <h3 className="text-xs font-bold text-white flex items-center gap-2">
                       <Megaphone className="w-4 h-4 text-orange-500" />
                       إطلاق حملة تسويقية ذكية
                     </h3>
-                    <p className="text-[10px] text-gray-500 mt-1 font-semibold">استهدف كافة العملاء المنتمين لهذه الشريحة عبر قنوات واتساب</p>
+                    <p className="text-xs text-gray-500 mt-1 font-semibold">استهدف كافة العملاء المنتمين لهذه الشريحة عبر قنوات واتساب</p>
                   </div>
 
                   <div className="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
@@ -235,7 +235,7 @@ export default function RFMAnalysis() {
                     }}
                     disabled={segmentCustomers.length === 0}
                     className="w-full py-3 rounded-2xl text-white font-bold"
-                    style={{ background: '#FF6632', boxShadow: '0 4px 16px rgba(255,102,50,0.20)' }}
+                    style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.20)' }}
                     icon={<Send className="w-4 h-4 rotate-180" />}
                   >
                     تجهيز وإطلاق الحملة التسويقية

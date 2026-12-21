@@ -55,7 +55,7 @@ export default function ChatWindow({
                 {responsibleEmployee}
               </span>
             </div>
-            <div className="flex items-center gap-3 mt-1.5 text-[10px] text-gray-500 font-semibold">
+            <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-500 font-semibold">
               <span className="flex items-center gap-1">
                 <Phone className="w-3 h-3 text-gray-600" />
                 {activeConversation.contactPhone}
@@ -69,7 +69,7 @@ export default function ChatWindow({
         </div>
 
         {/* حالة الخدمة والمزوّد */}
-        <div className="flex items-center gap-2 text-[10px] font-bold text-gray-500 bg-gray-900/30 border border-gray-800 px-3 py-1.5 rounded-xl">
+        <div className="flex items-center gap-2 text-xs font-bold text-gray-500 bg-gray-900/30 border border-gray-800 px-3 py-1.5 rounded-xl">
           <Shield className="w-3.5 h-3.5 text-indigo-500" />
           <span>المزود: Twilio WhatsApp</span>
         </div>

@@ -334,7 +334,7 @@ export default function Settings() {
           }`}
         >
           الخوادم واتصالات الـ APIs
-          {activeTab === 'api' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'api' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
         <button
           onClick={() => setActiveTab('employees')}
@@ -343,7 +343,7 @@ export default function Settings() {
           }`}
         >
           الموظفون والصلاحيات الأمنية
-          {activeTab === 'employees' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'employees' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
         <button
           onClick={() => setActiveTab('replies')}
@@ -352,7 +352,7 @@ export default function Settings() {
           }`}
         >
           إعدادات الردود السريعة والقوالب
-          {activeTab === 'replies' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'replies' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
         <button
           onClick={() => setActiveTab('print')}
@@ -361,7 +361,7 @@ export default function Settings() {
           }`}
         >
           هوية الفواتير وإعدادات الطباعة
-          {activeTab === 'print' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'print' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
       </div>
 
@@ -615,18 +615,18 @@ export default function Settings() {
                 <Users className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">قائمة موظفي النظام المسؤولين</h2>
               </div>
-              <span className="text-[10px] text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">صلاحيات وأدوار الموظفين</span>
+              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">صلاحيات وأدوار الموظفين</span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+              <table className="w-full text-end border-collapse">
                 <thead>
                   <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold">
-                    <th className="pb-3 pr-2">الاسم</th>
+                    <th className="pb-3 pe-2">الاسم</th>
                     <th className="pb-3">الدور الوظيفي</th>
                     <th className="pb-3">الصلاحيات الممنوحة</th>
                     <th className="pb-3">الحالة الحالية</th>
-                    <th className="pb-3 pl-2 text-left">إجراءات</th>
+                    <th className="pb-3 ps-2 text-start">إجراءات</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
@@ -634,7 +634,7 @@ export default function Settings() {
                     const isActive = emp.id === activeEmpId;
                     return (
                       <tr key={emp.id} className="hover:bg-gray-900/10 transition-all">
-                        <td className="py-4 pr-2 font-bold text-white">{emp.name}</td>
+                        <td className="py-4 pe-2 font-bold text-white">{emp.name}</td>
                         <td className="py-4 font-semibold text-indigo-300">
                           {emp.role === 'admin' ? 'مدير النظام 👑' : emp.role === 'supervisor' ? 'مشرف 🛡️' : 'موظف دعم 💬'}
                         </td>
@@ -659,7 +659,7 @@ export default function Settings() {
                             {isActive ? 'النشط حالياً' : 'تعيين كنشط'}
                           </button>
                         </td>
-                        <td className="py-4 pl-2 text-left">
+                        <td className="py-4 ps-2 text-start">
                           <button
                             onClick={() => handleDeleteEmployee(emp.id)}
                             className="p-1 text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
@@ -707,7 +707,7 @@ export default function Settings() {
               />
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-400 font-bold block">الدور الوظيفي</label>
+                <label className="text-xs text-gray-400 font-bold block">الدور الوظيفي</label>
                 <select
                   value={newEmpRole}
                   onChange={(e: any) => setNewEmpRole(e.target.value)}
@@ -721,7 +721,7 @@ export default function Settings() {
 
               {/* الصلاحيات الممنوحة */}
               <div className="space-y-2">
-                <label className="text-[10px] text-gray-400 font-bold block">الصلاحيات الأمنية</label>
+                <label className="text-xs text-gray-400 font-bold block">الصلاحيات الأمنية</label>
                 <div className="space-y-1.5">
                   {[
                     { key: 'send_messages', label: 'إرسال الرسائل ومتابعة الشات' },
@@ -735,7 +735,7 @@ export default function Settings() {
                       <div
                         key={p.key}
                         onClick={() => handleTogglePermission(p.key)}
-                        className={`p-2 rounded-xl border text-[10px] font-bold cursor-pointer transition-all flex items-center justify-between ${
+                        className={`p-2 rounded-xl border text-xs font-bold cursor-pointer transition-all flex items-center justify-between ${
                           hasPerm
                             ? 'bg-indigo-650/15 border-indigo-500/30 text-indigo-455'
                             : 'bg-gray-950/20 border-gray-850 text-gray-500'
@@ -775,12 +775,12 @@ export default function Settings() {
                 <Database className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">قوالب الرسائل السحابية (Supabase)</h2>
               </div>
-              <span className="text-[10px] text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">تخزين سحابي مشترك</span>
+              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">تخزين سحابي مشترك</span>
             </div>
 
             {/* فورم إضافة قالب سحابي */}
             <div className="p-4 bg-gray-950/30 border border-gray-850 rounded-2xl space-y-3">
-              <h3 className="text-[10px] text-white font-bold">إضافة قالب سحابي جديد</h3>
+              <h3 className="text-xs text-white font-bold">إضافة قالب سحابي جديد</h3>
               <div className="grid grid-cols-2 gap-3">
                 <Input
                   label="اسم القالب"
@@ -789,7 +789,7 @@ export default function Settings() {
                   onChange={(e) => setNewTemplateName(e.target.value)}
                 />
                 <div className="space-y-1">
-                  <label className="text-[10px] text-gray-400 font-bold block">التصنيف</label>
+                  <label className="text-xs text-gray-400 font-bold block">التصنيف</label>
                   <select
                     value={newTemplateCategory}
                     onChange={(e) => setNewTemplateCategory(e.target.value)}
@@ -802,7 +802,7 @@ export default function Settings() {
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-400 font-bold block">محتوى القالب</label>
+                <label className="text-xs text-gray-400 font-bold block">محتوى القالب</label>
                 <textarea
                   placeholder="مرحباً {{name}}، تم شحن طلبك رقم {{order_id}} بقيمة {{total}}..."
                   value={newTemplateContent}
@@ -836,7 +836,7 @@ export default function Settings() {
                           {template.category}
                         </span>
                       </div>
-                      <p className="text-[10px] text-gray-400 font-semibold leading-relaxed mt-1.5">{template.content}</p>
+                      <p className="text-xs text-gray-400 font-semibold leading-relaxed mt-1.5">{template.content}</p>
                     </div>
                     <button
                       onClick={() => handleDeleteTemplate(template.id)}
@@ -857,12 +857,12 @@ export default function Settings() {
                 <FileText className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">الردود السريعة للمحادثات (محلية)</h2>
               </div>
-              <span className="text-[10px] text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">أدوات مربع الشات</span>
+              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">أدوات مربع الشات</span>
             </div>
 
             {/* فورم إضافة رد سريع محلي */}
             <div className="p-4 bg-gray-950/30 border border-gray-850 rounded-2xl space-y-3">
-              <h3 className="text-[10px] text-white font-bold">إضافة رد سريع جديد</h3>
+              <h3 className="text-xs text-white font-bold">إضافة رد سريع جديد</h3>
               <textarea
                 placeholder="مثال: يرجى تزويدنا بالعنوان التفصيلي ورقم الهاتف للتوصيل..."
                 value={newQuickReply}
@@ -883,7 +883,7 @@ export default function Settings() {
             <div className="space-y-3 max-h-[500px] overflow-y-auto">
               {quickReplies.map((reply, idx) => (
                 <div key={idx} className="p-3 bg-gray-900/30 border border-gray-800/60 rounded-2xl flex items-center justify-between gap-4">
-                  <p className="text-[10px] text-gray-300 font-semibold leading-relaxed flex-1">{reply}</p>
+                  <p className="text-xs text-gray-300 font-semibold leading-relaxed flex-1">{reply}</p>
                   <button
                     onClick={() => handleDeleteQuickReply(idx)}
                     className="p-1.5 text-red-400 hover:bg-red-500/15 rounded-lg transition-all shrink-0"
@@ -953,7 +953,7 @@ export default function Settings() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] text-gray-400 font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
+              <label className="text-xs text-gray-400 font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
               <textarea
                 value={localSettings.printSettings?.termsText || ''}
                 onChange={(e) => setLocalSettings(s => ({
@@ -968,7 +968,7 @@ export default function Settings() {
             {/* إعدادات الشعار وحجم الورق */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-gray-800/40">
               <div className="space-y-4">
-                <label className="text-[10px] text-gray-400 font-bold block">شعار الشركة (Company Logo)</label>
+                <label className="text-xs text-gray-400 font-bold block">شعار الشركة (Company Logo)</label>
                 <div className="flex items-center gap-4">
                   {localSettings.printSettings?.companyLogo ? (
                     <div className="relative group shrink-0">
@@ -983,7 +983,7 @@ export default function Settings() {
                           ...s,
                           printSettings: { ...s.printSettings!, companyLogo: '' }
                         }))}
-                        className="absolute -top-1.5 -left-1.5 bg-red-650 hover:bg-red-700 text-white rounded-full p-1 transition-all shadow-md"
+                        className="absolute -top-1.5 -end-1.5 bg-red-650 hover:bg-red-700 text-white rounded-full p-1 transition-all shadow-md"
                         title="حذف الشعار"
                       >
                         <XCircle className="w-3.5 h-3.5" />
@@ -1009,13 +1009,13 @@ export default function Settings() {
                     >
                       اختر صورة الشعار
                     </label>
-                    <p className="text-[10px] text-gray-500">صيغ مدعومة: PNG, JPG, WebP. يفضل مقاس مربع أو مستطيل صغير.</p>
+                    <p className="text-xs text-gray-500">صيغ مدعومة: PNG, JPG, WebP. يفضل مقاس مربع أو مستطيل صغير.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] text-gray-400 font-bold block">خيارات الطباعة الإضافية</label>
+                <label className="text-xs text-gray-400 font-bold block">خيارات الطباعة الإضافية</label>
                 <div className="space-y-3">
                   <label className="flex items-center gap-2.5 text-xs text-gray-300 cursor-pointer font-semibold">
                     <input
@@ -1031,7 +1031,7 @@ export default function Settings() {
                   </label>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] text-gray-400 font-bold block">مقاس الورق الافتراضي</label>
+                    <label className="text-xs text-gray-400 font-bold block">مقاس الورق الافتراضي</label>
                     <select
                       value={localSettings.printSettings?.paperSize || 'A4'}
                       onChange={(e) => setLocalSettings(s => ({

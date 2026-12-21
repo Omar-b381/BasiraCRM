@@ -1,4 +1,5 @@
 import { ipcMain, BrowserWindow } from 'electron';
+import { getSessionToken, setSessionToken } from '../lib/sessionToken';
 import Twilio from 'twilio';
 import type Store from 'electron-store';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
@@ -103,6 +104,7 @@ export function setupWhatsAppIPC(store: Store) {
     }
     return createClient(config.url.replace(/[”"']/g, '').trim(), config.anonKey.replace(/[”"']/g, '').trim(), {
       auth: { persistSession: false },
+        accessToken: async () => getSessionToken() ?? config.anonKey.replace(/[”"']/g, '').trim(),
       realtime: { transport: ws as any },
     });
   };

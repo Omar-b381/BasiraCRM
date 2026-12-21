@@ -1,19 +1,19 @@
 import React, { useEffect } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
-import Dashboard from './pages/Dashboard';
-import Contacts from './pages/Contacts';
-import WhatsApp from './pages/WhatsApp';
-import RFMAnalysis from './pages/RFMAnalysis';
-import InvoiceCreate from './pages/InvoiceCreate';
-import Settings from './pages/Settings';
-import ShippingExport from './pages/ShippingExport';
-import OrderTracking from './pages/OrderTracking';
+const Dashboard = React.lazy(() => import('./pages/Dashboard'));
+const Contacts = React.lazy(() => import('./pages/Contacts'));
+const WhatsApp = React.lazy(() => import('./pages/WhatsApp'));
+const RFMAnalysis = React.lazy(() => import('./pages/RFMAnalysis'));
+const InvoiceCreate = React.lazy(() => import('./pages/InvoiceCreate'));
+const Settings = React.lazy(() => import('./pages/Settings'));
+const ShippingExport = React.lazy(() => import('./pages/ShippingExport'));
+const OrderTracking = React.lazy(() => import('./pages/OrderTracking'));
 import Login from './pages/Login';
 import Onboarding from './pages/Onboarding';
-import Tasks from './pages/Tasks';
-import Campaigns from './pages/Campaigns';
-import CustomerProfile from './pages/CustomerProfile';
+const Tasks = React.lazy(() => import('./pages/Tasks'));
+const Campaigns = React.lazy(() => import('./pages/Campaigns'));
+const CustomerProfile = React.lazy(() => import('./pages/CustomerProfile'));
 import { useSettingsStore } from './store/useSettingsStore';
 import { useAuthStore } from './store/useAuthStore';
 import { useTasksStore } from './store/useTasksStore';
@@ -70,7 +70,9 @@ export default function App() {
   // مزامنة حالة الموظف النشط وجلسة تسجيل الدخول مع خادم الديسكتوب IPC
   useEffect(() => {
     if (isLoggedIn && currentEmployee) {
-      window.electronAPI.auth.sessionLogin(currentEmployee);
+      supabase.auth.getSession().then(({ data }) => {
+        window.electronAPI.auth.sessionLogin({ ...currentEmployee, accessToken: data.session?.access_token ?? null });
+      });
     } else {
       window.electronAPI.auth.sessionLogout();
     }
@@ -88,7 +90,7 @@ export default function App() {
 
   if (initialLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-white" style={{ backgroundColor: '#070033' }}>
+      <div className="min-h-screen flex items-center justify-center text-white" style={{ backgroundColor: 'var(--bg-sidebar)' }}>
         <div className="text-center space-y-4">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-orange-500 mx-auto"></div>
           <p className="text-sm font-semibold">جاري تحميل الإعدادات والاتصال بالسحابة...</p>
@@ -105,7 +107,7 @@ export default function App() {
 
   if (schemaState && schemaState.status !== 'ready') {
     return (
-      <div dir="rtl" className="min-h-screen flex items-center justify-center text-white p-8" style={{ backgroundColor: '#070033' }}>
+      <div dir="rtl" className="min-h-screen flex items-center justify-center text-white p-8" style={{ backgroundColor: 'var(--bg-sidebar)' }}>
         <div className="text-center space-y-3 max-w-md">
           <p className="text-lg font-bold">قاعدة البيانات غير جاهزة</p>
           <p className="text-sm">{schemaState.message}</p>
@@ -125,7 +127,7 @@ export default function App() {
   };
 
   return (
-    <HashRouter>
+    <HashRouter><React.Suspense fallback={<div className="p-8 text-center">جاري التحميل...</div>}>
       <Routes>
         {/* التوجيه الرئيسي الذى يلتف حوله الـ Layout */}
         <Route path="/" element={<Layout />}>
@@ -143,6 +145,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
-    </HashRouter>
+    </React.Suspense></HashRouter>
   );
 }

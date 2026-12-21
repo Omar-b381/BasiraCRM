@@ -41,15 +41,15 @@ export default function CampaignDetailDrawer({
       />
 
       {/* Drawer Body */}
-      <div className="relative w-full max-w-xl h-full bg-[#070033] shadow-2xl border-r border-white/5 flex flex-col z-10 animate-slide-left text-right dark-container">
+      <div className="relative w-full max-w-xl h-full bg-[var(--bg-sidebar)] shadow-2xl border-r border-white/5 flex flex-col z-10 animate-slide-left text-end dark-container">
         {/* Header */}
         <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/[0.01]">
           <div>
-            <span className="text-[10px] font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full border border-orange-500/20">
+            <span className="text-xs font-bold text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full border border-orange-500/20">
               تفاصيل الحملة
             </span>
             <h3 className="text-sm font-bold text-white mt-2 leading-tight">{campaign.name}</h3>
-            <p className="text-[10px] text-gray-400 font-semibold mt-1 flex items-center gap-1">
+            <p className="text-xs text-gray-400 font-semibold mt-1 flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" />
               أُطلقت في: {new Date(campaign.created_at).toLocaleString('ar-EG')}
             </p>
@@ -68,7 +68,7 @@ export default function CampaignDetailDrawer({
           {/* Metadata Cards */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-[#0b072c] border border-white/5 p-4 rounded-2xl">
-              <p className="text-[10px] font-bold text-gray-500">الشريحة المستهدفة</p>
+              <p className="text-xs font-bold text-gray-500">الشريحة المستهدفة</p>
               {segmentInfo ? (
                 <p className="text-xs font-bold mt-1" style={{ color: segmentInfo.color }}>
                   {segmentInfo.nameAr}
@@ -79,7 +79,7 @@ export default function CampaignDetailDrawer({
             </div>
 
             <div className="bg-[#0b072c] border border-white/5 p-4 rounded-2xl">
-              <p className="text-[10px] font-bold text-gray-500">النجاح الإجمالي</p>
+              <p className="text-xs font-bold text-gray-500">النجاح الإجمالي</p>
               <p className="text-xs font-bold text-emerald-400 mt-1">
                 {campaign.sent_count || 0} / {(campaign.sent_count || 0) + (campaign.failed_count || 0)} ناجح
               </p>
@@ -88,8 +88,8 @@ export default function CampaignDetailDrawer({
 
           {/* Template Content Preview */}
           <div className="bg-[#0b141a] border border-white/5 rounded-2xl p-4 space-y-2 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none"></div>
-            <div className="flex items-center gap-2 text-[10px] text-gray-400 font-bold border-b border-white/5 pb-2">
+            <div className="absolute top-0 end-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="flex items-center gap-2 text-xs text-gray-400 font-bold border-b border-white/5 pb-2">
               <MessageSquare className="w-4 h-4 text-emerald-500" />
               محتوى الرسالة المرسلة
             </div>
@@ -105,13 +105,13 @@ export default function CampaignDetailDrawer({
               
               {/* Search Bar */}
               <div className="relative w-48">
-                <Search className="w-3.5 h-3.5 absolute right-3 top-2.5 text-gray-500" />
+                <Search className="w-3.5 h-3.5 absolute start-3 top-2.5 text-gray-500" />
                 <input
                   type="text"
                   placeholder="ابحث بالاسم أو الهاتف..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-[#0d0a27] border border-white/10 text-[10px] text-white focus:outline-none focus:ring-1 focus:ring-orange-500 pr-8 pl-3 py-1.5 rounded-xl font-bold"
+                  className="w-full bg-[#0d0a27] border border-white/10 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 pe-8 ps-3 py-1.5 rounded-xl font-bold"
                 />
               </div>
             </div>
@@ -119,14 +119,14 @@ export default function CampaignDetailDrawer({
             {isLoadingLogs ? (
               <div className="py-10 text-center space-y-2">
                 <RefreshCw className="w-6 h-6 text-orange-500 animate-spin mx-auto" />
-                <p className="text-[10px] text-gray-400 font-semibold">جاري تحميل سجلات الإرسال التفصيلية...</p>
+                <p className="text-xs text-gray-400 font-semibold">جاري تحميل سجلات الإرسال التفصيلية...</p>
               </div>
             ) : filteredLogs.length === 0 ? (
-              <p className="text-[10px] text-gray-400 text-center py-8 font-semibold">
+              <p className="text-xs text-gray-400 text-center py-8 font-semibold">
                 {searchTerm ? 'لم يتم العثور على نتائج تطابق البحث' : 'لا يوجد سجلات تسليم لهذه الحملة (قد تكون أرسلت قبل ترقية الجدول)'}
               </p>
             ) : (
-              <div className="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
+              <div className="space-y-2.5 max-h-[300px] overflow-y-auto pe-1">
                 {filteredLogs.map((log) => {
                   const customer = log.customers || {};
                   const isSent = log.status === 'sent' || log.status === 'delivered' || log.status === 'read';
@@ -139,7 +139,7 @@ export default function CampaignDetailDrawer({
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-xs font-bold text-white">{customer.name || 'عميل غير معروف'}</p>
-                          <p className="text-[10px] text-gray-400 mt-0.5 flex items-center gap-1 font-semibold">
+                          <p className="text-xs text-gray-400 mt-0.5 flex items-center gap-1 font-semibold">
                             <Smartphone className="w-3 h-3 text-gray-500" />
                             {customer.phone || 'بدون هاتف'}
                           </p>

@@ -124,7 +124,7 @@ export default function InvoiceEdit({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <button
+            <button aria-label="رجوع"
               onClick={onBack}
               className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors"
               title="رجوع"
@@ -136,7 +136,7 @@ export default function InvoiceEdit({
               <span className="font-mono text-indigo-400">#{state.invoice_id}</span>
             </h2>
           </div>
-          <p className="text-xs text-slate-450 pr-8">
+          <p className="text-xs text-slate-450 pe-8">
             تاريخ الفاتورة الأصلي: {new Date(state.invoice_date).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
         </div>

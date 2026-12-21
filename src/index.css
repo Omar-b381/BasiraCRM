@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+@font-face {
+  font-family: 'Cairo';
+  src: url('./assets/Cairo.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -268,3 +273,6 @@ aside .text-slate-100, aside .text-slate-200 {
   animation: slideLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+
+/* Keyboard focus must always be visible (WCAG 2.4.7) */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

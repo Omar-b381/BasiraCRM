@@ -85,7 +85,7 @@ export default function TopBar() {
     >
       {/* عنوان الصفحة */}
       <div>
-        <h2 className="text-lg font-bold leading-none" style={{ color: '#070033' }}>
+        <h2 className="text-lg font-bold leading-none" style={{ color: 'var(--bg-sidebar)' }}>
           {getPageTitle()}
         </h2>
       </div>
@@ -122,7 +122,7 @@ export default function TopBar() {
             <Bell className="w-5 h-5 text-gray-500" />
             {activeAlerts.length > 0 && (
               <span 
-                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center animate-pulse" 
+                className="absolute -top-1 -start-1 w-5 h-5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center animate-pulse" 
                 style={{ color: '#FFFFFF', backgroundColor: '#EF4444' }}
               >
                 {activeAlerts.length}
@@ -132,7 +132,7 @@ export default function TopBar() {
 
           {/* Dropdown الإشعارات */}
           {showNotifDropdown && (
-            <div className="absolute left-0 mt-2 w-80 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 animate-fadeIn" style={{ direction: 'rtl' }}>
+            <div className="absolute end-0 mt-2 w-80 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 animate-fadeIn" style={{ direction: 'rtl' }}>
               <div className="px-4 py-3 border-b border-gray-800/60 bg-gray-950/40 flex items-center justify-between">
                 <span className="text-xs font-bold text-white">تذكيرات عاجلة ومتابعات ({activeAlerts.length})</span>
                 {activeAlerts.length > 0 && (
@@ -147,7 +147,7 @@ export default function TopBar() {
                   </div>
                 ) : (
                   activeAlerts.map(task => (
-                    <div key={task.id} className="p-3.5 hover:bg-indigo-650/5 transition-all text-right flex flex-col gap-1.5">
+                    <div key={task.id} className="p-3.5 hover:bg-indigo-650/5 transition-all text-end flex flex-col gap-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
                           task.priority === 'عاجلة' ? 'bg-red-950/40 text-red-400 border border-red-500/10' : 'bg-amber-950/40 text-amber-400 border border-amber-500/10'
@@ -162,14 +162,14 @@ export default function TopBar() {
                       </div>
                       <p className="text-xs font-bold text-white line-clamp-1">{task.title}</p>
                       {task.customerName && (
-                        <p className="text-[10px] text-gray-400 font-semibold">العميل: {task.customerName}</p>
+                        <p className="text-xs text-gray-400 font-semibold">العميل: {task.customerName}</p>
                       )}
                     </div>
                   ))
                 )}
               </div>
               <div className="px-4 py-2 bg-gray-950/40 text-center border-t border-gray-800/60">
-                <a href="#/tasks" onClick={() => setShowNotifDropdown(false)} className="text-[10px] font-bold text-indigo-400 hover:text-indigo-300 transition-all block">
+                <a href="#/tasks" onClick={() => setShowNotifDropdown(false)} className="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-all block">
                   عرض كل المهام والجدول الزمني ←
                 </a>
               </div>
@@ -187,7 +187,7 @@ export default function TopBar() {
         >
           <div
             className="w-6 h-6 rounded-lg flex items-center justify-center"
-            style={{ background: '#FF6632', boxShadow: '0 2px 8px rgba(255,102,50,0.35)' }}
+            style={{ background: 'var(--primary)', boxShadow: '0 2px 8px rgba(255,102,50,0.35)' }}
           >
             <User className="w-3.5 h-3.5" style={{ color: '#FFFFFF' }} />
           </div>

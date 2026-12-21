@@ -58,7 +58,7 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
   return (
     <div className="glass rounded-3xl p-6 relative overflow-hidden border border-white/5 bg-[#0a071e]/5" dir="rtl">
       {/* Decorative gradient overlay */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none -ml-20 -mt-20"></div>
+      <div className="absolute top-0 end-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none -ms-20 -mt-20"></div>
 
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6 relative">
         {/* Avatar */}
@@ -66,8 +66,8 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
           className="w-20 h-20 rounded-full flex items-center justify-center text-white text-3xl font-extrabold shadow-lg shrink-0"
           style={{
             background: segmentInfo 
-              ? `linear-gradient(135deg, ${segmentInfo.color} 0%, #070033 100%)`
-              : 'linear-gradient(135deg, #FF6632 0%, #070033 100%)',
+              ? `linear-gradient(135deg, ${segmentInfo.color} 0%, var(--bg-sidebar) 100%)`
+              : 'linear-gradient(135deg, var(--primary) 0%, var(--bg-sidebar) 100%)',
             boxShadow: segmentInfo ? `0 8px 24px ${segmentInfo.color}15` : 'none'
           }}
         >
@@ -75,13 +75,13 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
         </div>
 
         {/* Identity Details */}
-        <div className="flex-1 text-center md:text-right space-y-3.5">
+        <div className="flex-1 text-center md:text-end space-y-3.5">
           <div className="flex flex-col md:flex-row items-center gap-3 justify-center md:justify-start">
             <h2 className="text-xl font-bold text-gray-50">{profile.name}</h2>
             
             {segmentInfo ? (
               <span 
-                className="px-3 py-1 rounded-full text-[10px] font-bold border" 
+                className="px-3 py-1 rounded-full text-xs font-bold border" 
                 style={{
                   color: segmentInfo.color,
                   backgroundColor: `${segmentInfo.color}10`,
@@ -91,7 +91,7 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
                 {segmentInfo.nameAr}
               </span>
             ) : (
-              <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white/5 border border-white/10 text-gray-400">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/5 border border-white/10 text-gray-400">
                 غير مصنف بعد
               </span>
             )}
@@ -148,7 +148,7 @@ export default function CustomerProfileHeader({ profile }: CustomerProfileHeader
 
           <button
             onClick={handleCreateTask}
-            className="flex-1 md:w-40 py-2.5 px-4 rounded-xl text-xs font-bold text-gray-900 flex items-center justify-center gap-2 bg-[#070033] hover:bg-[#0f074a] transition-all border border-white/10 shadow-md"
+            className="flex-1 md:w-40 py-2.5 px-4 rounded-xl text-xs font-bold text-gray-900 flex items-center justify-center gap-2 bg-[var(--bg-sidebar)] hover:bg-[#0f074a] transition-all border border-white/10 shadow-md"
           >
             <ClipboardList className="w-4 h-4 text-gray-900" />
             مهمة جديدة

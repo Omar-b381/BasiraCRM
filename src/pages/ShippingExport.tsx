@@ -259,7 +259,7 @@ export default function ShippingExport() {
       {/* ═══ Header ═══ */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, #FF6632, #FF8C5A)', boxShadow: '0 4px 16px rgba(255,102,50,0.35)' }}>
+          <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, var(--primary), #FF8C5A)', boxShadow: '0 4px 16px rgba(255,102,50,0.35)' }}>
             <Truck className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -270,7 +270,7 @@ export default function ShippingExport() {
 
         {/* أزرار العمليات */}
         <div className="flex items-center gap-2.5">
-          <button
+          <button aria-label="إعادة تحليل العناوين تلقائياً"
             onClick={handleReparse}
             disabled={rows.length === 0}
             title="إعادة تحليل العناوين تلقائياً"
@@ -322,7 +322,7 @@ export default function ShippingExport() {
             <Hash className="w-3.5 h-3.5 text-orange-400" />
             <span className="text-xs font-semibold text-orange-300">بحث مباشر بأرقام الفواتير</span>
             {isIdMode && (
-              <span className="mr-auto text-[10px] bg-orange-500/20 text-orange-300 border border-orange-500/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span className="me-auto text-xs bg-orange-500/20 text-orange-300 border border-orange-500/30 px-2 py-0.5 rounded-full flex items-center gap-1">
                 <Zap className="w-2.5 h-2.5" />
                 نشط — تجاهل باقي الفلاتر
               </span>
@@ -334,7 +334,7 @@ export default function ShippingExport() {
               onChange={e => setInvoiceIdsInput(e.target.value)}
               placeholder={'أدخل أرقام الفواتير مفصولة بفاصلة أو مسافة\nمثال: 1358, 1456, 1700'}
               rows={2}
-              className="flex-1 bg-slate-800 border border-slate-700 text-slate-200 text-sm px-3 py-2 rounded-xl focus:outline-none focus:border-orange-500 transition-colors resize-none font-mono text-left placeholder-slate-500"
+              className="flex-1 bg-slate-800 border border-slate-700 text-slate-200 text-sm px-3 py-2 rounded-xl focus:outline-none focus:border-orange-500 transition-colors resize-none font-mono text-start placeholder-slate-500"
               dir="ltr"
             />
             {invoiceIdsInput.trim() !== '' && (
@@ -352,15 +352,15 @@ export default function ShippingExport() {
             <div className="mt-2 flex flex-wrap gap-1.5">
               {parsedIds.length > 0 ? (
                 <>
-                  <span className="text-[10px] text-slate-400 self-center">سيتم جلب:</span>
+                  <span className="text-xs text-slate-400 self-center">سيتم جلب:</span>
                   {parsedIds.map(id => (
-                    <span key={id} className="text-[10px] bg-orange-500/20 text-orange-300 border border-orange-500/30 px-2 py-0.5 rounded-full font-mono">
+                    <span key={id} className="text-xs bg-orange-500/20 text-orange-300 border border-orange-500/30 px-2 py-0.5 rounded-full font-mono">
                       #{id}
                     </span>
                   ))}
                 </>
               ) : (
-                <span className="text-[10px] text-red-400 flex items-center gap-1">
+                <span className="text-xs text-red-400 flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3" /> لم يتم التعرف على أرقام صحيحة
                 </span>
               )}
@@ -395,13 +395,13 @@ export default function ShippingExport() {
           <div className="space-y-1.5">
             <label className="text-xs text-slate-400 flex items-center gap-1.5"><Search className="w-3 h-3" />بحث بالعميل</label>
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
+              <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
               <input
                 type="text"
                 value={filters.customerQuery || ''}
                 onChange={e => setFilters(f => ({ ...f, customerQuery: e.target.value }))}
                 placeholder="اسم أو رقم هاتف..."
-                className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-sm pr-9 pl-3 py-2 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-sm pe-9 ps-3 py-2 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors"
               />
             </div>
           </div>
@@ -456,7 +456,7 @@ export default function ShippingExport() {
           ].map(s => (
             <div key={s.label} className={`${s.bg} border rounded-xl px-4 py-3 text-center`}>
               <p className={`text-xl font-bold ${s.color}`}>{s.value}</p>
-              <p className="text-slate-400 text-[10px] mt-0.5">{s.label}</p>
+              <p className="text-slate-400 text-xs mt-0.5">{s.label}</p>
             </div>
           ))}
         </div>
@@ -469,7 +469,7 @@ export default function ShippingExport() {
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" /> تحليل ناجح</span>
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block" /> يحتاج مراجعة</span>
           <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-red-400 inline-block" /> لم يتم التعرف</span>
-          <span className="text-slate-500 mr-auto">💡 انقر على أي خلية لتعديلها مباشرة</span>
+          <span className="text-slate-500 me-auto">💡 انقر على أي خلية لتعديلها مباشرة</span>
         </div>
       )}
 
@@ -501,7 +501,7 @@ export default function ShippingExport() {
                   ].map((h, i) => (
                     <th
                       key={i}
-                      className="text-right text-[10px] font-semibold text-slate-400 px-3 py-3 whitespace-nowrap"
+                      className="text-end text-xs font-semibold text-slate-400 px-3 py-3 whitespace-nowrap"
                     >
                       {h}
                     </th>
@@ -520,7 +520,7 @@ export default function ShippingExport() {
                       className={`${rowBg} border-b border-slate-800/50 hover:bg-slate-800/40 transition-colors ${needsReview ? 'border-r-2 border-r-amber-500/40' : ''}`}
                     >
                       {/* رقم الصف */}
-                      <td className="px-3 py-2 text-slate-500 font-mono text-[10px] whitespace-nowrap">{globalIdx}</td>
+                      <td className="px-3 py-2 text-slate-500 font-mono text-xs whitespace-nowrap">{globalIdx}</td>
 
                       {/* مؤشر الثقة */}
                       <td className="px-3 py-2">
@@ -600,7 +600,7 @@ export default function ShippingExport() {
                       </td>
 
                       {/* Client ID */}
-                      <td className="px-3 py-2 text-slate-400 font-mono text-[10px] whitespace-nowrap">
+                      <td className="px-3 py-2 text-slate-400 font-mono text-xs whitespace-nowrap">
                         {row.clientId || '—'}
                       </td>
 

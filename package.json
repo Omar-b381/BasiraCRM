@@ -11,7 +11,8 @@
     "webhook": "ts-node electron/webhook-server.ts",
     "typecheck": "tsc --noEmit",
     "test:provision": "node --test tools/provisioning/provision.test.mjs",
-    "provision:dry-run": "node tools/provisioning/provision.mjs --migrations supabase/migrations --dry-run"
+    "provision:dry-run": "node tools/provisioning/provision.mjs --migrations supabase/migrations --dry-run",
+    "test": "node --test tools/provisioning/provision.test.mjs tests/invoice.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.0",

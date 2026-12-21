@@ -365,7 +365,7 @@ export default function InvoiceCreate() {
 
             {/* Hint for saving */}
             {!isExistingInvoice && (
-              <p className="text-[10px] text-slate-500 text-center mt-2.5 leading-relaxed">
+              <p className="text-xs text-slate-500 text-center mt-2.5 leading-relaxed">
                 * أزرار المعاينة والتصدير والطباعة ستصبح متاحة بمجرد حفظ الفاتورة بنجاح.
               </p>
             )}
