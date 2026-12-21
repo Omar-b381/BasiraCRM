@@ -1,7 +1,7 @@
 import React from 'react';
 import { clsx } from 'clsx';
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -15,13 +15,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const base =
   'inline-flex items-center justify-center gap-2 font-extrabold rounded-[10px] ' +
   'transition-[background-color,color,box-shadow] duration-150 active:translate-y-px ' +
-  'disabled:opacity-45 disabled:cursor-not-allowed ' +
+  'disabled:cursor-not-allowed ' +
   'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 ' +
   'focus-visible:outline-[color:var(--primary)]';
 
 const variants: Record<ButtonVariant, string> = {
-  // data-surface="solid" is what tells the legacy override layer that text on
-  // this element stays white; without it .text-white is forced to the ink token.
+  // data-surface="solid" tells the legacy override layer that text on this
+  // element stays white; without it .text-white is forced to the ink token.
   primary:
     'bg-[color:var(--primary)] text-white shadow-[var(--shadow-primary)] ' +
     'hover:bg-[color:var(--primary-dark)]',
@@ -33,7 +33,20 @@ const variants: Record<ButtonVariant, string> = {
   outline:
     'bg-transparent text-[color:var(--text-heading)] ' +
     'border border-[color:var(--border-strong)] hover:bg-[color:var(--bg-sunken)]',
+  ghost:
+    'bg-transparent text-[color:var(--text-secondary)] ' +
+    'border border-transparent hover:bg-[color:var(--bg-sunken)] ' +
+    'hover:text-[color:var(--text-heading)]',
 };
+
+// Disabled is not dimmed with opacity: at 40% a label falls to roughly 1.5:1 on
+// the light surfaces this app uses. WCAG exempts disabled controls, but an
+// unreadable label is still a defect, so disabled gets its own legible pair
+// (--text-muted on --bg-sunken = 4.78:1 measured) instead of a translucent copy.
+const disabledStyle =
+  'disabled:bg-[color:var(--bg-sunken)] disabled:text-[color:var(--text-muted)] ' +
+  'disabled:border disabled:border-[color:var(--border-subtle)] ' +
+  'disabled:shadow-none disabled:opacity-100 disabled:cursor-not-allowed';
 
 const sizes: Record<ButtonSize, string> = {
   sm: 'px-3 py-1.5 text-xs',
@@ -59,8 +72,8 @@ export default function Button({
       type={type}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
-      data-surface={solid ? 'solid' : undefined}
-      className={clsx(base, variants[variant], sizes[size], className)}
+      data-surface={solid && !disabled && !isLoading ? 'solid' : undefined}
+      className={clsx(base, variants[variant], disabledStyle, sizes[size], className)}
     >
       {isLoading ? (
         <svg

@@ -1,3 +1,4 @@
+import Button from '../components/ui/Button';
 import React, { useState, useCallback } from 'react';
 import {
   Truck, RefreshCw, Search, Filter, AlertTriangle,
@@ -270,24 +271,25 @@ export default function ShippingExport() {
 
         {/* أزرار العمليات */}
         <div className="flex items-center gap-2.5">
-          <button aria-label="إعادة تحليل العناوين تلقائياً"
+          <Button
+            variant="secondary"
+            size="sm"
+            aria-label="إعادة تحليل العناوين تلقائياً"
+            title="إعادة تحليل العناوين تلقائياً"
             onClick={handleReparse}
             disabled={rows.length === 0}
-            title="إعادة تحليل العناوين تلقائياً"
-            className="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-xl text-xs font-medium border border-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            icon={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
           >
-            <RefreshCw className="w-3.5 h-3.5 text-indigo-400" />
             إعادة تحليل العناوين
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handleExport}
             disabled={rows.length === 0 || isExporting}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
-            style={{ background: rows.length > 0 ? 'linear-gradient(135deg, #10b981, #059669)' : '#334155', boxShadow: rows.length > 0 ? '0 4px 16px rgba(16,185,129,0.3)' : 'none' }}
+            isLoading={isExporting}
+            icon={<FileSpreadsheet className="w-4 h-4" aria-hidden="true" />}
           >
-            {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSpreadsheet className="w-4 h-4" />}
             {isExporting ? 'جاري التصدير...' : `تصدير Excel (${rows.length})`}
-          </button>
+          </Button>
         </div>
       </div>
 
