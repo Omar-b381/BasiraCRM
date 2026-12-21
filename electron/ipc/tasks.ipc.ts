@@ -1,4 +1,5 @@
 import { ipcMain, Notification } from 'electron';
+import { getSessionToken, setSessionToken } from '../lib/sessionToken';
 import type Store from 'electron-store';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import ws from 'ws';
@@ -25,11 +26,11 @@ function getSupabaseClient(store: Store): SupabaseClient {
     lastAnonKey = cleanKey;
     cachedClient = createClient(cleanUrl, cleanKey, {
       auth: { persistSession: false },
+        accessToken: async () => getSessionToken() ?? cleanKey,
       realtime: { transport: ws as any },
       global: {
         headers: {
           'X-Client-Info': 'arabic-crm/1.0.0',
-          'x-basira-signature': 'basira-crm-secure-client-token-2024'
         },
       },
     });

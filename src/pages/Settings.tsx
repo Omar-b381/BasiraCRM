@@ -32,7 +32,7 @@ export default function Settings() {
 
   // إعدادات الخوادم والـ APIs
   const [localSettings, setLocalSettings] = useState<AppSettings>({
-    supabase: { url: '', anonKey: '', serviceRoleKey: '' },
+    supabase: { url: '', anonKey: '' },
     twilio: { accountSid: '', authToken: '', whatsappNumber: '' },
     meta: { accessToken: '', phoneNumberId: '', whatsappNumber: '', verifyToken: '' },
     activeProvider: 'twilio',
@@ -172,83 +172,56 @@ export default function Settings() {
   // دوال إدارة الموظفين
   // ==========================================
   const handleAddEmployee = async () => {
-    if (!newEmpName.trim() || !newEmpUsername.trim() || !newEmpPassword.trim()) {
-      showTemporarySuccess('❌ يرجى تعبئة جميع الحقول: الاسم، اسم المستخدم، وكلمة المرور');
+    // إنشاء حساب الدخول نفسه يتم في Supabase Auth أثناء التجهيز (دليل tools/provisioning).
+    // هنا نربط الحساب الموجود بملف صلاحيات: حقل "اسم المستخدم" يحمل معرّف حساب Auth (UUID).
+    const userId = newEmpUsername.trim();
+    if (!newEmpName.trim() || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
+      showTemporarySuccess('❌ أدخل الاسم ومعرّف حساب Supabase Auth (UUID) بعد إنشاء الحساب من لوحة Supabase');
       return;
     }
-    const newEmp: Employee = {
-      id: 'EMP_' + Math.floor(Math.random() * 10000),
-      name: newEmpName.trim(),
-      username: newEmpUsername.trim(),
-      password: newEmpPassword.trim(),
-      role: newEmpRole,
-      permissions: newEmpPerms
-    };
-
-    try {
-      // تشفير كلمة المرور قبل الحفظ سحابياً
-      const hashRes = await window.electronAPI.auth.hashPassword(newEmpPassword.trim());
-      if (!hashRes.success || !hashRes.hash) {
-        showTemporarySuccess('❌ فشل تشفير كلمة المرور: ' + (hashRes.error || 'خطأ غير معروف'));
-        return;
-      }
-
-      // 1. حفظ الموظف سحابياً في جدول system_employees
-      const { error: dbErr } = await supabase
-        .from('system_employees')
-        .insert({
-          id: newEmp.id,
-          name: newEmp.name,
-          username: newEmp.username,
-          password: hashRes.hash, // حفظ الهاش المشفر
-          role: newEmp.role,
-          permissions: newEmp.permissions
-        });
-
-      if (dbErr) {
-        showTemporarySuccess('❌ فشل حفظ الموظف في السحابة: ' + dbErr.message);
-        return;
-      }
-
-      // 2. تحديث الحالة المحلية
-      const updated = [...employees, newEmp];
-      setEmployees(updated);
-      setNewEmpName('');
-      setNewEmpUsername('');
-      setNewEmpPassword('');
-      showTemporarySuccess('تم إضافة الموظف بنجاح سحابياً ومحلياً');
-    } catch (err) {
-      console.error(err);
-      showTemporarySuccess('❌ حدث خطأ غير متوقع أثناء الحفظ سحابياً');
+    const dbRole = newEmpRole === 'supervisor' ? 'manager' : newEmpRole;
+    const { error: dbErr } = await supabase
+      .from('basira_profiles')
+      .upsert({
+        user_id: userId,
+        display_name: newEmpName.trim(),
+        role: dbRole,
+        permissions: newEmpPerms,
+        is_active: true,
+      });
+    if (dbErr) {
+      showTemporarySuccess('❌ فشل حفظ ملف الموظف: ' + dbErr.message);
+      return;
     }
+    setEmployees([...employees, {
+      id: userId,
+      name: newEmpName.trim(),
+      username: '',
+      role: newEmpRole,
+      permissions: newEmpPerms,
+    }]);
+    setNewEmpName('');
+    setNewEmpUsername('');
+    setNewEmpPassword('');
+    showTemporarySuccess('تم ربط الموظف بنجاح');
   };
 
   const handleDeleteEmployee = async (empId: string) => {
     if (empId === activeEmpId) {
-      showTemporarySuccess('⚠️ لا يمكن حذف الموظف النشط حالياً');
+      showTemporarySuccess('⚠️ لا يمكن تعطيل الموظف النشط حالياً');
       return;
     }
-
-    try {
-      // 1. حذف الموظف سحابياً من جدول system_employees
-      const { error: dbErr } = await supabase
-        .from('system_employees')
-        .delete()
-        .eq('id', empId);
-
-      if (dbErr) {
-        showTemporarySuccess('❌ فشل حذف الموظف من السحابة: ' + dbErr.message);
-        return;
-      }
-
-      // 2. تحديث الحالة المحلية
-      const updated = employees.filter(e => e.id !== empId);
-      setEmployees(updated);
-      showTemporarySuccess('تم حذف الموظف بنجاح');
-    } catch (err) {
-      console.error(err);
-      showTemporarySuccess('❌ حدث خطأ غير متوقع أثناء الحذف من السحابة');
+    // تعطيل بدل الحذف: يمنع الدخول فورًا ويحفظ سجل الصلاحيات.
+    const { error: dbErr } = await supabase
+      .from('basira_profiles')
+      .update({ is_active: false })
+      .eq('user_id', empId);
+    if (dbErr) {
+      showTemporarySuccess('❌ فشل تعطيل الموظف: ' + dbErr.message);
+      return;
     }
+    setEmployees(employees.filter(e => e.id !== empId));
+    showTemporarySuccess('تم تعطيل الموظف بنجاح');
   };
 
   const handleTogglePermission = (perm: string) => {
@@ -361,7 +334,7 @@ export default function Settings() {
           }`}
         >
           الخوادم واتصالات الـ APIs
-          {activeTab === 'api' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'api' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
         <button
           onClick={() => setActiveTab('employees')}
@@ -370,7 +343,7 @@ export default function Settings() {
           }`}
         >
           الموظفون والصلاحيات الأمنية
-          {activeTab === 'employees' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'employees' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
         <button
           onClick={() => setActiveTab('replies')}
@@ -379,7 +352,7 @@ export default function Settings() {
           }`}
         >
           إعدادات الردود السريعة والقوالب
-          {activeTab === 'replies' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'replies' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
         <button
           onClick={() => setActiveTab('print')}
@@ -388,7 +361,7 @@ export default function Settings() {
           }`}
         >
           هوية الفواتير وإعدادات الطباعة
-          {activeTab === 'print' && <span className="absolute bottom-0 right-0 left-0 h-0.5 bg-indigo-500 rounded-full" />}
+          {activeTab === 'print' && <span className="absolute bottom-0 start-0 end-0 h-0.5 bg-indigo-500 rounded-full" />}
         </button>
       </div>
 
@@ -642,18 +615,18 @@ export default function Settings() {
                 <Users className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">قائمة موظفي النظام المسؤولين</h2>
               </div>
-              <span className="text-[10px] text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">صلاحيات وأدوار الموظفين</span>
+              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">صلاحيات وأدوار الموظفين</span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-right border-collapse">
+              <table className="w-full text-end border-collapse">
                 <thead>
                   <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold">
-                    <th className="pb-3 pr-2">الاسم</th>
+                    <th className="pb-3 pe-2">الاسم</th>
                     <th className="pb-3">الدور الوظيفي</th>
                     <th className="pb-3">الصلاحيات الممنوحة</th>
                     <th className="pb-3">الحالة الحالية</th>
-                    <th className="pb-3 pl-2 text-left">إجراءات</th>
+                    <th className="pb-3 ps-2 text-start">إجراءات</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
@@ -661,7 +634,7 @@ export default function Settings() {
                     const isActive = emp.id === activeEmpId;
                     return (
                       <tr key={emp.id} className="hover:bg-gray-900/10 transition-all">
-                        <td className="py-4 pr-2 font-bold text-white">{emp.name}</td>
+                        <td className="py-4 pe-2 font-bold text-white">{emp.name}</td>
                         <td className="py-4 font-semibold text-indigo-300">
                           {emp.role === 'admin' ? 'مدير النظام 👑' : emp.role === 'supervisor' ? 'مشرف 🛡️' : 'موظف دعم 💬'}
                         </td>
@@ -686,7 +659,7 @@ export default function Settings() {
                             {isActive ? 'النشط حالياً' : 'تعيين كنشط'}
                           </button>
                         </td>
-                        <td className="py-4 pl-2 text-left">
+                        <td className="py-4 ps-2 text-start">
                           <button
                             onClick={() => handleDeleteEmployee(emp.id)}
                             className="p-1 text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
@@ -734,7 +707,7 @@ export default function Settings() {
               />
 
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-400 font-bold block">الدور الوظيفي</label>
+                <label className="text-xs text-gray-400 font-bold block">الدور الوظيفي</label>
                 <select
                   value={newEmpRole}
                   onChange={(e: any) => setNewEmpRole(e.target.value)}
@@ -748,7 +721,7 @@ export default function Settings() {
 
               {/* الصلاحيات الممنوحة */}
               <div className="space-y-2">
-                <label className="text-[10px] text-gray-400 font-bold block">الصلاحيات الأمنية</label>
+                <label className="text-xs text-gray-400 font-bold block">الصلاحيات الأمنية</label>
                 <div className="space-y-1.5">
                   {[
                     { key: 'send_messages', label: 'إرسال الرسائل ومتابعة الشات' },
@@ -762,7 +735,7 @@ export default function Settings() {
                       <div
                         key={p.key}
                         onClick={() => handleTogglePermission(p.key)}
-                        className={`p-2 rounded-xl border text-[10px] font-bold cursor-pointer transition-all flex items-center justify-between ${
+                        className={`p-2 rounded-xl border text-xs font-bold cursor-pointer transition-all flex items-center justify-between ${
                           hasPerm
                             ? 'bg-indigo-650/15 border-indigo-500/30 text-indigo-455'
                             : 'bg-gray-950/20 border-gray-850 text-gray-500'
@@ -802,12 +775,12 @@ export default function Settings() {
                 <Database className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">قوالب الرسائل السحابية (Supabase)</h2>
               </div>
-              <span className="text-[10px] text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">تخزين سحابي مشترك</span>
+              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">تخزين سحابي مشترك</span>
             </div>
 
             {/* فورم إضافة قالب سحابي */}
             <div className="p-4 bg-gray-950/30 border border-gray-850 rounded-2xl space-y-3">
-              <h3 className="text-[10px] text-white font-bold">إضافة قالب سحابي جديد</h3>
+              <h3 className="text-xs text-white font-bold">إضافة قالب سحابي جديد</h3>
               <div className="grid grid-cols-2 gap-3">
                 <Input
                   label="اسم القالب"
@@ -816,7 +789,7 @@ export default function Settings() {
                   onChange={(e) => setNewTemplateName(e.target.value)}
                 />
                 <div className="space-y-1">
-                  <label className="text-[10px] text-gray-400 font-bold block">التصنيف</label>
+                  <label className="text-xs text-gray-400 font-bold block">التصنيف</label>
                   <select
                     value={newTemplateCategory}
                     onChange={(e) => setNewTemplateCategory(e.target.value)}
@@ -829,7 +802,7 @@ export default function Settings() {
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] text-gray-400 font-bold block">محتوى القالب</label>
+                <label className="text-xs text-gray-400 font-bold block">محتوى القالب</label>
                 <textarea
                   placeholder="مرحباً {{name}}، تم شحن طلبك رقم {{order_id}} بقيمة {{total}}..."
                   value={newTemplateContent}
@@ -863,7 +836,7 @@ export default function Settings() {
                           {template.category}
                         </span>
                       </div>
-                      <p className="text-[10px] text-gray-400 font-semibold leading-relaxed mt-1.5">{template.content}</p>
+                      <p className="text-xs text-gray-400 font-semibold leading-relaxed mt-1.5">{template.content}</p>
                     </div>
                     <button
                       onClick={() => handleDeleteTemplate(template.id)}
@@ -884,12 +857,12 @@ export default function Settings() {
                 <FileText className="w-5 h-5 text-indigo-400" />
                 <h2 className="text-sm font-bold text-white">الردود السريعة للمحادثات (محلية)</h2>
               </div>
-              <span className="text-[10px] text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">أدوات مربع الشات</span>
+              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">أدوات مربع الشات</span>
             </div>
 
             {/* فورم إضافة رد سريع محلي */}
             <div className="p-4 bg-gray-950/30 border border-gray-850 rounded-2xl space-y-3">
-              <h3 className="text-[10px] text-white font-bold">إضافة رد سريع جديد</h3>
+              <h3 className="text-xs text-white font-bold">إضافة رد سريع جديد</h3>
               <textarea
                 placeholder="مثال: يرجى تزويدنا بالعنوان التفصيلي ورقم الهاتف للتوصيل..."
                 value={newQuickReply}
@@ -910,7 +883,7 @@ export default function Settings() {
             <div className="space-y-3 max-h-[500px] overflow-y-auto">
               {quickReplies.map((reply, idx) => (
                 <div key={idx} className="p-3 bg-gray-900/30 border border-gray-800/60 rounded-2xl flex items-center justify-between gap-4">
-                  <p className="text-[10px] text-gray-300 font-semibold leading-relaxed flex-1">{reply}</p>
+                  <p className="text-xs text-gray-300 font-semibold leading-relaxed flex-1">{reply}</p>
                   <button
                     onClick={() => handleDeleteQuickReply(idx)}
                     className="p-1.5 text-red-400 hover:bg-red-500/15 rounded-lg transition-all shrink-0"
@@ -980,7 +953,7 @@ export default function Settings() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] text-gray-400 font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
+              <label className="text-xs text-gray-400 font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
               <textarea
                 value={localSettings.printSettings?.termsText || ''}
                 onChange={(e) => setLocalSettings(s => ({
@@ -995,7 +968,7 @@ export default function Settings() {
             {/* إعدادات الشعار وحجم الورق */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-gray-800/40">
               <div className="space-y-4">
-                <label className="text-[10px] text-gray-400 font-bold block">شعار الشركة (Company Logo)</label>
+                <label className="text-xs text-gray-400 font-bold block">شعار الشركة (Company Logo)</label>
                 <div className="flex items-center gap-4">
                   {localSettings.printSettings?.companyLogo ? (
                     <div className="relative group shrink-0">
@@ -1010,7 +983,7 @@ export default function Settings() {
                           ...s,
                           printSettings: { ...s.printSettings!, companyLogo: '' }
                         }))}
-                        className="absolute -top-1.5 -left-1.5 bg-red-650 hover:bg-red-700 text-white rounded-full p-1 transition-all shadow-md"
+                        className="absolute -top-1.5 -end-1.5 bg-red-650 hover:bg-red-700 text-white rounded-full p-1 transition-all shadow-md"
                         title="حذف الشعار"
                       >
                         <XCircle className="w-3.5 h-3.5" />
@@ -1036,13 +1009,13 @@ export default function Settings() {
                     >
                       اختر صورة الشعار
                     </label>
-                    <p className="text-[10px] text-gray-500">صيغ مدعومة: PNG, JPG, WebP. يفضل مقاس مربع أو مستطيل صغير.</p>
+                    <p className="text-xs text-gray-500">صيغ مدعومة: PNG, JPG, WebP. يفضل مقاس مربع أو مستطيل صغير.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] text-gray-400 font-bold block">خيارات الطباعة الإضافية</label>
+                <label className="text-xs text-gray-400 font-bold block">خيارات الطباعة الإضافية</label>
                 <div className="space-y-3">
                   <label className="flex items-center gap-2.5 text-xs text-gray-300 cursor-pointer font-semibold">
                     <input
@@ -1058,7 +1031,7 @@ export default function Settings() {
                   </label>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] text-gray-400 font-bold block">مقاس الورق الافتراضي</label>
+                    <label className="text-xs text-gray-400 font-bold block">مقاس الورق الافتراضي</label>
                     <select
                       value={localSettings.printSettings?.paperSize || 'A4'}
                       onChange={(e) => setLocalSettings(s => ({

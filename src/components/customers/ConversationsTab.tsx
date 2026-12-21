@@ -63,12 +63,12 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
 
         <button
           onClick={handleOpenChat}
-          className="py-2 px-4 bg-orange-500 hover:bg-[#FF6632] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-md"
-          style={{ background: '#FF6632', boxShadow: '0 4px 12px rgba(255,102,50,0.2)' }}
+          className="py-2 px-4 bg-orange-500 hover:bg-[var(--primary)] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-md"
+          style={{ background: 'var(--primary)', boxShadow: '0 4px 12px rgba(255,102,50,0.2)' }}
         >
           <MessageSquare className="w-3.5 h-3.5" />
           متابعة المحادثة الكاملة
-          <ArrowLeft className="w-3.5 h-3.5 mr-1" />
+          <ArrowLeft className="w-3.5 h-3.5 me-1" />
         </button>
       </div>
 
@@ -80,7 +80,7 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
         }}
       >
         {/* Chat header */}
-        <div className="bg-[#101d25] px-5 py-3 border-b border-white/5 flex items-center justify-between text-right">
+        <div className="bg-[#101d25] px-5 py-3 border-b border-white/5 flex items-center justify-between text-end">
           <div>
             <p className="text-xs font-bold text-gray-900 leading-tight">{customerName}</p>
             <span className="text-[9px] text-emerald-400 font-bold block mt-0.5">{phone}</span>
@@ -92,17 +92,17 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
           {isLoading ? (
             <div className="my-auto text-center space-y-2">
               <Loader2 className="w-8 h-8 text-orange-500 animate-spin mx-auto" />
-              <p className="text-[10px] text-gray-400 font-bold">جاري تحميل الرسائل...</p>
+              <p className="text-xs text-gray-400 font-bold">جاري تحميل الرسائل...</p>
             </div>
           ) : error ? (
-            <p className="my-auto text-[10px] text-rose-400 text-center font-bold">⚠️ {error}</p>
+            <p className="my-auto text-xs text-rose-400 text-center font-bold">⚠️ {error}</p>
           ) : messages.length === 0 ? (
             <div className="my-auto text-center space-y-2">
               <MessageSquare className="w-8 h-8 text-gray-600 mx-auto" />
-              <p className="text-[10px] text-gray-400 font-bold">لا يوجد رسائل تواصل مسجلة مع هذا العميل.</p>
+              <p className="text-xs text-gray-400 font-bold">لا يوجد رسائل تواصل مسجلة مع هذا العميل.</p>
             </div>
           ) : (
-            <div className="space-y-3 overflow-y-auto pr-1">
+            <div className="space-y-3 overflow-y-auto pe-1">
               {messages.map((msg, idx) => {
                 const isOutbound = msg.direction === 'outbound';
                 const timeStr = new Date(msg.timestamp).toLocaleTimeString('ar-EG', {
@@ -114,7 +114,7 @@ export default function ConversationsTab({ phone, customerId, customerName }: Co
                 return (
                   <div 
                     key={msg.id || idx} 
-                    className={`flex flex-col max-w-[80%] p-3 rounded-2xl relative shadow-md leading-relaxed text-xs text-right animate-fade-in border ${
+                    className={`flex flex-col max-w-[80%] p-3 rounded-2xl relative shadow-md leading-relaxed text-xs text-end animate-fade-in border ${
                       isOutbound 
                         ? 'self-start bg-[#005c4b] text-gray-900 rounded-tr-none border-emerald-600/20' 
                         : 'self-end bg-[#202c33] text-gray-900 rounded-tl-none border-white/5'

@@ -1,4 +1,5 @@
 import { ipcMain, BrowserWindow, dialog } from 'electron';
+import { getSessionToken, setSessionToken } from '../lib/sessionToken';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import type Store from 'electron-store';
 import path from 'path';
@@ -41,6 +42,7 @@ export function setupInvoiceIPC(store: Store) {
       lastAnonKey = cleanKey;
       cachedClient = createClient(cleanUrl, cleanKey, {
         auth: { persistSession: false },
+        accessToken: async () => getSessionToken() ?? cleanKey,
         realtime: { transport: ws as any },
       });
     }

@@ -87,12 +87,12 @@ export default function CustomerSelector() {
 
       {!isNewCustomer && (
         <div className="relative mb-4">
-          <Search className="absolute right-3 top-3 w-4 h-4 text-slate-500" />
+          <Search className="absolute start-3 top-3 w-4 h-4 text-slate-500" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث بالاسم أو رقم الهاتف..."
-            className="w-full bg-slate-950 text-white rounded-lg py-2.5 pr-9 pl-3 outline-none border border-slate-800 focus:border-indigo-500 text-sm"
+            className="w-full bg-slate-950 text-white rounded-lg py-2.5 pe-9 ps-3 outline-none border border-slate-800 focus:border-indigo-500 text-sm"
           />
           {showDropdown && results.length > 0 && (
             <div className="absolute z-10 w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden shadow-xl max-h-60 overflow-y-auto">
@@ -101,7 +101,7 @@ export default function CustomerSelector() {
                   key={c.customer_id}
                   type="button"
                   onClick={() => selectCustomer(c)}
-                  className="w-full text-right px-4 py-2.5 hover:bg-slate-800 transition-colors flex items-center justify-between border-b border-slate-900 last:border-none"
+                  className="w-full text-end px-4 py-2.5 hover:bg-slate-800 transition-colors flex items-center justify-between border-b border-slate-900 last:border-none"
                 >
                   <div>
                     <p className="text-white text-sm font-medium">{c.name}</p>
@@ -138,7 +138,7 @@ export default function CustomerSelector() {
             onChange={(e) => setCustomer({ customer_phone: e.target.value })}
             dir="ltr"
             disabled={!isNewCustomer && !!draft.customer_id}
-            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono disabled:opacity-60 text-right"
+            className="w-full bg-slate-950 text-white rounded-lg px-4 py-2.5 text-sm outline-none border border-slate-800 focus:border-indigo-500 font-mono disabled:opacity-60 text-end"
             placeholder="01xxxxxxxxx"
           />
         </div>

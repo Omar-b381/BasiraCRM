@@ -1,4 +1,5 @@
 import { ipcMain } from 'electron';
+import { getSessionToken, setSessionToken } from '../lib/sessionToken';
 import type Store from 'electron-store';
 import { createClient } from '@supabase/supabase-js';
 import Twilio from 'twilio';
@@ -24,10 +25,10 @@ export function setupSettingsIPC(store: Store) {
 
     return createClient(url.replace(/[”"']/g, '').trim(), anonKey.replace(/[”"']/g, '').trim(), {
       auth: { persistSession: false },
+        accessToken: async () => getSessionToken() ?? anonKey.replace(/[”"']/g, '').trim(),
       realtime: { transport: ws as any },
       global: {
         headers: {
-          'x-basira-signature': 'basira-crm-secure-client-token-2024'
         }
       }
     });
@@ -214,10 +215,10 @@ export function setupSettingsIPC(store: Store) {
       if (cleaned.supabase.url && cleaned.supabase.anonKey) {
         const supabase = createClient(cleaned.supabase.url, cleaned.supabase.anonKey, {
           auth: { persistSession: false },
+        accessToken: async () => getSessionToken() ?? cleaned.supabase.anonKey,
           realtime: { transport: ws as any },
           global: {
             headers: {
-              'x-basira-signature': 'basira-crm-secure-client-token-2024'
             }
           }
         });
@@ -355,7 +356,6 @@ export function setupSettingsIPC(store: Store) {
         realtime: { transport: ws as any },
         global: {
           headers: {
-            'x-basira-signature': 'basira-crm-secure-client-token-2024'
           }
         }
       });
@@ -564,11 +564,13 @@ export function setupSettingsIPC(store: Store) {
   // إدارة الجلسة النشطة (Session Management)
   // ═══════════════════════════════════════════
   ipcMain.handle('auth:sessionLogin', async (_, employee) => {
+    setSessionToken(employee?.accessToken ?? null);
     setSessionEmployee(employee);
     return { success: true };
   });
 
   ipcMain.handle('auth:sessionLogout', async () => {
+    setSessionToken(null);
     setSessionEmployee(null);
     return { success: true };
   });

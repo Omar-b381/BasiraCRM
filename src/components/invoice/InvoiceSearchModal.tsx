@@ -91,13 +91,13 @@ export default function InvoiceSearchModal({ isOpen, onClose, onSelect }: Invoic
         {/* Search Input */}
         <div className="p-6 pb-2 border-b border-slate-850 bg-slate-900/50">
           <div className="relative">
-            <Search className="absolute right-3.5 top-3.5 w-5 h-5 text-slate-500" />
+            <Search className="absolute start-3.5 top-3.5 w-5 h-5 text-slate-500" />
             <input
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ابحث برقم الفاتورة، اسم العميل، أو رقم الهاتف..."
-              className="w-full bg-slate-950 text-white rounded-xl py-3 pr-11 pl-4 outline-none border border-slate-800 focus:border-indigo-500 text-sm"
+              className="w-full bg-slate-950 text-white rounded-xl py-3 pe-11 ps-4 outline-none border border-slate-800 focus:border-indigo-500 text-sm"
             />
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function InvoiceSearchModal({ isOpen, onClose, onSelect }: Invoic
                     onSelect(invoice.invoice_id);
                     onClose();
                   }}
-                  className="w-full text-right bg-slate-950 hover:bg-slate-850 border border-slate-850 hover:border-slate-800 rounded-xl p-4 transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
+                  className="w-full text-end bg-slate-950 hover:bg-slate-850 border border-slate-850 hover:border-slate-800 rounded-xl p-4 transition-all duration-200 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export default function InvoiceSearchModal({ isOpen, onClose, onSelect }: Invoic
                   </div>
 
                   <div className="flex items-center justify-between md:justify-end gap-3 border-t md:border-none border-slate-900 pt-2.5 md:pt-0">
-                    <div className="text-right">
+                    <div className="text-end">
                       <p className="text-xs text-slate-500">الإجمالي النهائي</p>
                       <p className="text-sm font-semibold text-emerald-400 font-mono">
                         {formatCurrency(invoice.final_total)}

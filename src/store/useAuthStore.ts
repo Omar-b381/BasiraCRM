@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Employee } from '../types/settings.types';
+import { supabase } from '../lib/supabase';
 
 interface AuthState {
   currentEmployee: Employee | null;
@@ -15,7 +16,7 @@ export const useAuthStore = create<AuthState>()(
       currentEmployee: null,
       isLoggedIn: false,
       login: (employee) => set({ currentEmployee: employee, isLoggedIn: true }),
-      logout: () => set({ currentEmployee: null, isLoggedIn: false }),
+      logout: () => { void supabase.auth.signOut(); set({ currentEmployee: null, isLoggedIn: false }); },
     }),
     {
       name: 'arabic-crm-auth',

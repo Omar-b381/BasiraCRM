@@ -30,21 +30,20 @@ export default function Onboarding() {
       const testClient = createClient(cleanUrl, cleanKey, {
         global: {
           headers: {
-            'x-basira-signature': 'basira-crm-secure-client-token-2024'
           }
         }
       });
       
       // نقوم بمحاولة قراءة جدول الموظفين للتحقق من الاتصال ووجود الجداول
       const { data, error: dbErr } = await testClient
-        .from('system_employees')
-        .select('id')
+        .from('basira_app_meta')
+        .select('schema_version')
         .limit(1);
 
       if (dbErr) {
         // إذا كان الخطأ بسبب عدم وجود الجدول، فهذا يعني أن المشروع متصل ولكن لم يتم تشغيل الـ Schema بعد
         if (dbErr.code === '42P01') {
-          throw new Error('تم الاتصال بمشروع Supabase بنجاح! ولكن يرجى تشغيل كود SQL لإنشاء الجداول (schema.sql) في الـ SQL Editor أولاً.');
+          throw new Error('تم الاتصال بمشروع Supabase بنجاح! ولكن المشروع لسه ما اتجهزش. شغّل أداة التجهيز أولاً حسب tools/provisioning/README-AR.md.');
         }
         throw new Error(dbErr.message);
       }
@@ -56,8 +55,7 @@ export default function Onboarding() {
         supabase: {
           url: cleanUrl,
           anonKey: cleanKey,
-          serviceRoleKey: ''
-        }
+                  }
       };
 
       const saveSuccess = await saveSettings(updatedSettings);
@@ -80,12 +78,12 @@ export default function Onboarding() {
   return (
     <div
       className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden"
-      style={{ backgroundColor: '#070033' }}
+      style={{ backgroundColor: 'var(--bg-sidebar)' }}
       dir="rtl"
     >
       {/* Background decoration */}
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px] animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-pink-600/10 rounded-full blur-[100px] animate-pulse delay-1000" />
+      <div className="absolute top-1/4 end-1/4 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px] animate-pulse" />
+      <div className="absolute bottom-1/4 start-1/4 w-80 h-80 bg-pink-600/10 rounded-full blur-[100px] animate-pulse delay-1000" />
 
       <div className="w-full max-w-xl glass rounded-[32px] p-8 border border-white/10 relative z-10 space-y-6 shadow-2xl">
         {/* Header */}
@@ -93,7 +91,7 @@ export default function Onboarding() {
           <div
             className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto"
             style={{
-              background: 'linear-gradient(135deg, #FF6632 0%, #FF8D3B 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #FF8D3B 100%)',
               boxShadow: '0 8px 24px rgba(255,102,50,0.35)',
             }}
           >
@@ -125,31 +123,31 @@ export default function Onboarding() {
         {/* Form */}
         <form onSubmit={handleSetup} className="space-y-5">
           <div className="space-y-1">
-            <label className="text-[10px] text-gray-400 font-bold block mb-1">رابط مشروع Supabase (Project URL)</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1">رابط مشروع Supabase (Project URL)</label>
             <div className="relative">
               <input
                 type="text"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://xxxxxx.supabase.co"
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pr-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pe-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold"
                 disabled={isLoading}
               />
-              <Wifi className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Wifi className="absolute start-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] text-gray-400 font-bold block mb-1">مفتاح الاتصال العام (Anon Key)</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1">مفتاح الاتصال العام (Anon Key)</label>
             <div className="relative">
               <textarea
                 value={anonKey}
                 onChange={(e) => setAnonKey(e.target.value)}
                 placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX..."
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3 pr-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold h-24 resize-none"
+                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3 pe-11 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold h-24 resize-none"
                 disabled={isLoading}
               />
-              <Key className="absolute right-4 top-5 w-5 h-5 text-gray-400" />
+              <Key className="absolute start-4 top-5 w-5 h-5 text-gray-400" />
             </div>
           </div>
 
@@ -158,7 +156,7 @@ export default function Onboarding() {
             disabled={isLoading}
             className="w-full py-3.5 rounded-2xl font-bold text-xs mt-2 flex items-center justify-center gap-2 transition-all"
             style={{
-              background: 'linear-gradient(135deg, #FF6632 0%, #FF8D3B 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #FF8D3B 100%)',
               color: '#FFFFFF',
               boxShadow: '0 4px 16px rgba(255,102,50,0.30)',
             }}
@@ -166,7 +164,7 @@ export default function Onboarding() {
             {isLoading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                جاري فحص الاتصال وتأسيس الجداول...
+                جاري فحص الاتصال...
               </>
             ) : (
               'فحص الاتصال وحفظ الإعدادات'
@@ -175,12 +173,12 @@ export default function Onboarding() {
         </form>
 
         {/* Guidelines / Help */}
-        <div className="bg-slate-950/30 border border-slate-800/40 rounded-2xl p-4 text-[10px] text-gray-450 leading-relaxed space-y-2">
-          <p className="font-bold text-white">💡 خطوات إعداد خادم شركتك الخاص:</p>
+        <div className="bg-slate-950/30 border border-slate-800/40 rounded-2xl p-4 text-xs text-gray-450 leading-relaxed space-y-2">
+          <p className="font-bold text-white">💡 إعداد نظام شركتك:</p>
           <ol className="list-decimal list-inside space-y-1 font-medium">
-            <li>قم بإنشاء مشروع جديد مجاني في موقع <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">supabase.com</a>.</li>
-            <li>اذهب إلى إعدادات المشروع (Project Settings) ثم API لنسخ رابط URL ومفتاح Anon Key ولصقهم بالأعلى.</li>
-            <li>قم بتنزيل وتشغيل كود SQL المرفق مع التطبيق في مجلد <code className="text-indigo-400">supabase/schema.sql</code> داخل قسم SQL Editor لتهيئة الجداول.</li>
+            <li>مسؤول النظام بيجهّز قاعدة بيانات شركتك وينشئ الجداول والحسابات قبل التسليم.</li>
+            <li>هتستلم رابط المشروع والمفتاح العام فقط — الصقهم بالأعلى واضغط فحص الاتصال.</li>
+            <li>لو ظهرت رسالة إن المشروع لسه ما اتجهزش، تواصل مع مسؤول النظام ولا تحاول إنشاء أي جداول بنفسك.</li>
           </ol>
         </div>
       </div>

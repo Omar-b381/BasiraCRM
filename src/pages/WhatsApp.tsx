@@ -377,7 +377,7 @@ export default function WhatsApp() {
           </div>
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-white">منصة محادثات واتساب</h3>
-            <p className="text-[10px] text-gray-500 font-semibold max-w-xs leading-relaxed">اختر أحد العملاء من القائمة الجانبية لبدء المحادثة ومتابعة الفواتير وحالة الإرسال</p>
+            <p className="text-xs text-gray-500 font-semibold max-w-xs leading-relaxed">اختر أحد العملاء من القائمة الجانبية لبدء المحادثة ومتابعة الفواتير وحالة الإرسال</p>
           </div>
         </div>
       )}
@@ -453,10 +453,10 @@ export default function WhatsApp() {
               {RFM_SEGMENTS_CONFIG[activeCustomerSegment]?.whatsappTemplate ? (
                 <div
                   onClick={() => handleSelectTemplate(RFM_SEGMENTS_CONFIG[activeCustomerSegment].whatsappTemplate!)}
-                  className="p-4 bg-amber-950/20 border border-amber-500/10 hover:border-amber-400/30 rounded-2xl cursor-pointer hover:bg-amber-950/30 transition-all text-xs text-right leading-relaxed"
+                  className="p-4 bg-amber-950/20 border border-amber-500/10 hover:border-amber-400/30 rounded-2xl cursor-pointer hover:bg-amber-950/30 transition-all text-xs text-end leading-relaxed"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] text-amber-500 font-bold bg-amber-900/10 px-2 py-0.5 rounded-full">تنشيط تلقائي</span>
+                    <span className="text-xs text-amber-500 font-bold bg-amber-900/10 px-2 py-0.5 rounded-full">تنشيط تلقائي</span>
                   </div>
                   <p className="text-gray-200 font-semibold">{
                     RFM_SEGMENTS_CONFIG[activeCustomerSegment].whatsappTemplate!
@@ -465,7 +465,7 @@ export default function WhatsApp() {
                   }</p>
                 </div>
               ) : (
-                <p className="text-[10px] text-gray-500">لا يتوفر قالب خاص بهذه الشريحة</p>
+                <p className="text-xs text-gray-500">لا يتوفر قالب خاص بهذه الشريحة</p>
               )}
             </div>
           )}
@@ -487,7 +487,7 @@ export default function WhatsApp() {
                   <div
                     key={template.id}
                     onClick={() => handleSelectTemplate(template.content)}
-                    className="p-4 bg-gray-900/30 border border-gray-800 hover:border-indigo-500/40 rounded-2xl cursor-pointer hover:bg-indigo-600/5 transition-all text-xs text-right leading-relaxed"
+                    className="p-4 bg-gray-900/30 border border-gray-800 hover:border-indigo-500/40 rounded-2xl cursor-pointer hover:bg-indigo-600/5 transition-all text-xs text-end leading-relaxed"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-bold text-white text-xs">{template.name}</span>
@@ -526,10 +526,10 @@ export default function WhatsApp() {
         size="sm"
       >
         <div className="space-y-4">
-          <p className="text-xs text-gray-300 leading-relaxed text-right">
+          <p className="text-xs text-gray-300 leading-relaxed text-end">
             هل أنت متأكد من رغبتك في حذف المحادثة مع <span className="text-white font-bold">"{conversationToDelete?.contactName}"</span>؟
             <br />
-            <span className="text-red-400 font-semibold text-[10px] mt-2 block">
+            <span className="text-red-400 font-semibold text-xs mt-2 block">
               ⚠️ تحذير: سيتم حذف كافة الرسائل والبيانات المرتبطة بهذه المحادثة نهائياً من قاعدة البيانات ولا يمكن التراجع عن هذا الإجراء.
             </span>
           </p>

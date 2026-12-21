@@ -36,7 +36,7 @@ export default function CampaignPreview({
         <div className="w-9 h-9 rounded-full bg-[#128c7e] flex items-center justify-center text-white text-xs font-bold shadow-md">
           WA
         </div>
-        <div className="flex-1 text-right">
+        <div className="flex-1 text-end">
           <p className="text-white text-xs font-bold leading-tight">معاينة الحملة (واتساب)</p>
           <span className="text-[9px] text-emerald-400 font-semibold flex items-center justify-end gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -58,7 +58,7 @@ export default function CampaignPreview({
         </div>
 
         {/* Message Bubble */}
-        <div className="self-start max-w-[85%] bg-[#005c4b] text-white rounded-2xl rounded-tr-none px-3.5 py-2 relative shadow-md leading-relaxed text-xs text-right animate-fade-in border border-emerald-600/20">
+        <div className="self-start max-w-[85%] bg-[#005c4b] text-white rounded-2xl rounded-tr-none px-3.5 py-2 relative shadow-md leading-relaxed text-xs text-end animate-fade-in border border-emerald-600/20">
           <div className="whitespace-pre-line text-white font-medium break-words">
             {paragraphs}
           </div>
@@ -71,7 +71,7 @@ export default function CampaignPreview({
 
           {/* Bubble Tail */}
           <div 
-            className="absolute top-0 right-0 w-2 h-3"
+            className="absolute top-0 start-0 w-2 h-3"
             style={{
               content: '""',
               borderLeft: '8px solid transparent',
@@ -85,7 +85,7 @@ export default function CampaignPreview({
 
       {/* Footer Mock */}
       <div className="bg-[#101d25] px-4 py-3 flex items-center gap-2 border-t border-white/5">
-        <div className="flex-1 bg-[#2a3942] rounded-full px-4 py-1.5 text-[10px] text-gray-400 text-right font-medium">
+        <div className="flex-1 bg-[#2a3942] rounded-full px-4 py-1.5 text-xs text-gray-400 text-end font-medium">
           اكتب رسالة...
         </div>
         <div className="w-7 h-7 rounded-full bg-[#00a884] flex items-center justify-center shadow-lg text-white">

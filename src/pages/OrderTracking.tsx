@@ -292,23 +292,23 @@ export default function OrderTracking() {
       {/* 3. بطاقات الإحصائيات */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div className="glass p-4 rounded-2xl border border-slate-800/40">
-          <span className="text-[10px] text-gray-400 font-bold block">إجمالي الطلبات</span>
+          <span className="text-xs text-gray-400 font-bold block">إجمالي الطلبات</span>
           <span className="text-xl font-black text-white mt-1 block">{dbStats.total}</span>
         </div>
         <div className="glass p-4 rounded-2xl border border-slate-800/40">
-          <span className="text-[10px] text-emerald-400 font-bold block">تسليم ناجح / تم التسليم</span>
+          <span className="text-xs text-emerald-400 font-bold block">تسليم ناجح / تم التسليم</span>
           <span className="text-xl font-black text-emerald-400 mt-1 block">{dbStats.delivered}</span>
         </div>
         <div className="glass p-4 rounded-2xl border border-slate-800/40">
-          <span className="text-[10px] text-blue-400 font-bold block">تم الشحن / قيد التوصيل</span>
+          <span className="text-xs text-blue-400 font-bold block">تم الشحن / قيد التوصيل</span>
           <span className="text-xl font-black text-blue-400 mt-1 block">{dbStats.shipping}</span>
         </div>
         <div className="glass p-4 rounded-2xl border border-slate-800/40">
-          <span className="text-[10px] text-indigo-400 font-bold block">انتظار وتأكيد</span>
+          <span className="text-xs text-indigo-400 font-bold block">انتظار وتأكيد</span>
           <span className="text-xl font-black text-indigo-400 mt-1 block">{dbStats.pending}</span>
         </div>
         <div className="glass p-4 rounded-2xl border border-slate-800/40 col-span-2 md:col-span-1">
-          <span className="text-[10px] text-pink-400 font-bold block">مرتجعة / ارتجاع</span>
+          <span className="text-xs text-pink-400 font-bold block">مرتجعة / ارتجاع</span>
           <span className="text-xl font-black text-pink-400 mt-1 block">{dbStats.returned}</span>
         </div>
       </div>
@@ -317,21 +317,21 @@ export default function OrderTracking() {
       <div className="glass rounded-3xl p-5 border border-slate-800/40 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="text-[10px] text-gray-400 font-bold block mb-1.5">بحث بالعميل أو الهاتف أو الطلب</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1.5">بحث بالعميل أو الهاتف أو الطلب</label>
             <div className="relative">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="ابحث بالاسم، الهاتف، رقم الفاتورة..."
-                className="w-full bg-slate-950/40 border border-slate-800 rounded-2xl pr-10 pl-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full bg-slate-950/40 border border-slate-800 rounded-2xl pe-10 ps-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
                 onKeyDown={e => e.key === 'Enter' && fetchOrders()}
               />
-              <Search className="w-4 h-4 text-gray-500 absolute right-3.5 top-3" />
+              <Search className="w-4 h-4 text-gray-500 absolute start-3.5 top-3" />
             </div>
           </div>
           <div>
-            <label className="text-[10px] text-gray-400 font-bold block mb-1.5">الحالة في النظام</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1.5">الحالة في النظام</label>
             <select
               value={selectedStatus}
               onChange={e => setSelectedStatus(e.target.value)}
@@ -344,27 +344,27 @@ export default function OrderTracking() {
             </select>
           </div>
           <div>
-            <label className="text-[10px] text-gray-400 font-bold block mb-1.5">تاريخ البداية</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1.5">تاريخ البداية</label>
             <div className="relative">
               <input
                 type="date"
                 value={dateFrom}
                 onChange={e => setDateFrom(e.target.value)}
-                className="w-full bg-slate-950/40 border border-slate-800 rounded-2xl pr-4 pl-10 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full bg-slate-950/40 border border-slate-800 rounded-2xl pe-4 ps-10 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 transition-colors"
               />
-              <Calendar className="w-4 h-4 text-gray-500 absolute left-3.5 top-3" />
+              <Calendar className="w-4 h-4 text-gray-500 absolute end-3.5 top-3" />
             </div>
           </div>
           <div>
-            <label className="text-[10px] text-gray-400 font-bold block mb-1.5">تاريخ النهاية</label>
+            <label className="text-xs text-gray-400 font-bold block mb-1.5">تاريخ النهاية</label>
             <div className="relative">
               <input
                 type="date"
                 value={dateTo}
                 onChange={e => setDateTo(e.target.value)}
-                className="w-full bg-slate-950/40 border border-slate-800 rounded-2xl pr-4 pl-10 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full bg-slate-950/40 border border-slate-800 rounded-2xl pe-4 ps-10 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 transition-colors"
               />
-              <Calendar className="w-4 h-4 text-gray-500 absolute left-3.5 top-3" />
+              <Calendar className="w-4 h-4 text-gray-500 absolute end-3.5 top-3" />
             </div>
           </div>
         </div>
@@ -383,7 +383,7 @@ export default function OrderTracking() {
       {/* 5. جدول الطلبات */}
       <div className="glass rounded-3xl border border-slate-800/40 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-right border-collapse">
+          <table className="w-full text-end border-collapse">
             <thead>
               <tr className="border-b border-slate-800/60 bg-slate-950/20 text-xs text-gray-400 font-bold">
                 <th className="py-4 px-6">رقم الطلب</th>
@@ -421,7 +421,7 @@ export default function OrderTracking() {
                       <select
                         value={order.status || 'قيد الانتظار'}
                         onChange={e => handleUpdateSingleStatus(order.invoice_id, e.target.value)}
-                        className={`text-[10px] font-bold px-2.5 py-1 rounded-full border focus:outline-none cursor-pointer transition-colors ${
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full border focus:outline-none cursor-pointer transition-colors ${
                           STATUS_BADGE_STYLES[order.status] || 'bg-slate-800 text-slate-400 border-slate-700'
                         }`}
                       >
@@ -486,7 +486,7 @@ export default function OrderTracking() {
                   <Upload className="w-5 h-5 text-indigo-400" />
                   مطابقة وتحديث الحالات من ملف شركة الشحن
                 </h3>
-                <p className="text-[10px] text-gray-400 mt-0.5">
+                <p className="text-xs text-gray-400 mt-0.5">
                   تم تحليل ملف الـ Excel بنجاح. راجع الاقتراحات والمطابقة مع السحابة وحدد الطلبات لتحديثها.
                 </p>
               </div>
@@ -527,9 +527,9 @@ export default function OrderTracking() {
             {/* جدول المراجعة */}
             <div className="flex-1 overflow-y-auto p-6">
               <div className="border border-slate-800/60 rounded-2xl overflow-hidden">
-                <table className="w-full text-right border-collapse">
+                <table className="w-full text-end border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-800/60 bg-slate-950/30 text-[10px] text-gray-400 font-bold">
+                    <tr className="border-b border-slate-800/60 bg-slate-950/30 text-xs text-gray-400 font-bold">
                       <th className="py-3 px-4 text-center w-12">
                         <input
                           type="checkbox"

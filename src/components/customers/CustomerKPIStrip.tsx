@@ -31,7 +31,7 @@ export default function CustomerKPIStrip({ profile }: CustomerKPIStripProps) {
       title: 'إجمالي الإنفاق',
       value: formatCurrency(profile.totalSpent),
       icon: DollarSign,
-      color: '#FF6632',
+      color: 'var(--primary)',
       bgColor: 'rgba(255, 102, 50, 0.08)',
       glowColor: 'rgba(255, 102, 50, 0.15)'
     },
@@ -71,8 +71,8 @@ export default function CustomerKPIStrip({ profile }: CustomerKPIStripProps) {
             className="glass rounded-3xl p-5 border border-white/5 flex items-center justify-between hover:scale-[1.02] transition-all relative overflow-hidden bg-[#0a071e]/5"
             style={{ boxShadow: `0 4px 20px ${kpi.glowColor}` }}
           >
-            <div className="space-y-1.5 text-right">
-              <p className="text-[10px] font-bold text-gray-400">{kpi.title}</p>
+            <div className="space-y-1.5 text-end">
+              <p className="text-xs font-bold text-gray-400">{kpi.title}</p>
               <h3 className="text-base font-extrabold text-gray-50 leading-none">{kpi.value}</h3>
             </div>
             

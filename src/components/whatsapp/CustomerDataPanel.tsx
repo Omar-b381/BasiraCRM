@@ -136,7 +136,7 @@ export default function CustomerDataPanel({
         <div className="w-16 h-16 rounded-3xl bg-indigo-600/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto shadow-md relative">
           <User className="w-8 h-8" />
           <span 
-            className="absolute -bottom-1 -left-1 w-5 h-5 rounded-xl border border-gray-955 flex items-center justify-center text-[8px] font-extrabold"
+            className="absolute -bottom-1 -end-1 w-5 h-5 rounded-xl border border-gray-955 flex items-center justify-center text-[8px] font-extrabold"
             style={{ backgroundColor: `${segmentInfo.color}20`, borderColor: segmentInfo.color, color: segmentInfo.color }}
             title={`تصنيف: ${segmentInfo.nameAr}`}
           >
@@ -146,12 +146,12 @@ export default function CustomerDataPanel({
         
         <div>
           <h3 className="text-xs font-bold text-white leading-none">{activeConversation.contactName}</h3>
-          <p className="text-[10px] text-gray-500 mt-2 font-semibold">{activeConversation.contactPhone}</p>
+          <p className="text-xs text-gray-500 mt-2 font-semibold">{activeConversation.contactPhone}</p>
         </div>
 
         {/* تصنيف RFM السلوكي كشارة ملونة */}
         <div 
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-bold border"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border"
           style={{ backgroundColor: `${segmentInfo.color}15`, borderColor: `${segmentInfo.color}30`, color: segmentInfo.color }}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default function CustomerDataPanel({
             const targetId = contact?.id || activeConversation.contactId;
             if (targetId) navigate(`/customers/${targetId}`);
           }}
-          className="w-full mt-2 py-2 bg-indigo-600/10 hover:bg-indigo-500 text-indigo-400 hover:text-white border border-indigo-500/15 hover:border-transparent rounded-xl text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95"
+          className="w-full mt-2 py-2 bg-indigo-600/10 hover:bg-indigo-500 text-indigo-400 hover:text-white border border-indigo-500/15 hover:border-transparent rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95"
         >
           <User className="w-3.5 h-3.5" />
           <span>الملف الكامل 360°</span>
@@ -175,7 +175,7 @@ export default function CustomerDataPanel({
         
         {/* 2. مؤشر SLA للالتزام بالرد */}
         <section className="space-y-2.5">
-          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-gray-505" />
             <span>مؤشر الالتزام بالرد (SLA)</span>
           </h4>
@@ -192,7 +192,7 @@ export default function CustomerDataPanel({
 
         {/* 3. تحليل المشاعر ومستوى الإلحاح */}
         <section className="space-y-3">
-          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
             <Smile className="w-3.5 h-3.5 text-gray-505" />
             <span>نبض العميل وتحليل المشاعر</span>
           </h4>
@@ -236,7 +236,7 @@ export default function CustomerDataPanel({
 
           {/* مستوى الإلحاح */}
           <div className="flex items-center justify-between bg-gray-955/30 border border-gray-850 p-2 rounded-xl mt-2">
-            <span className="text-[10px] text-gray-400 font-bold">مستوى إلحاح الطلب:</span>
+            <span className="text-xs text-gray-400 font-bold">مستوى إلحاح الطلب:</span>
             <div className="flex gap-1">
               {(['low', 'medium', 'high'] as const).map((lvl) => (
                 <button
@@ -259,7 +259,7 @@ export default function CustomerDataPanel({
 
         {/* 4. الطلب الحالي والنشط */}
         <section className="space-y-2.5">
-          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
             <ShoppingBag className="w-3.5 h-3.5 text-gray-505" />
             <span>الطلب والنشاط المالي الحالي</span>
           </h4>
@@ -274,29 +274,29 @@ export default function CustomerDataPanel({
                   {latestOrder.status || 'معلق'}
                 </span>
               </div>
-              <div className="flex justify-between text-[10px] text-gray-405 font-semibold border-t border-gray-850/50 pt-2">
+              <div className="flex justify-between text-xs text-gray-405 font-semibold border-t border-gray-850/50 pt-2">
                 <span>القيمة الكلية:</span>
                 <span className="text-indigo-300 font-bold">{latestOrder.final_total.toLocaleString()} ج.م</span>
               </div>
             </div>
           ) : (
-            <p className="text-[10px] text-gray-500 italic font-semibold">لا تتوفر فواتير مبيعات مسجلة لهذا العميل</p>
+            <p className="text-xs text-gray-500 italic font-semibold">لا تتوفر فواتير مبيعات مسجلة لهذا العميل</p>
           )}
         </section>
 
         {/* 5. ملاحظات داخلية وتاريخ التواصل */}
         <section className="space-y-3">
-          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
             <MessageSquare className="w-3.5 h-3.5 text-gray-505" />
             <span>ملاحظات ملف العميل السحابية</span>
           </h4>
 
           {contact?.notes ? (
-            <div className="p-3 bg-indigo-950/15 border border-indigo-500/10 rounded-2xl text-[10px] text-gray-300 font-semibold leading-relaxed leading-loose">
+            <div className="p-3 bg-indigo-950/15 border border-indigo-500/10 rounded-2xl text-xs text-gray-300 font-semibold leading-relaxed leading-loose">
               {contact.notes}
             </div>
           ) : (
-            <p className="text-[10px] text-gray-500 italic">لا توجد ملاحظات عامة في ملف العميل</p>
+            <p className="text-xs text-gray-500 italic">لا توجد ملاحظات عامة في ملف العميل</p>
           )}
 
           <div className="flex gap-2 mt-2">
@@ -305,7 +305,7 @@ export default function CustomerDataPanel({
               placeholder="إضافة ملاحظة لملف العميل..."
               value={newNote}
               onChange={(e) => setNewNote(e.target.value)}
-              className="flex-1 bg-gray-955/40 border border-gray-850 focus:border-indigo-500/50 rounded-xl px-2.5 py-1.5 text-[10px] text-gray-200 placeholder-gray-600 resize-none leading-relaxed outline-none"
+              className="flex-1 bg-gray-955/40 border border-gray-850 focus:border-indigo-500/50 rounded-xl px-2.5 py-1.5 text-xs text-gray-200 placeholder-gray-600 resize-none leading-relaxed outline-none"
             />
             <button
               onClick={handleSaveNote}
@@ -319,19 +319,19 @@ export default function CustomerDataPanel({
 
         {/* 6. سجل التواصل وتاريخ المشتريات */}
         <section className="space-y-2.5">
-          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
+          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wide flex items-center gap-2">
             <History className="w-3.5 h-3.5 text-gray-505" />
             <span>سجل التواصل والمبيعات السابقة</span>
           </h4>
           
-          <div className="space-y-2.5 text-[9px] font-bold text-gray-400 pl-1 border-r border-gray-800/80 mr-2 pr-3">
+          <div className="space-y-2.5 text-[9px] font-bold text-gray-400 ps-1 border-r border-gray-800/80 me-2 pe-3">
             <div className="relative">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 absolute top-1.5 -right-[16.5px]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 absolute top-1.5 -start-[16.5px]" />
               <p className="text-gray-200">إجمالي المشتريات: {contact?.purchaseCount || 0} طلبات</p>
               <span className="text-[8px] text-gray-500 block mt-0.5">بإجمالي إنفاق: {contact?.totalSpend?.toLocaleString() || 0} ج.م</span>
             </div>
             <div className="relative">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 absolute top-1.5 -right-[16.5px]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 absolute top-1.5 -start-[16.5px]" />
               <p className="text-gray-300">تم تسجيله في النظام</p>
               <span className="text-[8px] text-gray-500 block mt-0.5">{contact?.createdAt ? new Date(contact.createdAt).toLocaleDateString('ar-EG') : 'غير متوفر'}</span>
             </div>
@@ -345,19 +345,19 @@ export default function CustomerDataPanel({
           <div className="relative">
             <button
               onClick={() => setShowTransferMenu(!showTransferMenu)}
-              className="w-full py-2 bg-gray-955/30 hover:bg-gray-900 border border-gray-850 hover:border-gray-700 rounded-xl text-[10px] font-bold text-gray-400 flex items-center justify-center gap-1.5 transition-all"
+              className="w-full py-2 bg-gray-955/30 hover:bg-gray-900 border border-gray-850 hover:border-gray-700 rounded-xl text-xs font-bold text-gray-400 flex items-center justify-center gap-1.5 transition-all"
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
               <span>تحويل المسؤولية ({assignedEmployee})</span>
             </button>
 
             {showTransferMenu && (
-              <div className="absolute bottom-full mb-1 left-0 right-0 bg-gray-950 border border-gray-850 rounded-2xl shadow-xl z-50 p-2 space-y-1">
+              <div className="absolute bottom-full mb-1 end-0 start-0 bg-gray-950 border border-gray-850 rounded-2xl shadow-xl z-50 p-2 space-y-1">
                 {(employees.length > 0 ? employees.map(e => e.name) : ['عمر البشير', 'أحمد محمود', 'مريم علي', 'خالد مصطفى']).map((emp) => (
                   <button
                     key={emp}
                     onClick={() => handleTransfer(emp)}
-                    className="w-full text-right py-1.5 px-3 hover:bg-indigo-600/10 hover:text-indigo-400 rounded-xl text-[10px] font-bold text-gray-400 transition-all block"
+                    className="w-full text-end py-1.5 px-3 hover:bg-indigo-600/10 hover:text-indigo-400 rounded-xl text-xs font-bold text-gray-400 transition-all block"
                   >
                     {emp}
                   </button>
@@ -369,7 +369,7 @@ export default function CustomerDataPanel({
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => onUpdateStatus('closed')}
-              className="py-2.5 bg-emerald-650/15 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/15 hover:border-transparent rounded-xl text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm shadow-emerald-900/5"
+              className="py-2.5 bg-emerald-650/15 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/15 hover:border-transparent rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm shadow-emerald-900/5"
             >
               <CheckCircle className="w-3.5 h-3.5" />
               <span>إغلاق المحادثة</span>
@@ -377,7 +377,7 @@ export default function CustomerDataPanel({
             
             <button
               onClick={() => onUpdateStatus('pending')}
-              className="py-2.5 bg-amber-655/15 hover:bg-amber-600 text-amber-400 hover:text-white border border-amber-500/15 hover:border-transparent rounded-xl text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm shadow-amber-900/5"
+              className="py-2.5 bg-amber-655/15 hover:bg-amber-600 text-amber-400 hover:text-white border border-amber-500/15 hover:border-transparent rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm shadow-amber-900/5"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>انتظار / معلق</span>
@@ -386,7 +386,7 @@ export default function CustomerDataPanel({
 
           <button
             onClick={onEscalate}
-            className="w-full py-2.5 bg-red-655/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/15 hover:border-transparent rounded-xl text-[10px] font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm shadow-red-900/5"
+            className="w-full py-2.5 bg-red-655/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/15 hover:border-transparent rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-sm shadow-red-900/5"
           >
             <AlertCircle className="w-3.5 h-3.5" />
             <span>تصعيد الطلب للإدارة ⚠️</span>

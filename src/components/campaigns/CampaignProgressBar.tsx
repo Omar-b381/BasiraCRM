@@ -23,9 +23,9 @@ export default function CampaignProgressBar({
   const isDone = status === 'done' || (current === total && total > 0);
 
   return (
-    <div className="rounded-3xl p-6 border border-white/10 shadow-2xl relative overflow-hidden bg-[#070033] dark-container">
+    <div className="rounded-3xl p-6 border border-white/10 shadow-2xl relative overflow-hidden bg-[var(--bg-sidebar)] dark-container">
       {/* Decorative gradient overlay */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF6632]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+      <div className="absolute top-0 start-0 w-64 h-64 bg-[var(--primary)]/10 rounded-full blur-3xl pointer-events-none -me-20 -mt-20"></div>
 
       <div className="relative space-y-5" dir="rtl">
         {/* Header */}
@@ -42,7 +42,7 @@ export default function CampaignProgressBar({
               {isDone ? 'اكتمل إرسال الحملة التسويقية' : 'جاري إرسال الحملة حالياً'}
             </h3>
           </div>
-          <span className="text-[10px] text-gray-400 font-semibold bg-white/5 px-2.5 py-1 rounded-full">
+          <span className="text-xs text-gray-400 font-semibold bg-white/5 px-2.5 py-1 rounded-full">
             {current} / {total} رسائل
           </span>
         </div>
@@ -59,7 +59,7 @@ export default function CampaignProgressBar({
 
           <div className="w-full bg-white/5 h-3.5 rounded-full overflow-hidden p-0.5 border border-white/5">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-orange-500 to-[#FF6632] shadow-[0_0_12px_rgba(255,102,50,0.5)] transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-gradient-to-l from-orange-500 to-[var(--primary)] shadow-[0_0_12px_rgba(255,102,50,0.5)] transition-all duration-500 ease-out"
               style={{ width: `${percentage}%` }}
             />
           </div>
@@ -68,7 +68,7 @@ export default function CampaignProgressBar({
         {/* Current / Last processed client */}
         {!isDone && lastContactName && (
           <div className="bg-white/5 rounded-2xl p-3 border border-white/5 flex items-center justify-between">
-            <span className="text-[10px] text-gray-400 font-bold">آخر مستلم تم مراسلته:</span>
+            <span className="text-xs text-gray-400 font-bold">آخر مستلم تم مراسلته:</span>
             <span className="text-xs text-white font-bold">{lastContactName}</span>
           </div>
         )}
@@ -76,7 +76,7 @@ export default function CampaignProgressBar({
         {isDone && (
           <div className="bg-emerald-950/20 border border-emerald-500/10 rounded-2xl p-4 text-center space-y-1">
             <p className="text-emerald-400 text-xs font-bold">تم إنهاء إرسال جميع الرسائل بنجاح!</p>
-            <p className="text-[10px] text-gray-400 font-semibold">تم مراعاة فترة التأخير الزمني لحماية رقم الواتساب من الحظر.</p>
+            <p className="text-xs text-gray-400 font-semibold">تم مراعاة فترة التأخير الزمني لحماية رقم الواتساب من الحظر.</p>
           </div>
         )}
 
@@ -86,7 +86,7 @@ export default function CampaignProgressBar({
             <Button
               onClick={onClose}
               className="px-6 py-2 rounded-xl text-white font-bold"
-              style={{ background: '#FF6632', boxShadow: '0 4px 16px rgba(255,102,50,0.30)' }}
+              style={{ background: 'var(--primary)', boxShadow: '0 4px 16px rgba(255,102,50,0.30)' }}
             >
               إغلاق
             </Button>

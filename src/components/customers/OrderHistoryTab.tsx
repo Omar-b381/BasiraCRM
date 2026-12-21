@@ -23,42 +23,42 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
     switch (s) {
       case 'تم التسليم':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <CheckCircle2 className="w-3 h-3" />
             تم التسليم
           </span>
         );
       case 'تم الشحن':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20">
             <Truck className="w-3 h-3" />
             تم الشحن
           </span>
         );
       case 'مؤكدة':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
             <CheckCircle2 className="w-3 h-3" />
             مؤكدة
           </span>
         );
       case 'قيد الانتظار':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <Clock className="w-3 h-3 animate-pulse" />
             قيد الانتظار
           </span>
         );
       case 'ملغاة':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">
             <XCircle className="w-3 h-3" />
             ملغاة
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-500/10 text-gray-400 border border-gray-500/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-500/10 text-gray-400 border border-gray-500/20">
             {s}
           </span>
         );
@@ -95,12 +95,12 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="bg-gray-900/50 border border-gray-800 text-[11px] text-gray-100 p-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-orange-500 font-bold"
           >
-            <option value="all" style={{ color: '#070033' }}>جميع الحالات ({invoices.length})</option>
-            <option value="قيد الانتظار" style={{ color: '#070033' }}>قيد الانتظار</option>
-            <option value="مؤكدة" style={{ color: '#070033' }}>مؤكدة</option>
-            <option value="تم الشحن" style={{ color: '#070033' }}>تم الشحن</option>
-            <option value="تم التسليم" style={{ color: '#070033' }}>تم التسليم</option>
-            <option value="ملغاة" style={{ color: '#070033' }}>ملغاة</option>
+            <option value="all" style={{ color: 'var(--bg-sidebar)' }}>جميع الحالات ({invoices.length})</option>
+            <option value="قيد الانتظار" style={{ color: 'var(--bg-sidebar)' }}>قيد الانتظار</option>
+            <option value="مؤكدة" style={{ color: 'var(--bg-sidebar)' }}>مؤكدة</option>
+            <option value="تم الشحن" style={{ color: 'var(--bg-sidebar)' }}>تم الشحن</option>
+            <option value="تم التسليم" style={{ color: 'var(--bg-sidebar)' }}>تم التسليم</option>
+            <option value="ملغاة" style={{ color: 'var(--bg-sidebar)' }}>ملغاة</option>
           </select>
         </div>
 
@@ -117,14 +117,14 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-3xl border border-white/5 bg-[#0a071e]/5">
-          <table className="w-full text-right border-collapse">
+          <table className="w-full text-end border-collapse">
             <thead>
               <tr className="border-b border-white/5 bg-white/[0.01]">
                 <th className="px-6 py-4 text-xs font-bold text-gray-400">رقم الفاتورة</th>
                 <th className="px-6 py-4 text-xs font-bold text-gray-400">التاريخ والوقت</th>
                 <th className="px-6 py-4 text-xs font-bold text-gray-400">الحالة</th>
                 <th className="px-6 py-4 text-xs font-bold text-gray-400">المبلغ الإجمالي</th>
-                <th className="px-6 py-4 text-xs font-bold text-gray-400 text-left">الخيارات</th>
+                <th className="px-6 py-4 text-xs font-bold text-gray-400 text-start">الخيارات</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5 font-semibold text-xs">
@@ -145,10 +145,10 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
                   <td className="px-6 py-3.5 text-white font-extrabold">
                     {formatCurrency(inv.final_total)}
                   </td>
-                  <td className="px-6 py-3.5 text-left">
+                  <td className="px-6 py-3.5 text-start">
                     <button
                       onClick={() => setSelectedInvoice(inv)}
-                      className="p-1.5 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 inline-flex items-center justify-center gap-1 text-[10px] font-bold group-hover:border-orange-500/20"
+                      className="p-1.5 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 inline-flex items-center justify-center gap-1 text-xs font-bold group-hover:border-orange-500/20"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       تفاصيل الفاتورة
@@ -166,14 +166,14 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedInvoice(null)} />
           
-          <div className="relative w-full max-w-2xl bg-[#070033] border border-white/10 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col max-h-[90vh] dark-container text-right">
+          <div className="relative w-full max-w-2xl bg-[var(--bg-sidebar)] border border-white/10 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col max-h-[90vh] dark-container text-end">
             {/* Modal Header */}
             <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/[0.01]">
               <div className="flex items-center gap-3">
                 <FileText className="w-5 h-5 text-orange-500 animate-pulse" />
                 <div>
                   <h3 className="text-sm font-bold text-white leading-none">تفاصيل الفاتورة #{selectedInvoice.invoice_id}</h3>
-                  <span className="text-[10px] text-gray-400 mt-1 block font-semibold">
+                  <span className="text-xs text-gray-400 mt-1 block font-semibold">
                     {new Date(selectedInvoice.invoice_date).toLocaleString('ar-EG')}
                   </span>
                 </div>
@@ -182,7 +182,7 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handlePrint(selectedInvoice)}
-                  className="p-2 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 flex items-center gap-1.5 text-[10px] font-bold"
+                  className="p-2 bg-white/5 hover:bg-orange-500/10 text-gray-400 hover:text-orange-400 rounded-xl transition-all border border-white/5 flex items-center gap-1.5 text-xs font-bold"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   طباعة
@@ -202,12 +202,12 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
               {/* Status and Notes */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-[#0b072c] border border-white/5 p-4 rounded-2xl flex justify-between items-center">
-                  <span className="text-[10px] font-bold text-gray-500">حالة الفاتورة:</span>
+                  <span className="text-xs font-bold text-gray-500">حالة الفاتورة:</span>
                   {getStatusBadge(selectedInvoice.status)}
                 </div>
 
                 <div className="bg-[#0b072c] border border-white/5 p-4 rounded-2xl flex flex-col justify-center text-xs">
-                  <span className="text-[10px] font-bold text-gray-500 mb-1">العنوان:</span>
+                  <span className="text-xs font-bold text-gray-500 mb-1">العنوان:</span>
                   <span className="text-white truncate font-semibold">{selectedInvoice.customer_address || 'لم يتم تحديده'}</span>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
                           </span>
                         )}
                       </div>
-                      <div className="text-left">
+                      <div className="text-start">
                         <p className="text-white">{formatCurrency(item.sub_total)}</p>
                         <p className="text-[9px] text-gray-500 mt-0.5 font-semibold">الكمية: {item.quantity}</p>
                       </div>
@@ -265,7 +265,7 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
               {/* Notes */}
               {selectedInvoice.notes && (
                 <div className="bg-white/5 border border-white/5 p-4 rounded-2xl text-xs leading-relaxed">
-                  <span className="text-[10px] font-bold text-gray-500 block mb-1">ملاحظات:</span>
+                  <span className="text-xs font-bold text-gray-500 block mb-1">ملاحظات:</span>
                   <p className="text-gray-300 font-semibold">{selectedInvoice.notes}</p>
                 </div>
               )}

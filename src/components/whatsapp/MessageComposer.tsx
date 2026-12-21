@@ -219,7 +219,7 @@ export default function MessageComposer({
 
       {/* توست الذكاء الاصطناعي */}
       {showAiToast && (
-        <div className="absolute top-[-45px] right-4 bg-indigo-650/90 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl border border-indigo-500/30 flex items-center gap-1.5 animate-bounce shadow-lg">
+        <div className="absolute top-[-45px] start-4 bg-indigo-650/90 text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-indigo-500/30 flex items-center gap-1.5 animate-bounce shadow-lg">
           <Brain className="w-3.5 h-3.5 text-amber-400" />
           <span>تم توليد الرد الذكي المقترح بنجاح!</span>
         </div>
@@ -231,7 +231,7 @@ export default function MessageComposer({
           <button
             key={idx}
             onClick={() => setMessage(reply)}
-            className="text-[10px] font-bold bg-gray-955/40 hover:bg-indigo-600/10 border border-gray-850 hover:border-indigo-500/20 text-gray-400 hover:text-white px-2.5 py-1.5 rounded-xl transition-all shrink-0 active:scale-95"
+            className="text-xs font-bold bg-gray-955/40 hover:bg-indigo-600/10 border border-gray-850 hover:border-indigo-500/20 text-gray-400 hover:text-white px-2.5 py-1.5 rounded-xl transition-all shrink-0 active:scale-95"
           >
             {reply.length > 30 ? reply.substring(0, 30) + '...' : reply}
           </button>
@@ -243,7 +243,7 @@ export default function MessageComposer({
         <div className="flex items-center gap-2">
           {/* القوالب الجاهزة */}
           {hasTemplates && (
-            <button
+            <button aria-label="قوالب واتساب الذكية"
               onClick={onOpenTemplates}
               title="قوالب واتساب الذكية"
               className="p-2 bg-gray-950/40 hover:bg-indigo-600/10 text-indigo-400 border border-gray-850 hover:border-indigo-500/20 rounded-xl transition-all active:scale-95"
@@ -253,7 +253,7 @@ export default function MessageComposer({
           )}
 
           {/* المرفقات */}
-          <button
+          <button aria-label="إرفاق ملف أو صورة"
             onClick={handleAttachFile}
             disabled={isUploading}
             title="إرفاق ملف أو صورة"
@@ -267,7 +267,7 @@ export default function MessageComposer({
           </button>
 
           {/* اقتراح ذكي بالرد */}
-          <button
+          <button aria-label="اقتراح ذكي بالرد (AI)"
             onClick={handleSmartReply}
             title="اقتراح ذكي بالرد (AI)"
             className="p-2 bg-gray-950/40 hover:bg-indigo-600/10 text-amber-400 border border-gray-850 hover:border-amber-500/20 rounded-xl transition-all active:scale-95"
@@ -276,7 +276,7 @@ export default function MessageComposer({
           </button>
 
           {/* ترجمة */}
-          <button
+          <button aria-label="ترجمة النص المكتوب"
             onClick={handleTranslate}
             title="ترجمة النص المكتوب"
             className="p-2 bg-gray-950/40 hover:bg-indigo-600/10 text-cyan-400 border border-gray-850 hover:border-cyan-500/20 rounded-xl transition-all active:scale-95"
@@ -288,7 +288,7 @@ export default function MessageComposer({
         {/* زر ملاحظة داخلية */}
         <button
           onClick={() => setIsInternal(!isInternal)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 border rounded-xl text-[10px] font-bold transition-all active:scale-95 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 border rounded-xl text-xs font-bold transition-all active:scale-95 ${
             isInternal
               ? 'bg-amber-600/10 text-amber-400 border-amber-500/30 shadow-inner'
               : 'bg-gray-950/40 hover:bg-gray-900 text-gray-500 border-gray-850'
@@ -301,7 +301,7 @@ export default function MessageComposer({
 
       {/* المرفق المحدد أو جاري الرفع */}
       {isUploading && (
-        <div className="flex items-center gap-2 bg-gray-950/40 border border-gray-800 p-2 rounded-xl text-[10px] text-indigo-400 font-bold">
+        <div className="flex items-center gap-2 bg-gray-950/40 border border-gray-800 p-2 rounded-xl text-xs text-indigo-400 font-bold">
           <svg className="animate-spin h-3.5 w-3.5 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
@@ -311,7 +311,7 @@ export default function MessageComposer({
       )}
 
       {attachment && (
-        <div className="flex items-center gap-2 bg-emerald-950/20 border border-emerald-500/15 p-2 rounded-xl text-[10px] text-emerald-400 font-bold justify-between font-sans">
+        <div className="flex items-center gap-2 bg-emerald-950/20 border border-emerald-500/15 p-2 rounded-xl text-xs text-emerald-400 font-bold justify-between font-sans">
           <div className="flex items-center gap-1.5 min-w-0">
             <FileText className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">{attachment.name}</span>

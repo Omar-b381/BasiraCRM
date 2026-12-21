@@ -78,7 +78,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
               <TrendingUp className="w-4 h-4 text-orange-500" />
               مؤشرات سلوك الشراء (درجة 1-5)
             </h4>
-            <p className="text-[10px] text-gray-700 mt-0.5 font-semibold">درجة العميل النسبية مقارنة بكافة العملاء المسجلين في النظام</p>
+            <p className="text-xs text-gray-700 mt-0.5 font-semibold">درجة العميل النسبية مقارنة بكافة العملاء المسجلين في النظام</p>
           </div>
 
           <div className="space-y-6">
@@ -101,7 +101,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
                   ))}
                 </div>
                 
-                <p className="text-[10px] text-gray-700 font-semibold">{dim.desc}</p>
+                <p className="text-xs text-gray-700 font-semibold">{dim.desc}</p>
               </div>
             ))}
           </div>
@@ -112,7 +112,7 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
       <div className="lg:col-span-5 flex flex-col gap-6">
         {segmentInfo && (
           <section className="rounded-3xl p-6 space-y-4 relative overflow-hidden bg-[#0b082c] border border-white/5 shadow-lg">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="absolute top-0 start-0 w-32 h-32 bg-orange-500/5 rounded-full blur-2xl pointer-events-none"></div>
 
             <div className="border-b border-white/5 pb-3">
               <h4 className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
@@ -136,14 +136,14 @@ export default function RFMDetailTab({ rfmScore }: RFMDetailTabProps) {
               </div>
 
               <div className="space-y-1">
-                <span className="text-[10px] text-gray-700 font-bold block">الوصف السلوكي:</span>
+                <span className="text-xs text-gray-700 font-bold block">الوصف السلوكي:</span>
                 <p className="text-xs text-gray-800 font-semibold leading-relaxed">
                   {segmentInfo.description}
                 </p>
               </div>
 
               <div className="space-y-1 bg-white/5 p-3 rounded-2xl border border-white/5">
-                <span className="text-[10px] text-orange-400 font-bold flex items-center gap-1">
+                <span className="text-xs text-orange-400 font-bold flex items-center gap-1">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                   التوصية التسويقية المقترحة:
                 </span>

@@ -39,9 +39,9 @@ export default function Contacts() {
             placeholder="البحث بالاسم أو رقم الهاتف..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pr-10"
+            className="pe-10"
           />
-          <Search className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-gray-500 absolute start-3.5 top-1/2 -translate-y-1/2" />
         </div>
       </div>
 
@@ -51,21 +51,21 @@ export default function Contacts() {
           <div className="py-20 text-center text-gray-500 text-xs font-semibold">جارٍ تحميل بيانات العملاء...</div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-right border-collapse">
+            <table className="w-full text-end border-collapse">
               <thead>
                 <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold bg-gray-900/10">
-                  <th className="py-4 pr-6">العميل</th>
+                  <th className="py-4 pe-6">العميل</th>
                   <th className="py-4">رقم الهاتف الأساسى</th>
                   <th className="py-4">رقم الهاتف الاحتياطى</th>
                   <th className="py-4">العنوان المسجل</th>
                   <th className="py-4">تاريخ التسجيل</th>
-                  <th className="py-4 pl-6 text-center">تفاصيل</th>
+                  <th className="py-4 ps-6 text-center">تفاصيل</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
                 {contacts.map((c) => (
                   <tr key={c.id} className="hover:bg-gray-900/10 transition-all">
-                    <td className="py-4 pr-6 font-bold text-white">
+                    <td className="py-4 pe-6 font-bold text-white">
                       {c.name}
                     </td>
                     <td className="py-4 font-semibold text-gray-200">{c.phone}</td>
@@ -74,7 +74,7 @@ export default function Contacts() {
                     <td className="py-4 text-gray-500">
                       {new Date(c.createdAt).toLocaleDateString('ar-EG')}
                     </td>
-                    <td className="py-4 pl-6 text-center">
+                    <td className="py-4 ps-6 text-center">
                       <button
                         onClick={() => handleOpenDetails(c.id)}
                         className="p-2 bg-indigo-600/10 hover:bg-indigo-600 text-indigo-400 hover:text-white rounded-xl transition-all inline-flex items-center gap-1.5 active:scale-95"

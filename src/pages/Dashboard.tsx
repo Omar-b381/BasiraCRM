@@ -122,7 +122,7 @@ export default function Dashboard() {
           <div className="space-y-1">
             <span className="text-[11px] text-gray-400 font-bold">إجمالي العملاء</span>
             <h3 className="text-2xl font-extrabold text-white">{kpis.totalCustomers}</h3>
-            <span className="text-[10px] text-emerald-400 font-semibold flex items-center">نشطون في النظام</span>
+            <span className="text-xs text-emerald-400 font-semibold flex items-center">نشطون في النظام</span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 text-indigo-400">
             <Users className="w-6 h-6" />
@@ -133,7 +133,7 @@ export default function Dashboard() {
           <div className="space-y-1">
             <span className="text-[11px] text-gray-400 font-bold">إجمالي المبيعات</span>
             <h3 className="text-2xl font-extrabold text-white">{kpis.totalSales.toLocaleString()} ج.م</h3>
-            <span className="text-[10px] text-indigo-400 font-semibold">تاريخياً</span>
+            <span className="text-xs text-indigo-400 font-semibold">تاريخياً</span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 text-emerald-400">
             <DollarSign className="w-6 h-6" />
@@ -144,7 +144,7 @@ export default function Dashboard() {
           <div className="space-y-1">
             <span className="text-[11px] text-gray-400 font-bold">عدد فواتير الطلبات</span>
             <h3 className="text-2xl font-extrabold text-white">{kpis.totalOrders}</h3>
-            <span className="text-[10px] text-purple-400 font-semibold">فاتورة مبيعات</span>
+            <span className="text-xs text-purple-400 font-semibold">فاتورة مبيعات</span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center border border-purple-500/20 text-purple-400">
             <ShoppingBag className="w-6 h-6" />
@@ -155,7 +155,7 @@ export default function Dashboard() {
           <div className="space-y-1">
             <span className="text-[11px] text-gray-400 font-bold">محادثات الواتساب</span>
             <h3 className="text-2xl font-extrabold text-white">{activeChatsCount}</h3>
-            <span className="text-[10px] text-cyan-400 font-semibold">جلسة محادثة نشطة</span>
+            <span className="text-xs text-cyan-400 font-semibold">جلسة محادثة نشطة</span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 text-cyan-400">
             <MessageSquare className="w-6 h-6" />
@@ -171,7 +171,7 @@ export default function Dashboard() {
         <div className="lg:col-span-2 glass rounded-3xl p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-gray-800/60 pb-3">
             <h2 className="text-sm font-bold text-white">توزيع العملاء حسب شريحة RFM</h2>
-            <span className="text-[10px] text-indigo-400 font-semibold bg-indigo-950/40 px-3 py-1 rounded-xl">تقسيم سلوكي تلقائي</span>
+            <span className="text-xs text-indigo-400 font-semibold bg-indigo-950/40 px-3 py-1 rounded-xl">تقسيم سلوكي تلقائي</span>
           </div>
           
           {segmentData.length === 0 ? (
@@ -229,13 +229,13 @@ export default function Dashboard() {
                 </ResponsiveContainer>
                 {/* المركز */}
                 <div className="absolute text-center">
-                  <span className="text-[10px] text-gray-500 font-bold block">متوسط الفاتورة</span>
+                  <span className="text-xs text-gray-500 font-bold block">متوسط الفاتورة</span>
                   <span className="text-base font-extrabold text-white mt-1 block">{kpis.avgOrderValue.toLocaleString()} ج.م</span>
                 </div>
               </div>
             )}
             
-            <div className="grid grid-cols-2 gap-2 text-[10px] w-full px-2 mt-4">
+            <div className="grid grid-cols-2 gap-2 text-xs w-full px-2 mt-4">
               {segmentData.slice(0, 4).map((entry, idx) => (
                 <div key={idx} className="flex items-center gap-1.5 text-gray-400">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: entry.color }} />
@@ -259,25 +259,25 @@ export default function Dashboard() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-right border-collapse">
+          <table className="w-full text-end border-collapse">
             <thead>
               <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold">
-                <th className="pb-3 pr-2">الرقم التعريفى</th>
+                <th className="pb-3 pe-2">الرقم التعريفى</th>
                 <th className="pb-3">العميل</th>
                 <th className="pb-3">التاريخ</th>
                 <th className="pb-3">قيمة الفاتورة</th>
-                <th className="pb-3 pl-2">حالة التسليم</th>
+                <th className="pb-3 ps-2">حالة التسليم</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
               {recentInvoices.map((inv, index) => (
                 <tr key={inv.invoice_id || index} className="hover:bg-gray-900/10 transition-all">
-                  <td className="py-4 pr-2 font-bold text-gray-500">#{inv.invoice_id}</td>
+                  <td className="py-4 pe-2 font-bold text-gray-500">#{inv.invoice_id}</td>
                   <td className="py-4 font-bold text-white">{inv.customers?.name || inv.customer_name}</td>
                   <td className="py-4 text-gray-400">{new Date(inv.invoice_date).toLocaleDateString('ar-EG')}</td>
                   <td className="py-4 font-bold text-indigo-300">{inv.final_total.toLocaleString()} ج.م</td>
-                  <td className="py-4 pl-2">
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  <td className="py-4 ps-2">
+                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                       inv.status === 'تسليم ناجح' ? 'bg-emerald-950/40 text-emerald-400 border border-emerald-500/10' : 'bg-amber-950/40 text-amber-400 border border-amber-500/10'
                     }`}>
                       {inv.status || 'معلق'}
