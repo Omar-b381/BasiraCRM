@@ -15,7 +15,8 @@
     "test": "node --test tools/provisioning/provision.test.mjs tests/invoice.test.mjs tests/orderStatus.test.mjs",
     "check": "node scripts/check.mjs",
     "lint:colors": "node scripts/check-colors.mjs",
-    "lint:a11y": "node scripts/check-a11y.mjs"
+    "lint:a11y": "node scripts/check-a11y.mjs",
+    "test:a11y": "playwright test --config=playwright.a11y.config.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.6",
