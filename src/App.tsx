@@ -77,6 +77,14 @@ export default function App() {
     } else {
       window.electronAPI.auth.sessionLogout();
     }
+    // Keep the main-process token fresh across Auth token refreshes.
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      const emp = useAuthStore.getState().currentEmployee;
+      if (emp && session) {
+        window.electronAPI.auth.sessionLogin({ ...emp, accessToken: session.access_token });
+      }
+    });
+    return () => sub.subscription.unsubscribe();
   }, [isLoggedIn, currentEmployee]);
 
   // الاشتراك في تذكيرات المهام وتحديث المتجر تلقائياً
