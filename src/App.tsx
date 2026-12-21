@@ -70,10 +70,15 @@ export default function App() {
 
   // مزامنة حالة الموظف النشط وجلسة تسجيل الدخول مع خادم الديسكتوب IPC
   useEffect(() => {
+    if (initialLoading) return; // wait until settings loaded + Supabase client points at the real project
     if (isLoggedIn && currentEmployee) {
       supabase.auth.getSession().then(({ data }) => {
-        window.electronAPI.auth.sessionLogin({ ...currentEmployee, accessToken: data.session?.access_token ?? null });
-      });
+        if (data.session) {
+          window.electronAPI.auth.sessionLogin({ ...currentEmployee, accessToken: data.session.access_token });
+        } else {
+          useAuthStore.getState().logout();
+        }
+      }).catch(() => useAuthStore.getState().logout());
     } else {
       window.electronAPI.auth.sessionLogout();
     }
@@ -85,7 +90,7 @@ export default function App() {
       }
     });
     return () => sub.subscription.unsubscribe();
-  }, [isLoggedIn, currentEmployee]);
+  }, [initialLoading, isLoggedIn, currentEmployee, settings.supabase?.url]);
 
   // الاشتراك في تذكيرات المهام وتحديث المتجر تلقائياً
   useEffect(() => {
