@@ -16,7 +16,7 @@ interface SettingsState {
 }
 
 const defaultSettings: AppSettings = {
-  supabase: { url: '', anonKey: '', serviceRoleKey: '' },
+  supabase: { url: '', anonKey: '' },
   twilio: { accountSid: '', authToken: '', whatsappNumber: '' },
   meta: { accessToken: '', phoneNumberId: '', whatsappNumber: '', verifyToken: '' },
   activeProvider: 'twilio',
@@ -48,68 +48,28 @@ export const useSettingsStore = create<SettingsState>((set) => ({
           updateSupabaseClient(s.supabase.url, s.supabase.anonKey);
         }
 
-        // Fetch employees from Supabase system_employees table
+        // Employees = Supabase Auth profiles (no passwords in app tables, no seeding).
         let dbEmployees: Employee[] = [];
         if (s.supabase?.url && s.supabase?.anonKey && s.supabase.anonKey !== 'placeholder') {
           try {
-            const { data, error } = await Promise.race([
-              supabase
-                .from('system_employees')
-                .select('*')
-                .order('created_at', { ascending: true }),
-              new Promise<any>((_, reject) =>
-                setTimeout(() => reject(new Error('Connection timeout')), 3000)
-              )
-            ]);
-
-            if (!error && data) {
-              if (data.length === 0) {
-                // Table is empty, seed it with local employees or DEFAULT_EMPLOYEES
-                const localEmps = s.employees && s.employees.length > 0 ? s.employees : [
-                  { id: '1', name: 'عمر البشير', username: 'omar', password: '123', role: 'admin', permissions: ['manage_settings', 'send_messages', 'view_reports', 'edit_invoices', 'manage_tasks'] },
-                  { id: '2', name: 'أحمد محمود', username: 'ahmed', password: '123', role: 'supervisor', permissions: ['send_messages', 'view_reports', 'edit_invoices', 'manage_tasks'] },
-                  { id: '3', name: 'مريم علي', username: 'maryam', password: '123', role: 'agent', permissions: ['send_messages', 'manage_tasks'] },
-                  { id: '4', name: 'خالد مصطفى', username: 'khaled', password: '123', role: 'agent', permissions: ['send_messages', 'manage_tasks'] }
-                ];
-                
-                // تشفير كلمات المرور قبل رفعها للسحابة لأول مرة
-                const rowsToInsert = await Promise.all(
-                  localEmps.map(async (e: any) => {
-                    const rawPassword = (e as any).password || '123';
-                    const hashRes = await window.electronAPI.auth.hashPassword(rawPassword);
-                    return {
-                      id: e.id,
-                      name: e.name,
-                      username: (e as any).username || 'emp_' + e.id,
-                      password: hashRes.success && hashRes.hash ? hashRes.hash : rawPassword,
-                      role: e.role,
-                      permissions: e.permissions
-                    };
-                  })
-                );
-                
-                await supabase.from('system_employees').insert(rowsToInsert);
-                dbEmployees = localEmps.map((e: any) => ({
-                  id: e.id,
-                  name: e.name,
-                  username: (e as any).username || 'emp_' + e.id,
-                  password: (e as any).password || '123',
-                  role: e.role,
-                  permissions: e.permissions
-                }));
-              } else {
+            const { data: sessionData } = await supabase.auth.getSession();
+            if (sessionData.session) {
+              const { data, error } = await supabase
+                .from('basira_profiles')
+                .select('user_id, display_name, role, is_active, permissions')
+                .order('created_at', { ascending: true });
+              if (!error && data) {
                 dbEmployees = data.map((e: any) => ({
-                  id: e.id,
-                  name: e.name,
-                  username: e.username || '',
-                  password: e.password || '',
-                  role: e.role,
-                  permissions: e.permissions || []
+                  id: e.user_id,
+                  name: e.display_name,
+                  username: '',
+                  role: e.role === 'manager' ? 'supervisor' : e.role === 'viewer' ? 'agent' : e.role,
+                  permissions: e.permissions || [],
                 }));
               }
             }
           } catch (e) {
-            console.error('Failed to load/seed employees from Supabase:', e);
+            console.error('Failed to load employee profiles from Supabase:', e);
           }
         }
 

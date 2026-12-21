@@ -41,3 +41,9 @@ typings/
 
 # Stores local data
 settings.json
+supabase/.temp/
+.env.*
+!.env.example
+
+# Real client data exports never belong in the repo
+Shipments-*.xlsx

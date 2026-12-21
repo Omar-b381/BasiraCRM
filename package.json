@@ -8,7 +8,10 @@
     "build": "vite build && electron-builder",
     "preview": "vite preview",
     "electron:dev": "electron .",
-    "webhook": "ts-node electron/webhook-server.ts"
+    "webhook": "ts-node electron/webhook-server.ts",
+    "typecheck": "tsc --noEmit",
+    "test:provision": "node --test tools/provisioning/provision.test.mjs",
+    "provision:dry-run": "node tools/provisioning/provision.mjs --migrations supabase/migrations --dry-run"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.39.0",

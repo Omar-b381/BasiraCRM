@@ -30,21 +30,20 @@ export default function Onboarding() {
       const testClient = createClient(cleanUrl, cleanKey, {
         global: {
           headers: {
-            'x-basira-signature': 'basira-crm-secure-client-token-2024'
           }
         }
       });
       
       // نقوم بمحاولة قراءة جدول الموظفين للتحقق من الاتصال ووجود الجداول
       const { data, error: dbErr } = await testClient
-        .from('system_employees')
-        .select('id')
+        .from('basira_app_meta')
+        .select('schema_version')
         .limit(1);
 
       if (dbErr) {
         // إذا كان الخطأ بسبب عدم وجود الجدول، فهذا يعني أن المشروع متصل ولكن لم يتم تشغيل الـ Schema بعد
         if (dbErr.code === '42P01') {
-          throw new Error('تم الاتصال بمشروع Supabase بنجاح! ولكن يرجى تشغيل كود SQL لإنشاء الجداول (schema.sql) في الـ SQL Editor أولاً.');
+          throw new Error('تم الاتصال بمشروع Supabase بنجاح! ولكن المشروع لسه ما اتجهزش. شغّل أداة التجهيز أولاً حسب tools/provisioning/README-AR.md.');
         }
         throw new Error(dbErr.message);
       }
@@ -56,8 +55,7 @@ export default function Onboarding() {
         supabase: {
           url: cleanUrl,
           anonKey: cleanKey,
-          serviceRoleKey: ''
-        }
+                  }
       };
 
       const saveSuccess = await saveSettings(updatedSettings);

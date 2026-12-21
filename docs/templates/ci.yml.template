@@ -1,0 +1,98 @@
+# =============================================================================
+# SaaS Agents Kit v2 — CI workflow TEMPLATE
+#
+# This is a template only. It does nothing until you:
+#   1. Copy docs/templates/ci.yml.template to .github/workflows/ci.yml in your project.
+#   2. ADAPT every command to the exact commands in your PROJECT.md
+#      (install / lint / typecheck / test / build). Do not guess commands.
+#   3. Pin your real runtime and package-manager versions.
+#   4. Delete jobs you do not use; add project-specific checks you need.
+#
+# Deliberately NO deploy job: deploys are a human gate. CI verifies;
+# humans ship. No auto-merge, no auto-deploy.
+# =============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: CI only reads the repository.
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same ref to save minutes and avoid
+# acting on stale results.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ADAPT: set up your runtime (pin the version from PROJECT.md).
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: "<fill: version from PROJECT.md>"
+      # ADAPT: install dependencies with your exact install command,
+      # using the committed lockfile (frozen/ci mode).
+      # - run: <fill: exact install command from PROJECT.md>
+      # ADAPT: run your exact lint command from PROJECT.md.
+      - run: echo "TODO adapt lint command from PROJECT.md" && exit 1
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ADAPT: runtime setup + dependency install (see lint job).
+      # ADAPT: run your exact typecheck command from PROJECT.md.
+      - run: echo "TODO adapt typecheck command from PROJECT.md" && exit 1
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ADAPT: runtime setup + dependency install (see lint job).
+      # ADAPT: if tests need services (e.g. a test database), declare
+      # them here with synthetic credentials for CI only — never real
+      # secrets, never production data.
+      # ADAPT: run your exact test command(s) from PROJECT.md.
+      # Tenant-isolation tests must be part of this job, not optional.
+      - run: echo "TODO adapt test command from PROJECT.md" && exit 1
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ADAPT: runtime setup + dependency install (see lint job).
+      # ADAPT: run your exact build command from PROJECT.md.
+      # Build-time env vars: use CI-safe placeholder values, never
+      # production secrets.
+      - run: echo "TODO adapt build command from PROJECT.md" && exit 1
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # ADAPT: runtime setup + dependency install (see lint job).
+      # ADAPT: run your package manager's audit command, e.g.
+      #   npm audit --audit-level=high
+      #   bun audit
+      #   pnpm audit --audit-level high
+      # Decide the failure threshold as a team; do not silently ignore
+      # high-severity findings.
+      - run: echo "TODO adapt dependency audit command" && exit 1
+
+  # NO deploy job here by design.
+  # Production deploys, production migrations, and billing changes are
+  # human gates (see AGENTS.md). Add a deploy workflow only with explicit
+  # human approval, environment protection rules, and a rollback plan.

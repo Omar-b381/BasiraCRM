@@ -5,7 +5,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import Button from '../components/ui/Button';
 
 export default function Login() {
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(''); // البريد الإلكتروني لحساب Supabase Auth
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -14,61 +14,41 @@ export default function Login() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim() || !password.trim()) {
-      setError('الرجاء إدخال اسم المستخدم وكلمة المرور');
+      setError('الرجاء إدخال البريد الإلكتروني وكلمة المرور');
       return;
     }
 
     setIsLoading(true);
     setError(null);
     try {
-      const { data, error: dbErr } = await supabase
-        .from('system_employees')
-        .select('*')
-        .eq('username', username.trim())
-        .maybeSingle();
-
-      if (dbErr) {
-        throw new Error(dbErr.message);
-      }
-
-      if (!data) {
-        setError('خطأ: اسم المستخدم أو كلمة المرور غير صحيحة');
-        setIsLoading(false);
+      const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
+        email: username.trim(),
+        password,
+      });
+      if (authErr || !authData.user) {
+        setError('خطأ: البريد الإلكتروني أو كلمة المرور غير صحيحة');
         return;
       }
-
-      // التحقق من كلمة المرور (سواء كانت مشفرة بـ bcrypt أو نص عادي كبديل توافقي للمستخدمين القدامى)
-      let isValid = false;
-      if (data.password.startsWith('$2a$') || data.password.startsWith('$2b$')) {
-        const verifyRes = await window.electronAPI.auth.verifyPassword(password.trim(), data.password);
-        if (verifyRes.success && verifyRes.isValid) {
-          isValid = true;
-        }
-      } else {
-        // دعم توافقي مؤقت لكلمات المرور القديمة غير المشفرة
-        if (data.password === password.trim()) {
-          isValid = true;
-        }
+      const { data: profile, error: profileErr } = await supabase
+        .from('basira_profiles')
+        .select('user_id, display_name, role, is_active, permissions')
+        .eq('user_id', authData.user.id)
+        .maybeSingle();
+      if (profileErr || !profile || !profile.is_active) {
+        await supabase.auth.signOut();
+        setError('الحساب غير مفعّل في النظام. راجع مدير النظام.');
+        return;
       }
-
-      if (!isValid) {
-        setError('خطأ: اسم المستخدم أو كلمة المرور غير صحيحة');
-      } else {
-        login({
-          id: data.id,
-          name: data.name,
-          username: data.username,
-          role: data.role,
-          permissions: data.permissions || []
-        });
-      }
+      login({
+        id: profile.user_id,
+        name: profile.display_name,
+        username: authData.user.email || username.trim(),
+        role: profile.role === 'manager' ? 'supervisor' : profile.role === 'viewer' ? 'agent' : profile.role,
+        permissions: profile.permissions || [],
+      });
     } catch (err) {
       console.error(err);
-      setError(
-        err instanceof Error
-          ? `خطأ أثناء تسجيل الدخول: ${err.message}`
-          : 'حدث خطأ في الاتصال بالخادم، يرجى التحقق من إعدادات الاتصال السحابي.'
-      );
+      setError('حدث خطأ في الاتصال بالخادم، يرجى التحقق من إعدادات الاتصال السحابي.');
     } finally {
       setIsLoading(false);
     }
@@ -113,13 +93,13 @@ export default function Login() {
         {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1">
-            <label className="text-[10px] text-gray-400 font-bold block mb-1">اسم المستخدم</label>
+            <label className="text-[10px] text-gray-400 font-bold block mb-1">البريد الإلكتروني</label>
             <div className="relative">
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="أدخل اسم المستخدم"
+                placeholder="أدخل البريد الإلكتروني"
                 className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3.5 pr-11 text-sm focus:outline-none focus:border-indigo-500 transition-all font-semibold"
               />
               <User className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />

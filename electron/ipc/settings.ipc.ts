@@ -27,7 +27,6 @@ export function setupSettingsIPC(store: Store) {
       realtime: { transport: ws as any },
       global: {
         headers: {
-          'x-basira-signature': 'basira-crm-secure-client-token-2024'
         }
       }
     });
@@ -217,7 +216,6 @@ export function setupSettingsIPC(store: Store) {
           realtime: { transport: ws as any },
           global: {
             headers: {
-              'x-basira-signature': 'basira-crm-secure-client-token-2024'
             }
           }
         });
@@ -355,7 +353,6 @@ export function setupSettingsIPC(store: Store) {
         realtime: { transport: ws as any },
         global: {
           headers: {
-            'x-basira-signature': 'basira-crm-secure-client-token-2024'
           }
         }
       });

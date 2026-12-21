@@ -32,7 +32,7 @@ export default function Settings() {
 
   // إعدادات الخوادم والـ APIs
   const [localSettings, setLocalSettings] = useState<AppSettings>({
-    supabase: { url: '', anonKey: '', serviceRoleKey: '' },
+    supabase: { url: '', anonKey: '' },
     twilio: { accountSid: '', authToken: '', whatsappNumber: '' },
     meta: { accessToken: '', phoneNumberId: '', whatsappNumber: '', verifyToken: '' },
     activeProvider: 'twilio',
@@ -172,83 +172,56 @@ export default function Settings() {
   // دوال إدارة الموظفين
   // ==========================================
   const handleAddEmployee = async () => {
-    if (!newEmpName.trim() || !newEmpUsername.trim() || !newEmpPassword.trim()) {
-      showTemporarySuccess('❌ يرجى تعبئة جميع الحقول: الاسم، اسم المستخدم، وكلمة المرور');
+    // إنشاء حساب الدخول نفسه يتم في Supabase Auth أثناء التجهيز (دليل tools/provisioning).
+    // هنا نربط الحساب الموجود بملف صلاحيات: حقل "اسم المستخدم" يحمل معرّف حساب Auth (UUID).
+    const userId = newEmpUsername.trim();
+    if (!newEmpName.trim() || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
+      showTemporarySuccess('❌ أدخل الاسم ومعرّف حساب Supabase Auth (UUID) بعد إنشاء الحساب من لوحة Supabase');
       return;
     }
-    const newEmp: Employee = {
-      id: 'EMP_' + Math.floor(Math.random() * 10000),
-      name: newEmpName.trim(),
-      username: newEmpUsername.trim(),
-      password: newEmpPassword.trim(),
-      role: newEmpRole,
-      permissions: newEmpPerms
-    };
-
-    try {
-      // تشفير كلمة المرور قبل الحفظ سحابياً
-      const hashRes = await window.electronAPI.auth.hashPassword(newEmpPassword.trim());
-      if (!hashRes.success || !hashRes.hash) {
-        showTemporarySuccess('❌ فشل تشفير كلمة المرور: ' + (hashRes.error || 'خطأ غير معروف'));
-        return;
-      }
-
-      // 1. حفظ الموظف سحابياً في جدول system_employees
-      const { error: dbErr } = await supabase
-        .from('system_employees')
-        .insert({
-          id: newEmp.id,
-          name: newEmp.name,
-          username: newEmp.username,
-          password: hashRes.hash, // حفظ الهاش المشفر
-          role: newEmp.role,
-          permissions: newEmp.permissions
-        });
-
-      if (dbErr) {
-        showTemporarySuccess('❌ فشل حفظ الموظف في السحابة: ' + dbErr.message);
-        return;
-      }
-
-      // 2. تحديث الحالة المحلية
-      const updated = [...employees, newEmp];
-      setEmployees(updated);
-      setNewEmpName('');
-      setNewEmpUsername('');
-      setNewEmpPassword('');
-      showTemporarySuccess('تم إضافة الموظف بنجاح سحابياً ومحلياً');
-    } catch (err) {
-      console.error(err);
-      showTemporarySuccess('❌ حدث خطأ غير متوقع أثناء الحفظ سحابياً');
+    const dbRole = newEmpRole === 'supervisor' ? 'manager' : newEmpRole;
+    const { error: dbErr } = await supabase
+      .from('basira_profiles')
+      .upsert({
+        user_id: userId,
+        display_name: newEmpName.trim(),
+        role: dbRole,
+        permissions: newEmpPerms,
+        is_active: true,
+      });
+    if (dbErr) {
+      showTemporarySuccess('❌ فشل حفظ ملف الموظف: ' + dbErr.message);
+      return;
     }
+    setEmployees([...employees, {
+      id: userId,
+      name: newEmpName.trim(),
+      username: '',
+      role: newEmpRole,
+      permissions: newEmpPerms,
+    }]);
+    setNewEmpName('');
+    setNewEmpUsername('');
+    setNewEmpPassword('');
+    showTemporarySuccess('تم ربط الموظف بنجاح');
   };
 
   const handleDeleteEmployee = async (empId: string) => {
     if (empId === activeEmpId) {
-      showTemporarySuccess('⚠️ لا يمكن حذف الموظف النشط حالياً');
+      showTemporarySuccess('⚠️ لا يمكن تعطيل الموظف النشط حالياً');
       return;
     }
-
-    try {
-      // 1. حذف الموظف سحابياً من جدول system_employees
-      const { error: dbErr } = await supabase
-        .from('system_employees')
-        .delete()
-        .eq('id', empId);
-
-      if (dbErr) {
-        showTemporarySuccess('❌ فشل حذف الموظف من السحابة: ' + dbErr.message);
-        return;
-      }
-
-      // 2. تحديث الحالة المحلية
-      const updated = employees.filter(e => e.id !== empId);
-      setEmployees(updated);
-      showTemporarySuccess('تم حذف الموظف بنجاح');
-    } catch (err) {
-      console.error(err);
-      showTemporarySuccess('❌ حدث خطأ غير متوقع أثناء الحذف من السحابة');
+    // تعطيل بدل الحذف: يمنع الدخول فورًا ويحفظ سجل الصلاحيات.
+    const { error: dbErr } = await supabase
+      .from('basira_profiles')
+      .update({ is_active: false })
+      .eq('user_id', empId);
+    if (dbErr) {
+      showTemporarySuccess('❌ فشل تعطيل الموظف: ' + dbErr.message);
+      return;
     }
+    setEmployees(employees.filter(e => e.id !== empId));
+    showTemporarySuccess('تم تعطيل الموظف بنجاح');
   };
 
   const handleTogglePermission = (perm: string) => {

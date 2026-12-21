@@ -17,6 +17,8 @@ import CustomerProfile from './pages/CustomerProfile';
 import { useSettingsStore } from './store/useSettingsStore';
 import { useAuthStore } from './store/useAuthStore';
 import { useTasksStore } from './store/useTasksStore';
+import { supabase } from './lib/supabase';
+import { checkSchema, type SchemaState } from './lib/schemaCheck';
 
 const IndexRedirect = () => {
   const { currentEmployee } = useAuthStore();
@@ -40,6 +42,7 @@ export default function App() {
   const { fetchSettings, settings } = useSettingsStore();
   const { isLoggedIn, currentEmployee } = useAuthStore();
   const [initialLoading, setInitialLoading] = React.useState(true);
+  const [schemaState, setSchemaState] = React.useState<SchemaState | null>(null);
 
   // تحميل الإعدادات المسجلة للاتصال بالـ APIs عند تشغيل التطبيق
   useEffect(() => {
@@ -47,6 +50,22 @@ export default function App() {
       setInitialLoading(false);
     });
   }, [fetchSettings]);
+
+  // التحقق من تجهيز قاعدة بيانات العميل (قراءة فقط، بدون أي إنشاء جداول من التطبيق)
+  useEffect(() => {
+    if (!initialLoading && settings.supabase?.url && settings.supabase?.anonKey) {
+      checkSchema(supabase).then(setSchemaState).catch(() => setSchemaState(null));
+    }
+  }, [initialLoading, settings.supabase?.url, settings.supabase?.anonKey]);
+
+  // جلسة محفوظة محليًا لا تكفي: لازم جلسة Supabase Auth حقيقية
+  useEffect(() => {
+    if (!initialLoading && isLoggedIn) {
+      supabase.auth.getSession().then(({ data }) => {
+        if (!data.session) useAuthStore.getState().logout();
+      }).catch(() => useAuthStore.getState().logout());
+    }
+  }, [initialLoading, isLoggedIn]);
 
   // مزامنة حالة الموظف النشط وجلسة تسجيل الدخول مع خادم الديسكتوب IPC
   useEffect(() => {
@@ -82,6 +101,17 @@ export default function App() {
 
   if (!isConfigured) {
     return <Onboarding />;
+  }
+
+  if (schemaState && schemaState.status !== 'ready') {
+    return (
+      <div dir="rtl" className="min-h-screen flex items-center justify-center text-white p-8" style={{ backgroundColor: '#070033' }}>
+        <div className="text-center space-y-3 max-w-md">
+          <p className="text-lg font-bold">قاعدة البيانات غير جاهزة</p>
+          <p className="text-sm">{schemaState.message}</p>
+        </div>
+      </div>
+    );
   }
 
   if (!isLoggedIn) {
