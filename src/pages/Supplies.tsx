@@ -13,19 +13,27 @@ export default function Supplies() {
   const [supplierPhone, setSupplierPhone] = useState('');
   const [form, setForm] = useState({ supplierId: '', variantId: '', quantity: '1', unitCost: '', paid: '0', invoiceNumber: '' });
   const [payForm, setPayForm] = useState({ supplierId: '', amount: '' });
+  const [payments, setPayments] = useState<any[]>([]);
+  const [returnsList, setReturnsList] = useState<any[]>([]);
+  const [custPay, setCustPay] = useState({ invoiceId: '', amount: '', method: 'cash' });
+  const [retForm, setRetForm] = useState({ invoiceId: '', variantId: '', quantity: '1', refund: '', reason: '' });
 
   const load = async () => {
-    const [s, v, p, sp, m] = await Promise.all([
+    const [s, v, p, sp, m, cp, rt] = await Promise.all([
       supabase.from('suppliers').select('*').eq('is_active', true).order('name'),
       supabase.from('product_variants').select('id, product_name, variant_name, stock_quantity, cost_price').order('product_name'),
       supabase.from('purchase_invoices').select('*, suppliers(name)').order('created_at', { ascending: false }).limit(30),
       supabase.from('supplier_payments').select('supplier_id, amount'),
       supabase.from('stock_movements').select('*').order('created_at', { ascending: false }).limit(20),
+      supabase.from('payments').select('*').order('created_at', { ascending: false }).limit(15),
+      supabase.from('returns').select('*').order('created_at', { ascending: false }).limit(15),
     ]);
     if (s.data) setSuppliers(s.data);
     if (v.data) setVariants(v.data);
     if (p.data) setPurchases(p.data);
     if (m.data) setMovements(m.data);
+    if (cp.data) setPayments(cp.data);
+    if (rt.data) setReturnsList(rt.data);
     const bal: Record<number, number> = {};
     (p.data || []).forEach((row: any) => { bal[row.supplier_id] = (bal[row.supplier_id] || 0) + Number(row.total || 0); });
     (sp.data || []).forEach((row: any) => { bal[row.supplier_id] = (bal[row.supplier_id] || 0) - Number(row.amount || 0); });
@@ -71,6 +79,31 @@ export default function Supplies() {
     if (!error) { setPayForm({ supplierId: '', amount: '' }); load(); }
   };
 
+  const recordCustomerPayment = async () => {
+    if (!custPay.invoiceId || Number(custPay.amount) <= 0) { setMsg('اكتب رقم الفاتورة وقيمة الدفعة'); return; }
+    const { error } = await supabase.from('payments').insert({
+      invoice_id: Number(custPay.invoiceId), amount: Number(custPay.amount), method: custPay.method,
+    });
+    setMsg(error ? `خطأ: ${error.message}` : 'اتسجلت دفعة العميل ✅');
+    if (!error) { setCustPay({ invoiceId: '', amount: '', method: 'cash' }); load(); }
+  };
+  const recordReturn = async () => {
+    const variant = variants.find((x) => String(x.id) === retForm.variantId);
+    if (!variant || Number(retForm.quantity) <= 0) { setMsg('اختار المنتج المرتجع وكميته'); return; }
+    const { data, error } = await supabase.from('returns').insert({
+      invoice_id: retForm.invoiceId ? Number(retForm.invoiceId) : null,
+      reason: retForm.reason || null, refund_amount: Number(retForm.refund || 0), restock: true,
+    }).select('id').single();
+    if (error || !data) { setMsg(`خطأ: ${error?.message || 'تعذر تسجيل المرتجع'}`); return; }
+    const { error: itemError } = await supabase.from('return_items').insert({
+      return_id: data.id, product_variant_id: variant.id,
+      item_name: `${variant.product_name} - ${variant.variant_name}`,
+      quantity: Number(retForm.quantity), unit_price: Number(retForm.refund || 0),
+    });
+    setMsg(itemError ? `خطأ: ${itemError.message}` : 'اتسجل المرتجع والمخزون رجع ✅');
+    if (!itemError) load();
+  };
+  const lowStock = variants.filter((v) => (v.stock_quantity ?? 0) <= 5);
   const inputCls = 'w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white';
   return (
     <div dir="rtl" className="p-6 space-y-6">
@@ -151,6 +184,51 @@ export default function Supplies() {
           </ul>
         </div>
       </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="bg-white rounded-2xl border p-4 space-y-3">
+          <h2 className="font-bold">دفعة عميل على فاتورة</h2>
+          <div className="grid grid-cols-3 gap-2">
+            <input aria-label="رقم الفاتورة" className={inputCls} placeholder="رقم الفاتورة" value={custPay.invoiceId} onChange={(e) => setCustPay({ ...custPay, invoiceId: e.target.value })} />
+            <input aria-label="قيمة دفعة العميل" type="number" min="0" className={inputCls} placeholder="القيمة" value={custPay.amount} onChange={(e) => setCustPay({ ...custPay, amount: e.target.value })} />
+            <select aria-label="طريقة الدفع" className={inputCls} value={custPay.method} onChange={(e) => setCustPay({ ...custPay, method: e.target.value })}>
+              <option value="cash">كاش</option><option value="instapay">إنستاباي</option>
+              <option value="card">بطاقة</option><option value="bank">تحويل بنكي</option><option value="cod">عند الاستلام</option>
+            </select>
+          </div>
+          <button onClick={recordCustomerPayment} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>تسجيل الدفعة</button>
+          <ul className="text-sm space-y-1">
+            {payments.map((pay) => <li key={pay.id} className="flex justify-between border-b py-1"><span>فاتورة {pay.invoice_id ?? '—'} · {pay.method}</span><span className="font-bold">{Number(pay.amount).toLocaleString('ar-EG')} ج</span></li>)}
+            {payments.length === 0 && <li className="text-slate-500">لسه مفيش دفعات مسجلة</li>}
+          </ul>
+        </div>
+        <div className="bg-white rounded-2xl border p-4 space-y-3">
+          <h2 className="font-bold">مرتجع عميل</h2>
+          <div className="grid grid-cols-2 gap-2">
+            <input aria-label="رقم فاتورة المرتجع" className={inputCls} placeholder="رقم الفاتورة (اختياري)" value={retForm.invoiceId} onChange={(e) => setRetForm({ ...retForm, invoiceId: e.target.value })} />
+            <select aria-label="المنتج المرتجع" className={inputCls} value={retForm.variantId} onChange={(e) => setRetForm({ ...retForm, variantId: e.target.value })}>
+              <option value="">اختر المنتج</option>
+              {variants.map((v) => <option key={v.id} value={v.id}>{v.product_name} - {v.variant_name}</option>)}
+            </select>
+            <input aria-label="كمية المرتجع" type="number" min="1" className={inputCls} placeholder="الكمية" value={retForm.quantity} onChange={(e) => setRetForm({ ...retForm, quantity: e.target.value })} />
+            <input aria-label="قيمة الاسترداد" type="number" min="0" className={inputCls} placeholder="قيمة الاسترداد" value={retForm.refund} onChange={(e) => setRetForm({ ...retForm, refund: e.target.value })} />
+          </div>
+          <button onClick={recordReturn} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>تسجيل المرتجع وإرجاع المخزون</button>
+          <ul className="text-sm space-y-1">
+            {returnsList.map((r) => <li key={r.id} className="flex justify-between border-b py-1"><span>مرتجع {r.id} · {r.status}</span><span className="font-bold">{Number(r.refund_amount).toLocaleString('ar-EG')} ج</span></li>)}
+            {returnsList.length === 0 && <li className="text-slate-500">لسه مفيش مرتجعات</li>}
+          </ul>
+        </div>
+      </section>
+
+      {lowStock.length > 0 && (
+        <section className="bg-red-50 border border-red-300 rounded-2xl p-4">
+          <h2 className="font-bold mb-2">⚠ مخزون منخفض (5 أو أقل) — وقت إعادة الطلب</h2>
+          <ul className="text-sm space-y-1">
+            {lowStock.map((v) => <li key={v.id} className="flex justify-between"><span>{v.product_name} - {v.variant_name}</span><span className="font-bold">{v.stock_quantity ?? 0}</span></li>)}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
