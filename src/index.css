@@ -166,6 +166,14 @@ aside .text-slate-100, aside .text-slate-200 {
   color: #ffffff !important;
 }
 
+/* ── الأسطح الداكنة: واتساب والمعاينات ─────────────────────── */
+/* اللوحة تُعلن نفسها داكنة، فيبقى كل نص بداخلها أبيض حتى لو كان الصنف
+   القديم قد حُوّل إلى رمز فاتح. */
+[data-surface="dark"],
+[data-surface="dark"] * {
+  color: #ffffff !important;
+}
+
 /* ── أزرار ذات خلفية ملونة صلبة: نصوصها تبقى بيضاء ────────── */
 [class*="bg-indigo-5"],   [class*="bg-indigo-5"] *,
 [class*="bg-indigo-6"],   [class*="bg-indigo-6"] *,

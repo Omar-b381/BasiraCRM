@@ -30,7 +30,7 @@ export default function CampaignPreview({
   });
 
   return (
-    <div className="flex flex-col h-full bg-[#0a071e]/40 border border-white/5 rounded-3xl overflow-hidden shadow-2xl dark-container">
+    <div data-surface="dark" className="flex flex-col h-full bg-[#0a071e]/40 border border-white/5 rounded-3xl overflow-hidden shadow-2xl dark-container">
       {/* WhatsApp Header Mock */}
       <div className="bg-[#0b141a] px-4 py-3 flex items-center gap-3 border-b border-white/5">
         <div className="w-9 h-9 rounded-full bg-[#128c7e] flex items-center justify-center text-white text-xs font-bold shadow-md">

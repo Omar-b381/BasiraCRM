@@ -70,10 +70,10 @@ export default function RFMAnalysis() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div className="erp-card erp-kpi"><div className="label">عملاء تم تحليلهم</div><div className="value">{analyzedContacts.length.toLocaleString('ar-EG')}</div><div className="hint">من سجل الفواتير</div></div>
-        <div className="erp-card erp-kpi"><div className="label">الأبطال</div><div className="value">{(segmentCounts['champions'] || 0).toLocaleString('ar-EG')}</div><div className="hint">أعلى قيمة وتكرار</div></div>
-        <div className="erp-card erp-kpi"><div className="label">معرضون للفقد</div><div className="value">{((segmentCounts['at_risk'] || 0) + (segmentCounts['cant_lose'] || 0)).toLocaleString('ar-EG')}</div><div className="hint">كانوا نشطين وبيبعدوا</div></div>
-        <div className="erp-card erp-kpi"><div className="label">مفقودون</div><div className="value">{(segmentCounts['lost'] || 0).toLocaleString('ar-EG')}</div><div className="hint">لم يشتروا منذ فترة طويلة</div></div>
+        <div className="erp-card erp-kpi"><div className="label">عملاء تم تحليلهم</div><div className="value">{analyzedContacts.length.toLocaleString('en-US')}</div><div className="hint">من سجل الفواتير</div></div>
+        <div className="erp-card erp-kpi"><div className="label">الأبطال</div><div className="value">{(segmentCounts['champions'] || 0).toLocaleString('en-US')}</div><div className="hint">أعلى قيمة وتكرار</div></div>
+        <div className="erp-card erp-kpi"><div className="label">معرضون للفقد</div><div className="value">{((segmentCounts['at_risk'] || 0) + (segmentCounts['cant_lose'] || 0)).toLocaleString('en-US')}</div><div className="hint">كانوا نشطين وبيبعدوا</div></div>
+        <div className="erp-card erp-kpi"><div className="label">مفقودون</div><div className="value">{(segmentCounts['lost'] || 0).toLocaleString('en-US')}</div><div className="hint">لم يشتروا منذ فترة طويلة</div></div>
       </div>
 
       {isAnalyzing ? (
@@ -91,27 +91,43 @@ export default function RFMAnalysis() {
               const isSelected = selectedSegment === key;
 
               return (
-                <div
+                <button
                   key={key}
+                  type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedSegment(key as RFMSegment)}
-                  className={`erp-card p-5 text-start cursor-pointer transition-all duration-200 relative ${
+                  className={`erp-card flex h-full w-full flex-col p-5 text-start transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--primary)] ${
                     isSelected
-                      ? 'bg-indigo-600/10 border-indigo-500/40 text-[color:var(--text-heading)] shadow-lg shadow-indigo-600/5'
-                      : 'bg-[color:var(--bg-card)]/30 border-[color:var(--border-subtle)]/80 hover:border-[color:var(--border-strong)] text-[color:var(--text-secondary)]'
+                      ? 'border-[color:var(--primary)] bg-[color:var(--primary-light)]'
+                      : 'border-[color:var(--border-subtle)] bg-[color:var(--bg-card)] hover:border-[color:var(--border-strong)]'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ backgroundColor: info.bgColor + '20', color: info.color }}>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span
+                      className="rounded-full px-2.5 py-0.5 text-xs font-bold text-[color:var(--text-heading)]"
+                      style={{ backgroundColor: info.bgColor }}
+                    >
                       {info.nameAr}
                     </span>
                     <span className="text-base font-extrabold text-[color:var(--text-heading)]">{count} عميل</span>
                   </div>
-                  <p className="text-xs text-[color:var(--text-muted)] font-semibold leading-relaxed mt-2">{info.description}</p>
-                  <div style={{ height: 6, borderRadius: 999, background: 'var(--bg-sunken)', marginTop: 12, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${analyzedContacts.length ? Math.round((count / analyzedContacts.length) * 100) : 0}%`, background: info.color, borderRadius: 999 }} />
+                  <p className="min-h-[2.5rem] text-xs font-semibold leading-relaxed text-[color:var(--text-secondary)]">
+                    {info.description}
+                  </p>
+                  <div className="mt-auto pt-3">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-[color:var(--bg-sunken)]">
+                      <div
+                        className="h-full rounded-full"
+                        style={{ width: `${analyzedContacts.length ? Math.round((count / analyzedContacts.length) * 100) : 0}%`, backgroundColor: info.color }}
+                      />
+                    </div>
+                    <div className="mt-1 text-xs font-bold text-[color:var(--text-muted)]">
+                      {count === 0
+                        ? 'لا عملاء في هذه الشريحة بعد'
+                        : `${Math.round((count / analyzedContacts.length) * 100)}% من العملاء`}
+                    </div>
                   </div>
-                  <div className="text-xs font-bold mt-1" style={{ color: 'var(--text-muted)' }}>{analyzedContacts.length ? Math.round((count / analyzedContacts.length) * 100) : 0}% من العملاء</div>
-                </div>
+                </button>
               );
             })}
           </div>
