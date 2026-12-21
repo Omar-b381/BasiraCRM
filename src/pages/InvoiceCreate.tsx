@@ -191,14 +191,14 @@ export default function InvoiceCreate() {
   }
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100 space-y-6" dir="rtl">
+    <div className="p-8 bg-[color:var(--bg-app)] min-h-screen text-[color:var(--text-heading)] space-y-6" dir="rtl">
       
       {/* Top Bar Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-900 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[color:var(--border-subtle)] pb-5">
         <div>
           <div className="flex items-center gap-2">
             <FileText className="w-7 h-7 text-indigo-500" />
-            <h1 className="text-2xl font-bold text-white flex items-center gap-3">
+            <h1 className="text-2xl font-bold text-[color:var(--text-heading)] flex items-center gap-3">
               {isExistingInvoice ? `عرض الفاتورة #${savedInvoiceId}` : 'إنشاء فاتورة جديدة'}
               {!isExistingInvoice && nextInvoiceId && (
                 <span className="bg-indigo-600/10 text-indigo-400 text-xs font-mono font-bold px-3 py-1.5 rounded-xl border border-indigo-500/20 shadow-md">
@@ -207,7 +207,7 @@ export default function InvoiceCreate() {
               )}
             </h1>
           </div>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-[color:var(--text-secondary)] text-sm mt-1">
             {isExistingInvoice 
               ? 'مستند محفوظ مسبقاً في قاعدة البيانات — يمكنك تعديل الحالة والملاحظات وإعادة الطباعة' 
               : 'قم بإضافة بنود الفاتورة واختيار العميل ثم احفظ المستند لتوليد ملف الـ PDF والطباعة'}
@@ -217,7 +217,7 @@ export default function InvoiceCreate() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowSearchModal(true)}
-            className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-350 px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-800 hover:border-slate-700 transition-all shadow-md"
+            className="flex items-center gap-2 bg-[color:var(--bg-card)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] px-4 py-2.5 rounded-xl text-sm font-medium border border-[color:var(--border-subtle)] hover:border-[color:var(--border-strong)] transition-all shadow-md"
           >
             <Search className="w-4 h-4 text-indigo-400" />
             أرشيف الفواتير السابقة
@@ -276,8 +276,8 @@ export default function InvoiceCreate() {
           <InvoiceTotals />
 
           {/* Action Card */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-3">
-            <h4 className="text-white font-semibold text-sm mb-2">إجراءات الفاتورة</h4>
+          <div className="bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl space-y-3">
+            <h4 className="text-[color:var(--text-heading)] font-semibold text-sm mb-2">إجراءات الفاتورة</h4>
             
             {/* Primary Save / Update Button */}
             {!isExistingInvoice ? (
@@ -302,7 +302,7 @@ export default function InvoiceCreate() {
               <button
                 disabled={isSaving}
                 onClick={handleUpdateStatusNotes}
-                className="w-full flex items-center justify-center gap-2 bg-slate-850 hover:bg-slate-800 text-indigo-400 border border-indigo-500/20 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-150 disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 bg-[color:var(--bg-sunken)] hover:bg-[color:var(--bg-sunken)] text-indigo-400 border border-indigo-500/20 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-150 disabled:opacity-50"
               >
                 {isSaving ? (
                   <>
@@ -319,13 +319,13 @@ export default function InvoiceCreate() {
             )}
 
             {/* Print Options — Enabled only after saving */}
-            <div className="pt-2 border-t border-slate-800/80 space-y-2.5">
+            <div className="pt-2 border-t border-[color:var(--border-subtle)]/80 space-y-2.5">
               <button
                 disabled={!isExistingInvoice}
                 onClick={() => setShowPreviewModal(true)}
-                className="w-full flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-850 text-slate-300 py-2.5 px-4 rounded-xl text-sm font-medium border border-slate-800 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-2 bg-[color:var(--bg-app)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] py-2.5 px-4 rounded-xl text-sm font-medium border border-[color:var(--border-subtle)] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <FileText className="w-4 h-4 text-slate-500" />
+                <FileText className="w-4 h-4 text-[color:var(--text-muted)]" />
                 معاينة صفحة A4
               </button>
 
@@ -333,21 +333,21 @@ export default function InvoiceCreate() {
                 <button
                   disabled={!isExistingInvoice}
                   onClick={handlePrintDirect}
-                  className="flex items-center justify-center gap-1.5 bg-slate-950 hover:bg-slate-850 text-slate-350 py-2.5 px-3 rounded-xl text-xs font-medium border border-slate-800 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-1.5 bg-[color:var(--bg-app)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] py-2.5 px-3 rounded-xl text-xs font-medium border border-[color:var(--border-subtle)] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <Printer className="w-3.5 h-3.5 text-slate-500" />
+                  <Printer className="w-3.5 h-3.5 text-[color:var(--text-muted)]" />
                   طباعة مباشرة
                 </button>
                 
                 <button
                   disabled={!isExistingInvoice || isGeneratingPdf}
                   onClick={handleGeneratePdf}
-                  className="flex items-center justify-center gap-1.5 bg-slate-950 hover:bg-slate-850 text-slate-350 py-2.5 px-3 rounded-xl text-xs font-medium border border-slate-800 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-1.5 bg-[color:var(--bg-app)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] py-2.5 px-3 rounded-xl text-xs font-medium border border-[color:var(--border-subtle)] transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {isGeneratingPdf ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <FileDown className="w-3.5 h-3.5 text-slate-500" />
+                    <FileDown className="w-3.5 h-3.5 text-[color:var(--text-muted)]" />
                   )}
                   تصدير PDF
                 </button>
@@ -365,7 +365,7 @@ export default function InvoiceCreate() {
 
             {/* Hint for saving */}
             {!isExistingInvoice && (
-              <p className="text-xs text-slate-500 text-center mt-2.5 leading-relaxed">
+              <p className="text-xs text-[color:var(--text-muted)] text-center mt-2.5 leading-relaxed">
                 * أزرار المعاينة والتصدير والطباعة ستصبح متاحة بمجرد حفظ الفاتورة بنجاح.
               </p>
             )}
