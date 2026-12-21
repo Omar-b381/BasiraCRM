@@ -24,6 +24,10 @@ const EXPECTED = {
   'مرتجع': 'returned', 'مرتجعة': 'returned', 'تم الإرجاع': 'returned',
   'تم الارتجاع للراسل': 'returned', 'تم الارتجاع للمخزن': 'returned',
   'ملغاة': 'cancelled', 'ملغي': 'cancelled', 'ملغية': 'cancelled',
+  // اعتمدها عمر رسميًا في 21 ديسمبر 2026
+  'طلب بيك أب': 'pickup', 'بيك أب': 'pickup',
+  'تم الاستلام في المخزن': 'warehouse_received', 'استلام في المخزن': 'warehouse_received',
+  'استبدال او استلام طرد': 'exchange', 'استبدال أو استلام طرد': 'exchange',
 };
 
 test('every legacy status in the codebase normalizes', () => {
@@ -49,4 +53,22 @@ test('unknown or empty status does not count', () => {
   assert.equal(countsAsSale(''), false);
   assert.equal(countsAsSale(null), false);
   assert.equal(normalizeOrderStatus(undefined), null);
+});
+
+test('the three newly official statuses are canonical, not unknown', () => {
+  for (const raw of ['طلب بيك أب', 'تم الاستلام في المخزن', 'استبدال او استلام طرد']) {
+    assert.notEqual(normalizeOrderStatus(raw), null, raw);
+  }
+});
+
+test('the newly official statuses stay out of sales totals until ruled otherwise', () => {
+  // كانت مستبعدة قبل الاعتماد لأنها لم تكن تُترجم. ضمّها الآن يحرّك أرقام
+  // المبيعات وRFM، وهو قرار عمر لا قرار هذا الملف.
+  for (const raw of ['طلب بيك أب', 'تم الاستلام في المخزن', 'استبدال او استلام طرد']) {
+    assert.equal(countsAsSale(raw), false, raw);
+  }
+});
+
+test('a stored status with a hamza still resolves to the canonical label', () => {
+  assert.equal(normalizeOrderStatus('استبدال أو استلام طرد'), 'exchange');
 });

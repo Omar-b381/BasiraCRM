@@ -13,10 +13,6 @@ import { ORDER_STATUS_LABELS, normalizeOrderStatus, legacyValuesFor, type OrderS
 // تعريف الحالات الوحيد في المشروع. لا قائمة محلية ثانية هنا.
 const CANONICAL_STATUSES = Object.entries(ORDER_STATUS_LABELS) as Array<[OrderStatus, string]>;
 
-// قيم موجودة في البيانات ولا تقابلها حالة معيارية بعد، تنتظر قرار عمر.
-// تُعرض كما هي حتى لا تبدو الفاتورة بلا حالة، ولا تُحتسب في عدادات المبيعات.
-const UNMAPPED_LEGACY = ['طلب بيك أب', 'تم الاستلام في المخزن', 'استبدال او استلام طرد'];
-
 const STATUS_CHIP: Record<OrderStatus, string> = {
   review: 'bg-amber-500/10 text-amber-700 border-amber-600/30',
   confirmed: 'bg-indigo-500/10 text-indigo-700 border-indigo-600/30',
@@ -25,6 +21,10 @@ const STATUS_CHIP: Record<OrderStatus, string> = {
   delivered: 'bg-emerald-500/10 text-emerald-700 border-emerald-600/30',
   returned: 'bg-pink-500/10 text-pink-700 border-pink-600/30',
   cancelled: 'bg-red-500/10 text-red-700 border-red-600/30',
+  // الحالات الثلاث المعتمدة حديثًا: لون من الأزواج الموجودة، لا لون جديد.
+  pickup: 'bg-purple-500/10 text-purple-700 border-purple-600/30',
+  warehouse_received: 'bg-blue-500/10 text-blue-700 border-blue-600/30',
+  exchange: 'bg-orange-500/10 text-orange-700 border-orange-600/30',
 };
 
 const UNMAPPED_CHIP = 'bg-[color:var(--bg-sunken)] text-[color:var(--text-muted)] border-[color:var(--border-subtle)]';
@@ -37,6 +37,19 @@ const UNMAPPED_CHIP = 'bg-[color:var(--bg-sunken)] text-[color:var(--text-muted)
 function statusFilterValues(raw: string): string[] {
   const entry = CANONICAL_STATUSES.find(([, label]) => label === raw);
   return entry ? legacyValuesFor(entry[0]) : [raw];
+}
+
+/**
+ * قيمة القائمة المنسدلة للحالة.
+ *
+ * الصف قد يحمل صيغة قديمة («مؤكدة»، أو «استبدال أو استلام طرد» بهمزة)، بينما
+ * خيارات القائمة بالتسمية المعيارية. بلا هذا التطبيع تظهر القائمة بلا اختيار
+ * وكأن الفاتورة بلا حالة.
+ */
+function selectValueFor(raw: string | null | undefined): string {
+  const normalized = normalizeOrderStatus(raw);
+  if (normalized) return ORDER_STATUS_LABELS[normalized];
+  return raw ?? ORDER_STATUS_LABELS.review;
 }
 
 function statusChipClass(raw: string | null | undefined) {
@@ -374,7 +387,7 @@ export default function OrderTracking() {
           ) : (
             <select
               aria-label={`حالة الفاتورة ${order.invoice_id}`}
-              value={order.status || ORDER_STATUS_LABELS.review}
+              value={selectValueFor(order.status)}
               onChange={(event) => handleUpdateSingleStatus(order.invoice_id, event.target.value)}
               onClick={(event) => event.stopPropagation()}
               className={`cursor-pointer rounded-full border px-2.5 py-1 text-xs font-bold transition-colors ${statusChipClass(order.status)}`}
@@ -509,9 +522,6 @@ export default function OrderTracking() {
               <option value="الكل">كل الحالات</option>
               {CANONICAL_STATUSES.map(([, label]) => (
                 <option key={label} value={label}>{label}</option>
-              ))}
-              {UNMAPPED_LEGACY.map((status) => (
-                <option key={status} value={status}>{status} (غير معرّف)</option>
               ))}
             </select>
           </div>

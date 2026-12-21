@@ -1,7 +1,12 @@
 import React from 'react';
 import { normalizeOrderStatus, ORDER_STATUS_LABELS, type OrderStatus } from '../../lib/orderStatus';
 
-const STEPS: OrderStatus[] = ['review', 'confirmed', 'shipped', 'in_transit', 'delivered'];
+// المسار الرئيسي. «تم الاستلام في المخزن» خطوة حقيقية بين الطريق والتسليم،
+// أما «طلب بيك أب» و«استبدال او استلام طرد» فمسارات جانبية لا خطوات في نفس
+// الخط، لأن الأولى تُلغي الشحن والثانية تبدأ بعد التسليم.
+const STEPS: OrderStatus[] = ['review', 'confirmed', 'shipped', 'in_transit', 'warehouse_received', 'delivered'];
+
+const BRANCHES: OrderStatus[] = ['returned', 'cancelled', 'pickup', 'exchange'];
 
 /**
  * شريط رحلة الطلب، RTL.
@@ -13,13 +18,20 @@ const STEPS: OrderStatus[] = ['review', 'confirmed', 'shipped', 'in_transit', 'd
 export default function StatusJourney({ status }: { status: string | null | undefined }) {
   const current = normalizeOrderStatus(status);
 
-  if (current === 'returned' || current === 'cancelled') {
+  if (current && BRANCHES.includes(current)) {
+    // لون لكل مسار: المرتجع خطر، الملغى محايد، والبيك أب والاستبدال إجراء
+    // قائم بذاته لا فشل — فيأخذان لون التمييز لا لون الخطأ.
+    const tone =
+      current === 'returned'
+        ? { color: 'var(--danger)', glyph: '↩' }
+        : current === 'cancelled'
+        ? { color: 'var(--text-muted)', glyph: '✕' }
+        : current === 'pickup'
+        ? { color: 'var(--accent-dark)', glyph: '⬤' }
+        : { color: 'var(--accent-dark)', glyph: '⇄' };
     return (
-      <span
-        className="inline-flex items-center gap-1.5 text-xs font-bold"
-        style={{ color: current === 'returned' ? 'var(--danger)' : 'var(--text-muted)' }}
-      >
-        <span aria-hidden>{current === 'returned' ? '↩' : '✕'}</span>
+      <span className="inline-flex items-center gap-1.5 text-xs font-bold" style={{ color: tone.color }}>
+        <span aria-hidden>{tone.glyph}</span>
         {ORDER_STATUS_LABELS[current]}
       </span>
     );
