@@ -167,7 +167,10 @@ aside .text-slate-100, aside .text-slate-200 {
 }
 
 /* ── أزرار ذات خلفية ملونة صلبة: نصوصها تبقى بيضاء ────────── */
+[class*="bg-indigo-5"],   [class*="bg-indigo-5"] *,
 [class*="bg-indigo-6"],   [class*="bg-indigo-6"] *,
+[class*="bg-amber-5"],    [class*="bg-amber-5"] *,
+[class*="bg-emerald-5"],  [class*="bg-emerald-5"] *,
 [class*="bg-red-6"],      [class*="bg-red-6"] *,
 [class*="bg-red-5"],      [class*="bg-red-5"] *,
 [class*="bg-emerald-6"],  [class*="bg-emerald-6"] *,
