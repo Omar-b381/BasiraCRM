@@ -90,11 +90,14 @@ for (const file of walk(SRC)) {
     }
 
     // 5. إزالة حلقة التركيز بلا بديل
+    //    focus:outline-none مقبول إذا صحبه أي مؤشر مرئي (حد/حلقة/خلفية)،
+    //    وإلا فالحلقة العامة في index.css هي البديل، لكن الحالة بلا أي
+    //    مؤشر محلي تبقى ملاحظة لأنها تعتمد على القاعدة العامة وحدها.
     if (/focus:outline-none/.test(line)) {
-      const window = lines.slice(index, index + 4).join('\n');
-      if (!/focus:ring|focus-visible:outline|focus-visible:ring/.test(window)) {
-        add(file, n, 'focus-ring-removed', 'إزالة حلقة التركيز بلا بديل مرئي');
-      }
+      const window = lines.slice(index, index + 6).join('\n');
+      const hasLocal =
+        /focus:border-|focus-visible:|focus:ring|focus:bg-|focus-within:/.test(window);
+      if (!hasLocal) add(file, n, 'focus-ring-removed', 'إزالة حلقة التركيز بلا مؤشر محلي');
     }
   });
 }

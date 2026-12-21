@@ -338,3 +338,18 @@ input, select, textarea { border-radius: 12px; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer; }
 button:disabled { opacity: .45; }
 ::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* ── حلقة تركيز عامة ────────────────────────────────────────────
+   كثير من الحقول تكتب focus:outline-none مع تغيير لون الحد فقط، وبعضها
+   يزيل الحلقة دون أي بديل. هذه القاعدة تعطي كل عنصر يُركَّز عليه بلوحة
+   المفاتيح حلقة مرئية، وتتغلّب على outline-none بـ!important لأن صنف
+   Tailwind الخاص بـfocus أقوى في التحديد من :focus-visible. */
+*:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* على الشريط الجانبي الداكن الحلقة بلون فاتح حتى تُرى */
+aside *:focus-visible {
+  outline-color: #FFFFFF !important;
+}
