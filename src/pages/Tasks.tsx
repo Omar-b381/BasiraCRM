@@ -300,6 +300,7 @@ export default function Tasks() {
           {/* Quick Search */}
           <div className="w-full md:w-72 relative">
             <input
+              aria-label="البحث في المهام أو العملاء"
               type="text"
               placeholder="البحث في المهام أو العملاء..."
               value={searchQuery}
@@ -321,6 +322,7 @@ export default function Tasks() {
           <div className="flex items-center gap-1.5">
             <span>الأولوية:</span>
             <select
+              aria-label="تصفية حسب الأولوية"
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
               className="bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-[11px] text-[color:var(--text-secondary)] focus:outline-none focus:border-indigo-500"
@@ -337,6 +339,7 @@ export default function Tasks() {
           <div className="flex items-center gap-1.5">
             <span>نوع المهمة:</span>
             <select
+              aria-label="تصفية حسب نوع المهمة"
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
               className="bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-[11px] text-[color:var(--text-secondary)] focus:outline-none focus:border-indigo-500"

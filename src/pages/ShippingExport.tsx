@@ -63,6 +63,7 @@ function EditableCell({ value, onChange, placeholder, className = '', isHighligh
     return (
       <div className="flex items-center gap-1 min-w-0">
         <input
+          aria-label="تعديل القيمة المدخلة"
           autoFocus
           value={draft}
           onChange={e => setDraft(e.target.value)}
@@ -332,6 +333,7 @@ export default function ShippingExport() {
           </div>
           <div className="flex items-start gap-3">
             <textarea
+              aria-label="أرقام الفواتير المطلوب تصديرها"
               value={invoiceIdsInput}
               onChange={e => setInvoiceIdsInput(e.target.value)}
               placeholder={'أدخل أرقام الفواتير مفصولة بفاصلة أو مسافة\nمثال: 1358, 1456, 1700'}

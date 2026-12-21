@@ -91,7 +91,7 @@ if (findings.length === 0) {
 
 for (const [rule, count] of [...byRule].sort((a, b) => b[1] - a[1])) {
   console.log(`\n${rule}  (${count})`);
-  for (const f of findings.filter(x => x.rule === rule).slice(0, 12)) {
+  for (const f of findings.filter(x => x.rule === rule).slice(0, 60)) {
     console.log(`  ${f.file}:${f.line}  ${f.detail}`);
   }
   const shown = Math.min(12, count);

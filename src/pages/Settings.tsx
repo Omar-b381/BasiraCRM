@@ -876,6 +876,7 @@ export default function Settings() {
             <div className="p-4 bg-[color:var(--bg-app)]/30 border border-[color:var(--border-subtle)] rounded-2xl space-y-3">
               <h3 className="text-xs text-[color:var(--text-heading)] font-bold">إضافة رد سريع جديد</h3>
               <textarea
+                aria-label="نص الرد السريع الجديد"
                 placeholder="مثال: يرجى تزويدنا بالعنوان التفصيلي ورقم الهاتف للتوصيل..."
                 value={newQuickReply}
                 onChange={(e) => setNewQuickReply(e.target.value)}

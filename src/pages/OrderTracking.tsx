@@ -419,6 +419,7 @@ export default function OrderTracking() {
                       <Loader2 className="w-4 h-4 animate-spin mx-auto text-indigo-400" />
                     ) : (
                       <select
+                        aria-label={`حالة الفاتورة ${order.invoice_id}`}
                         value={order.status || 'قيد الانتظار'}
                         onChange={e => handleUpdateSingleStatus(order.invoice_id, e.target.value)}
                         className={`text-xs font-bold px-2.5 py-1 rounded-full border focus:outline-none cursor-pointer transition-colors ${
@@ -532,6 +533,7 @@ export default function OrderTracking() {
                     <tr className="border-b border-[color:var(--border-subtle)]/60 bg-[color:var(--bg-app)]/30 text-xs text-[color:var(--text-secondary)] font-bold">
                       <th className="py-3 px-4 text-center w-12">
                         <input
+                          aria-label="تحديد كل الصفوف"
                           type="checkbox"
                           checked={matchData.length > 0 && matchData.every(r => r.selected)}
                           onChange={e => {
@@ -556,6 +558,7 @@ export default function OrderTracking() {
                         <tr key={index} className={`hover:bg-[color:var(--bg-card)]/20 transition-colors ${!exists ? 'opacity-50 bg-red-950/5' : ''}`}>
                           <td className="py-3 px-4 text-center">
                             <input
+                              aria-label="تحديد هذا الصف"
                               type="checkbox"
                               checked={row.selected}
                               disabled={!exists}
