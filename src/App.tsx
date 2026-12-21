@@ -7,6 +7,7 @@ const WhatsApp = React.lazy(() => import('./pages/WhatsApp'));
 const RFMAnalysis = React.lazy(() => import('./pages/RFMAnalysis'));
 const InvoiceCreate = React.lazy(() => import('./pages/InvoiceCreate'));
 const Settings = React.lazy(() => import('./pages/Settings'));
+const Supplies = React.lazy(() => import('./pages/Supplies'));
 const ShippingExport = React.lazy(() => import('./pages/ShippingExport'));
 const OrderTracking = React.lazy(() => import('./pages/OrderTracking'));
 import Login from './pages/Login';
@@ -141,6 +142,7 @@ export default function App() {
           {hasPermission('edit_invoices') && <Route path="shipping-export" element={<ShippingExport />} />}
           {hasPermission('edit_invoices') && <Route path="order-tracking" element={<OrderTracking />} />}
           {hasPermission('manage_tasks') && <Route path="tasks" element={<Tasks />} />}
+          {hasPermission('edit_invoices') && <Route path="supplies" element={<Supplies />} />}
           {hasPermission('manage_settings') && <Route path="settings" element={<Settings />} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

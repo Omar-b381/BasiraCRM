@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, MessageSquare, Megaphone, BarChart3, Settings, Bot, FileText, Truck, ClipboardCheck, ClipboardList, LogOut } from 'lucide-react';
+import { LayoutDashboard, Users, MessageSquare, Megaphone, BarChart3, Settings, Bot, FileText, Truck, ClipboardCheck, ClipboardList, LogOut, Package } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import TasksBadge from '../tasks/TasksBadge';
 
@@ -17,6 +17,7 @@ export default function Sidebar() {
     { name: 'تصدير الشحن',          path: '/shipping-export',  icon: Truck, requiredPermission: 'edit_invoices' },
     { name: 'متابعة ومطابقة الشحنات', path: '/order-tracking',  icon: ClipboardCheck, requiredPermission: 'edit_invoices' },
     { name: 'المهام والمتابعة',    path: '/tasks',            icon: ClipboardList, requiredPermission: 'manage_tasks' },
+    { name: 'التوريدات والمخزون', path: '/supplies', icon: Package, requiredPermission: 'edit_invoices' },
     { name: 'إعدادات النظام',       path: '/settings',         icon: Settings, requiredPermission: 'manage_settings' },
   ];
 
