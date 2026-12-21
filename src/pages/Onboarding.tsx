@@ -91,7 +91,7 @@ export default function Onboarding() {
           <div
             className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto"
             style={{
-              background: 'linear-gradient(135deg, var(--primary) 0%, #C49A3C 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #8A5300 100%)',
               boxShadow: '0 8px 24px rgba(14,122,95,0.35)',
             }}
           >
@@ -156,7 +156,7 @@ export default function Onboarding() {
             disabled={isLoading}
             className="w-full py-3.5 rounded-2xl font-bold text-xs mt-2 flex items-center justify-center gap-2 transition-all"
             style={{
-              background: 'linear-gradient(135deg, var(--primary) 0%, #C49A3C 100%)',
+              background: 'linear-gradient(135deg, var(--primary) 0%, #8A5300 100%)',
               color: '#FFFFFF',
               boxShadow: '0 4px 16px rgba(14,122,95,0.30)',
             }}

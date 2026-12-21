@@ -12,39 +12,39 @@
 /* ═══════════════════════════════════════════════════════════════
    🎨 لوحة الألوان – مستوحاة من Cloudflare
    ═══════════════════════════════════════════════════════════════
-   #0E7A5F  برتقالي نار  ← اللون الأساسي (Primary Brand)
-   #C49A3C  ذهبي دافئ   ← اللون الثانوي (Accent / Warning)
-   #0C3B2E  كحلي داكن   ← النصوص الداكنة + الشريط الجانبي
+   #2447A8  برتقالي نار  ← اللون الأساسي (Primary Brand)
+   #8A5300  ذهبي دافئ   ← اللون الثانوي (Accent / Warning)
+   #18212B  كحلي داكن   ← النصوص الداكنة + الشريط الجانبي
    #FFFFFF  أبيض ناصع   ← خلفية البطاقات
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
   /* ── الخلفيات ── */
-  --bg-app:        #F6F1E7;          /* خلفية التطبيق – أبيض بارد خفيف */
+  --bg-app:        #F4F6F7;          /* خلفية التطبيق – أبيض بارد خفيف */
   --bg-card:       #FFFFFF;          /* البطاقات – أبيض ناصع */
   --bg-sunken:     #EDE4D3;          /* مناطق متعمقة */
-  --bg-sidebar:    #0C3B2E;          /* الشريط الجانبي – كحلي داكن */
+  --bg-sidebar:    #18212B;          /* الشريط الجانبي – كحلي داكن */
   --bg-sidebar-hover: #11493A;       /* هوفر الشريط الجانبي */
-  --bg-sidebar-active: #0E7A5F;      /* العنصر النشط – برتقالي */
+  --bg-sidebar-active: #2447A8;      /* العنصر النشط – برتقالي */
 
   /* ── الحدود ── */
   --border:        #E3D9C6;
   --border-strong: #CBBFA3;
 
   /* ── الألوان الأساسية للماركة ── */
-  --primary:       #0E7A5F;          /* برتقالي نار */
+  --primary:       #2447A8;          /* برتقالي نار */
   --primary-dark:  #0A5F49;
   --primary-light: #E6F2EC;
   --primary-glow:  rgba(14, 122, 95, 0.20);
 
-  --accent:        #C49A3C;          /* ذهبي دافئ */
+  --accent:        #8A5300;          /* ذهبي دافئ */
   --accent-dark:   #A67F2B;
   --accent-light:  #F7EED8;
   --accent-glow:   rgba(196, 154, 60, 0.20);
 
   /* ── النصوص ── */
-  --text-heading:  #0C3B2E;          /* عناوين – كحلي داكن */
-  --text-body:     #14201B;          /* نص أساسي */
+  --text-heading:  #18212B;          /* عناوين – كحلي داكن */
+  --text-body:     #18212B;          /* نص أساسي */
   --text-secondary:#4A5A52;          /* نص ثانوي */
   --text-muted:    #7A877E;          /* نص خافت */
   --text-sidebar:  rgba(255,255,255,0.75);   /* نصوص الشريط الجانبي */
@@ -129,24 +129,24 @@ input, select, textarea, button, optgroup, option {
    ✨ تدرج النص
    ═══════════════════════════════════════════════════════════════ */
 .text-gradient {
-  background: linear-gradient(135deg, #0E7A5F 0%, #C49A3C 100%);
+  background: linear-gradient(135deg, #2447A8 0%, #8A5300 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   🎯 إصلاح شامل: كل النصوص الفاتحة → #0C3B2E داكن على الخلفية الفاتحة
+   🎯 إصلاح شامل: كل النصوص الفاتحة → #18212B داكن على الخلفية الفاتحة
    ═══════════════════════════════════════════════════════════════ */
 
 /* النصوص الفاتحة كلها تصبح كحلي داكن */
 .text-white,
 .text-gray-100, .text-gray-200,
 .text-slate-100, .text-slate-200 {
-  color: #0C3B2E !important;
+  color: #18212B !important;
 }
 
-/* ── الشريط الجانبي: خلفيته #0C3B2E فنصوصه تبقى بيضاء ──────── */
+/* ── الشريط الجانبي: خلفيته #18212B فنصوصه تبقى بيضاء ──────── */
 aside .text-white,
 aside .text-gray-100, aside .text-gray-200,
 aside .text-slate-100, aside .text-slate-200 {
@@ -174,15 +174,15 @@ aside .text-slate-100, aside .text-slate-200 {
 [class*="hover:bg-slate-8"]:hover,  [class*="hover:bg-gray-8"]:hover,
 [class*="hover:bg-slate-7"]:hover,  [class*="hover:bg-gray-7"]:hover,
 [class*="hover:bg-slate-9"]:hover,  [class*="hover:bg-gray-9"]:hover {
-  color: #0C3B2E !important;
+  color: #18212B !important;
 }
 [class*="hover:bg-slate-8"]:hover *, [class*="hover:bg-gray-8"]:hover *,
 [class*="hover:bg-slate-7"]:hover *, [class*="hover:bg-gray-7"]:hover * {
-  color: #0C3B2E !important;
+  color: #18212B !important;
 }
 
 /* ── ألوان النصوص الملونة: داكنة كافية للقراءة ─────────────── */
-.text-indigo-300, .text-indigo-400 { color: #0E7A5F !important; }
+.text-indigo-300, .text-indigo-400 { color: #2447A8 !important; }
 .text-emerald-400, .text-emerald-500 { color: #059669 !important; }
 .text-amber-400   { color: #B45309 !important; }
 .text-cyan-400    { color: #0369A1 !important; }
@@ -196,7 +196,7 @@ aside .text-slate-100, aside .text-slate-200 {
 /* ── hover:text-white → داكن بدلاً من أبيض ──────────────────── */
 /* الهوفر على الخلفيات الرمادية/السجيل: يصبح نص داكن */
 [class*="hover:text-white"]:not([class*="hover:bg-indigo-6"]):not([class*="hover:bg-red-6"]):not([class*="hover:bg-emerald-6"]):not([class*="hover:bg-amber-6"]):not([class*="hover:bg-orange-6"]):not([class*="hover:bg-green-6"]):hover {
-  color: #0C3B2E !important;
+  color: #18212B !important;
 }
 
 /* استثناء: hover:text-white مع خلفية ملونة صلبة → يبقى أبيض */

@@ -95,7 +95,7 @@ export default function TopBar() {
         {/* حالة قاعدة البيانات */}
         <div
           className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
-          style={{ backgroundColor: '#F6F1E7', border: '1px solid #E3D9C6' }}
+          style={{ backgroundColor: '#F4F6F7', border: '1px solid #E3D9C6' }}
         >
           <Database className="w-4 h-4" style={{ color: '#7A877E' }} />
           <span className="text-[11px] font-semibold" style={{ color: '#4A5A52' }}>قاعدة البيانات:</span>
@@ -105,7 +105,7 @@ export default function TopBar() {
         {/* حالة خادم الـ Webhook */}
         <div
           className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
-          style={{ backgroundColor: '#F6F1E7', border: '1px solid #E3D9C6' }}
+          style={{ backgroundColor: '#F4F6F7', border: '1px solid #E3D9C6' }}
         >
           <Globe className="w-4 h-4" style={{ color: '#7A877E' }} />
           <span className="text-[11px] font-semibold" style={{ color: '#4A5A52' }}>الـ Webhook:</span>
@@ -117,7 +117,7 @@ export default function TopBar() {
           <button
             onClick={() => setShowNotifDropdown(!showNotifDropdown)}
             className="flex items-center justify-center w-10 h-10 rounded-xl hover:bg-gray-100/5 transition-all relative"
-            style={{ backgroundColor: '#F6F1E7', border: '1px solid #E3D9C6' }}
+            style={{ backgroundColor: '#F4F6F7', border: '1px solid #E3D9C6' }}
           >
             <Bell className="w-5 h-5 text-gray-500" />
             {activeAlerts.length > 0 && (
