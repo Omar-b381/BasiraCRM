@@ -94,6 +94,7 @@ export default function InvoiceSearchModal({ isOpen, onClose, onSelect }: Invoic
           <div className="relative">
             <Search className="absolute start-3.5 top-3.5 w-5 h-5 text-[color:var(--text-muted)]" />
             <input
+              aria-label="البحث برقم الفاتورة أو اسم العميل أو الهاتف"
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}

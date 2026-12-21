@@ -102,6 +102,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
       {/* Product Name Input with Autocomplete dropdown */}
       <td className="py-3 px-2 relative" ref={productDropdownRef}>
         <input
+          aria-label="المنتج"
           value={productQuery}
           onChange={(e) => handleProductChange(e.target.value)}
           onFocus={async () => {
@@ -164,6 +165,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
           </div>
         ) : (
           <input
+            aria-label="المقاس أو اللون"
             value={item.variant_name || ''}
             onChange={(e) => onUpdate('variant_name', e.target.value)}
             placeholder="مثال: XL أحمر"
@@ -175,6 +177,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
       {/* Quantity */}
       <td className="py-3 px-2">
         <input
+          aria-label="الكمية"
           type="number"
           min={1}
           value={item.quantity === 0 ? '' : item.quantity}
@@ -187,6 +190,7 @@ function InvoiceItemRow({ item, onUpdate, onRemove }: InvoiceItemRowProps) {
       {/* Unit Price */}
       <td className="py-3 px-2">
         <input
+          aria-label="سعر الوحدة"
           type="number"
           min={0}
           value={item.unit_price === 0 ? '' : item.unit_price}

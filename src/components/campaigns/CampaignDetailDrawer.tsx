@@ -108,6 +108,7 @@ export default function CampaignDetailDrawer({
               <div className="relative w-48">
                 <Search className="w-3.5 h-3.5 absolute start-3 top-2.5 text-[color:var(--text-heading)]0" />
                 <input
+                  aria-label="البحث بالاسم أو الهاتف"
                   type="text"
                   placeholder="ابحث بالاسم أو الهاتف..."
                   value={searchTerm}

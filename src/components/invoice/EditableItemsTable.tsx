@@ -126,6 +126,7 @@ function EditableItemRow({
       {/* Product Name Autocomplete */}
       <td className="py-3 px-2 relative font-sans" ref={productDropdownRef}>
         <input
+          aria-label="المنتج"
           value={productQuery}
           onChange={(e) => handleProductChange(e.target.value)}
           disabled={isDeleted}
@@ -190,6 +191,7 @@ function EditableItemRow({
           </div>
         ) : (
           <input
+            aria-label="المقاس أو اللون"
             value={item.variant_name || ''}
             onChange={(e) => onUpdate('variant_name', e.target.value)}
             disabled={isDeleted}
@@ -202,6 +204,7 @@ function EditableItemRow({
       {/* Quantity */}
       <td className="py-3 px-2 w-24">
         <input
+          aria-label="الكمية"
           type="number"
           min={1}
           value={item.quantity === 0 ? '' : item.quantity}
@@ -214,6 +217,7 @@ function EditableItemRow({
       {/* Unit Price */}
       <td className="py-3 px-2 w-32">
         <input
+          aria-label="سعر الوحدة"
           type="number"
           min={0}
           value={item.unit_price === 0 ? '' : item.unit_price}

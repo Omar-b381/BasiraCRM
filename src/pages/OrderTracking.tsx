@@ -422,7 +422,7 @@ export default function OrderTracking() {
                         aria-label={`حالة الفاتورة ${order.invoice_id}`}
                         value={order.status || 'قيد الانتظار'}
                         onChange={e => handleUpdateSingleStatus(order.invoice_id, e.target.value)}
-                        className={`text-xs font-bold px-2.5 py-1 rounded-full border focus:outline-none cursor-pointer transition-colors ${
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full border focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] cursor-pointer transition-colors ${
                           STATUS_BADGE_STYLES[order.status] || 'bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] border-[color:var(--border-subtle)]'
                         }`}
                       >

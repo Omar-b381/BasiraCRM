@@ -16,6 +16,7 @@ export default function EditCustomerInfoPanel() {
           اسم العميل (غير قابل للتعديل من هنا)
         </label>
         <input
+          aria-label="اسم العميل"
           value={state.customer_name}
           disabled
           className="w-full bg-[color:var(--bg-app)] text-[color:var(--text-muted)] rounded-xl px-4 py-2.5 text-sm border border-[color:var(--border-subtle)] cursor-not-allowed"

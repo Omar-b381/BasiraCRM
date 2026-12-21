@@ -195,6 +195,7 @@ export default function CampaignBuilder({
 
             <div>
               <textarea
+                aria-label="نص الرسالة التسويقية"
                 ref={textareaRef}
                 rows={6}
                 placeholder="اكتب رسالتك التسويقية هنا..."

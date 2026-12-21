@@ -211,6 +211,7 @@ export default function MessageComposer({
       
       {/* مدخل ملف مخفي */}
       <input
+        aria-label="إرفاق ملف"
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
@@ -330,13 +331,14 @@ export default function MessageComposer({
             : 'border-[color:var(--border-subtle)]/80 focus-within:border-indigo-500/50'
         }`}>
           <textarea
+            aria-label="نص الرسالة"
             ref={textareaRef}
             rows={1}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={isInternal ? "اكتب ملاحظة داخلية للفريق..." : "اكتب رسالتك هنا..."}
-            className="w-full bg-transparent border-0 px-4 py-3 text-xs text-[color:var(--text-heading)] focus:outline-none resize-none font-semibold leading-relaxed placeholder-gray-500"
+            className="w-full bg-transparent border-0 px-4 py-3 text-xs text-[color:var(--text-heading)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] resize-none font-semibold leading-relaxed placeholder-gray-500"
             style={{ minHeight: '40px', maxHeight: '120px' }}
           />
         </div>

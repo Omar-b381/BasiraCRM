@@ -91,6 +91,7 @@ export default function OrderHistoryTab({ invoices }: OrderHistoryTabProps) {
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold text-[color:var(--text-secondary)]">تصفية الفواتير:</span>
           <select
+            aria-label="تصفية الفواتير حسب الحالة"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="bg-[color:var(--bg-card)]/50 border border-[color:var(--border-subtle)] text-[11px] text-[color:var(--text-heading)] p-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-orange-500 font-bold"

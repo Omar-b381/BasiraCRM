@@ -41,6 +41,7 @@ export default function CancelInvoiceModal({
         </p>
 
         <textarea
+          aria-label="سبب الإلغاء"
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="سبب الإلغاء (اختياري)..."

@@ -89,6 +89,7 @@ export default function CustomerSelector() {
         <div className="relative mb-4">
           <Search className="absolute start-3 top-3 w-4 h-4 text-[color:var(--text-muted)]" />
           <input
+            aria-label="البحث عن عميل بالاسم أو رقم الهاتف"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث بالاسم أو رقم الهاتف..."
