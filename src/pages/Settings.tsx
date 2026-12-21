@@ -296,8 +296,8 @@ export default function Settings() {
       {/* الهيدر الرئيسي */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">إعدادات النظام والإدارة</h1>
-          <p className="text-gray-400 mt-1 text-xs font-semibold">تكوين خوادم الـ APIs وقاعدة البيانات السحابية، إدارة شؤون الموظفين والصلاحيات، وتعديل الردود السريعة</p>
+          <h1 className="text-2xl font-bold text-[color:var(--text-heading)]">إعدادات النظام والإدارة</h1>
+          <p className="text-[color:var(--text-secondary)] mt-1 text-xs font-semibold">تكوين خوادم الـ APIs وقاعدة البيانات السحابية، إدارة شؤون الموظفين والصلاحيات، وتعديل الردود السريعة</p>
         </div>
         <div className="flex items-center gap-4">
           {saveStatus === 'saving' && (
@@ -326,11 +326,11 @@ export default function Settings() {
       </div>
 
       {/* شريط تبويبات الإعدادات */}
-      <div className="flex border-b border-gray-800 gap-4">
+      <div className="flex border-b border-[color:var(--border-subtle)] gap-4">
         <button
           onClick={() => setActiveTab('api')}
           className={`pb-3 text-xs font-bold transition-all relative ${
-            activeTab === 'api' ? 'text-indigo-400 font-extrabold' : 'text-gray-500 hover:text-gray-400'
+            activeTab === 'api' ? 'text-indigo-400 font-extrabold' : 'text-[color:var(--text-muted)] hover:text-[color:var(--text-secondary)]'
           }`}
         >
           الخوادم واتصالات الـ APIs
@@ -339,7 +339,7 @@ export default function Settings() {
         <button
           onClick={() => setActiveTab('employees')}
           className={`pb-3 text-xs font-bold transition-all relative ${
-            activeTab === 'employees' ? 'text-indigo-400 font-extrabold' : 'text-gray-500 hover:text-gray-400'
+            activeTab === 'employees' ? 'text-indigo-400 font-extrabold' : 'text-[color:var(--text-muted)] hover:text-[color:var(--text-secondary)]'
           }`}
         >
           الموظفون والصلاحيات الأمنية
@@ -348,7 +348,7 @@ export default function Settings() {
         <button
           onClick={() => setActiveTab('replies')}
           className={`pb-3 text-xs font-bold transition-all relative ${
-            activeTab === 'replies' ? 'text-indigo-400 font-extrabold' : 'text-gray-500 hover:text-gray-400'
+            activeTab === 'replies' ? 'text-indigo-400 font-extrabold' : 'text-[color:var(--text-muted)] hover:text-[color:var(--text-secondary)]'
           }`}
         >
           إعدادات الردود السريعة والقوالب
@@ -357,7 +357,7 @@ export default function Settings() {
         <button
           onClick={() => setActiveTab('print')}
           className={`pb-3 text-xs font-bold transition-all relative ${
-            activeTab === 'print' ? 'text-indigo-400 font-extrabold' : 'text-gray-500 hover:text-gray-400'
+            activeTab === 'print' ? 'text-indigo-400 font-extrabold' : 'text-[color:var(--text-muted)] hover:text-[color:var(--text-secondary)]'
           }`}
         >
           هوية الفواتير وإعدادات الطباعة
@@ -373,10 +373,10 @@ export default function Settings() {
           
           {/* Supabase */}
           <section className="glass rounded-3xl p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-800/60 pb-3">
+            <div className="flex items-center justify-between border-b border-[color:var(--border-subtle)]/60 pb-3">
               <div className="flex items-center gap-2.5">
                 <Database className="w-5 h-5 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">اتصال قاعدة البيانات — Supabase</h2>
+                <h2 className="text-sm font-bold text-[color:var(--text-heading)]">اتصال قاعدة البيانات — Supabase</h2>
               </div>
               <Button
                 variant="outline"
@@ -415,9 +415,9 @@ export default function Settings() {
 
           {/* اختيار مزود الخدمة */}
           <section className="glass rounded-3xl p-6 space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-gray-800/60 pb-3">
+            <div className="flex items-center gap-2.5 border-b border-[color:var(--border-subtle)]/60 pb-3">
               <Shield className="w-5 h-5 text-indigo-400" />
-              <h2 className="text-sm font-bold text-white">مزود خدمة الواتساب النشط</h2>
+              <h2 className="text-sm font-bold text-[color:var(--text-heading)]">مزود خدمة الواتساب النشط</h2>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <button
@@ -425,8 +425,8 @@ export default function Settings() {
                 onClick={() => setLocalSettings(s => ({ ...s, activeProvider: 'twilio' }))}
                 className={`p-4 rounded-2xl border flex flex-col items-center gap-2 transition-all ${
                   localSettings.activeProvider === 'twilio'
-                    ? 'bg-emerald-950/20 border-emerald-500/30 text-white font-bold'
-                    : 'bg-transparent border-gray-800/40 text-gray-400 hover:border-gray-800 hover:text-white'
+                    ? 'bg-emerald-950/20 border-emerald-500/30 text-[color:var(--text-heading)] font-bold'
+                    : 'bg-transparent border-[color:var(--border-subtle)]/40 text-[color:var(--text-secondary)] hover:border-[color:var(--border-subtle)] hover:text-[color:var(--text-heading)]'
                 }`}
               >
                 <MessageSquare className="w-6 h-6 text-emerald-400" />
@@ -437,8 +437,8 @@ export default function Settings() {
                 onClick={() => setLocalSettings(s => ({ ...s, activeProvider: 'meta' }))}
                 className={`p-4 rounded-2xl border flex flex-col items-center gap-2 transition-all ${
                   localSettings.activeProvider === 'meta'
-                    ? 'bg-indigo-950/20 border-indigo-500/30 text-white font-bold'
-                    : 'bg-transparent border-gray-800/40 text-gray-400 hover:border-gray-800 hover:text-white'
+                    ? 'bg-indigo-950/20 border-indigo-500/30 text-[color:var(--text-heading)] font-bold'
+                    : 'bg-transparent border-[color:var(--border-subtle)]/40 text-[color:var(--text-secondary)] hover:border-[color:var(--border-subtle)] hover:text-[color:var(--text-heading)]'
                 }`}
               >
                 <Database className="w-6 h-6 text-indigo-400" />
@@ -450,10 +450,10 @@ export default function Settings() {
           {/* Twilio */}
           {localSettings.activeProvider === 'twilio' && (
             <section className="glass rounded-3xl p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-800/60 pb-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--border-subtle)]/60 pb-3">
                 <div className="flex items-center gap-2.5">
                   <MessageSquare className="w-5 h-5 text-emerald-400" />
-                  <h2 className="text-sm font-bold text-white">إعدادات Twilio API</h2>
+                  <h2 className="text-sm font-bold text-[color:var(--text-heading)]">إعدادات Twilio API</h2>
                 </div>
                 <Button
                   variant="outline"
@@ -501,10 +501,10 @@ export default function Settings() {
           {/* Meta Cloud API */}
           {localSettings.activeProvider === 'meta' && (
             <section className="glass rounded-3xl p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-800/60 pb-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--border-subtle)]/60 pb-3">
                 <div className="flex items-center gap-2.5">
                   <Database className="w-5 h-5 text-indigo-400" />
-                  <h2 className="text-sm font-bold text-white">إعدادات Meta WhatsApp Cloud API</h2>
+                  <h2 className="text-sm font-bold text-[color:var(--text-heading)]">إعدادات Meta WhatsApp Cloud API</h2>
                 </div>
                 <Button
                   variant="outline"
@@ -559,10 +559,10 @@ export default function Settings() {
 
           {/* Webhook */}
           <section className="glass rounded-3xl p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-800/60 pb-3">
+            <div className="flex items-center justify-between border-b border-[color:var(--border-subtle)]/60 pb-3">
               <div className="flex items-center gap-2.5">
                 <Laptop className="w-5 h-5 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">خادم استقبال الويب هوك المحلي (Webhook)</h2>
+                <h2 className="text-sm font-bold text-[color:var(--text-heading)]">خادم استقبال الويب هوك المحلي (Webhook)</h2>
               </div>
               <Button
                 variant="outline"
@@ -610,18 +610,18 @@ export default function Settings() {
           
           {/* جدول الموظفين */}
           <div className="md:col-span-2 glass rounded-3xl p-6 space-y-4">
-            <div className="border-b border-gray-800/60 pb-3 flex items-center justify-between">
+            <div className="border-b border-[color:var(--border-subtle)]/60 pb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">قائمة موظفي النظام المسؤولين</h2>
+                <h2 className="text-sm font-bold text-[color:var(--text-heading)]">قائمة موظفي النظام المسؤولين</h2>
               </div>
-              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">صلاحيات وأدوار الموظفين</span>
+              <span className="text-xs text-[color:var(--text-muted)] font-semibold bg-[color:var(--bg-card)]/40 px-3 py-1 rounded-xl">صلاحيات وأدوار الموظفين</span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-end border-collapse">
                 <thead>
-                  <tr className="border-b border-gray-800/60 text-xs text-gray-400 font-semibold">
+                  <tr className="border-b border-[color:var(--border-subtle)]/60 text-xs text-[color:var(--text-secondary)] font-semibold">
                     <th className="pb-3 pe-2">الاسم</th>
                     <th className="pb-3">الدور الوظيفي</th>
                     <th className="pb-3">الصلاحيات الممنوحة</th>
@@ -629,19 +629,19 @@ export default function Settings() {
                     <th className="pb-3 ps-2 text-start">إجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-800/40 text-xs text-gray-300">
+                <tbody className="divide-y divide-gray-800/40 text-xs text-[color:var(--text-secondary)]">
                   {employees.map((emp) => {
                     const isActive = emp.id === activeEmpId;
                     return (
-                      <tr key={emp.id} className="hover:bg-gray-900/10 transition-all">
-                        <td className="py-4 pe-2 font-bold text-white">{emp.name}</td>
+                      <tr key={emp.id} className="hover:bg-[color:var(--bg-card)]/10 transition-all">
+                        <td className="py-4 pe-2 font-bold text-[color:var(--text-heading)]">{emp.name}</td>
                         <td className="py-4 font-semibold text-indigo-300">
                           {emp.role === 'admin' ? 'مدير النظام 👑' : emp.role === 'supervisor' ? 'مشرف 🛡️' : 'موظف دعم 💬'}
                         </td>
                         <td className="py-4 max-w-xs">
                           <div className="flex flex-wrap gap-1">
                             {emp.permissions.map((p, idx) => (
-                              <span key={idx} className="bg-gray-800 text-gray-400 text-[9px] px-1.5 py-0.5 rounded">
+                              <span key={idx} className="bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] text-[9px] px-1.5 py-0.5 rounded">
                                 {p === 'manage_settings' ? 'إعدادات' : p === 'send_messages' ? 'مراسلة' : p === 'view_reports' ? 'تقارير' : p === 'manage_tasks' ? 'مهام' : 'فواتير'}
                               </span>
                             ))}
@@ -653,7 +653,7 @@ export default function Settings() {
                             className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold border ${
                               isActive
                                 ? 'bg-emerald-950/40 text-emerald-400 border-emerald-500/20'
-                                : 'bg-gray-900/30 text-gray-500 border-gray-850 hover:border-gray-700'
+                                : 'bg-[color:var(--bg-card)]/30 text-[color:var(--text-muted)] border-[color:var(--border-subtle)] hover:border-[color:var(--border-strong)]'
                             }`}
                           >
                             {isActive ? 'النشط حالياً' : 'تعيين كنشط'}
@@ -678,9 +678,9 @@ export default function Settings() {
 
           {/* إضافة موظف جديد */}
           <div className="glass rounded-3xl p-6 space-y-4 h-fit">
-            <div className="border-b border-gray-800/60 pb-3 flex items-center gap-2">
+            <div className="border-b border-[color:var(--border-subtle)]/60 pb-3 flex items-center gap-2">
               <Plus className="w-5 h-5 text-indigo-400" />
-              <h3 className="text-xs font-bold text-white">إدخال موظف جديد وتعيين الأدوار</h3>
+              <h3 className="text-xs font-bold text-[color:var(--text-heading)]">إدخال موظف جديد وتعيين الأدوار</h3>
             </div>
 
             <div className="space-y-4">
@@ -707,11 +707,11 @@ export default function Settings() {
               />
 
               <div className="space-y-1">
-                <label className="text-xs text-gray-400 font-bold block">الدور الوظيفي</label>
+                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">الدور الوظيفي</label>
                 <select
                   value={newEmpRole}
                   onChange={(e: any) => setNewEmpRole(e.target.value)}
-                  className="w-full bg-gray-950/40 border border-gray-800/80 rounded-2xl px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)]/80 rounded-2xl px-4 py-2 text-xs text-[color:var(--text-heading)] focus:outline-none focus:border-indigo-500"
                 >
                   <option value="agent">موظف دعم (Agent)</option>
                   <option value="supervisor">مشرف (Supervisor)</option>
@@ -721,7 +721,7 @@ export default function Settings() {
 
               {/* الصلاحيات الممنوحة */}
               <div className="space-y-2">
-                <label className="text-xs text-gray-400 font-bold block">الصلاحيات الأمنية</label>
+                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">الصلاحيات الأمنية</label>
                 <div className="space-y-1.5">
                   {[
                     { key: 'send_messages', label: 'إرسال الرسائل ومتابعة الشات' },
@@ -738,7 +738,7 @@ export default function Settings() {
                         className={`p-2 rounded-xl border text-xs font-bold cursor-pointer transition-all flex items-center justify-between ${
                           hasPerm
                             ? 'bg-indigo-650/15 border-indigo-500/30 text-indigo-455'
-                            : 'bg-gray-950/20 border-gray-850 text-gray-500'
+                            : 'bg-[color:var(--bg-app)]/20 border-[color:var(--border-subtle)] text-[color:var(--text-muted)]'
                         }`}
                       >
                         <span>{p.label}</span>
@@ -770,17 +770,17 @@ export default function Settings() {
           
           {/* القوالب العامة سحابياً في Supabase */}
           <div className="glass rounded-3xl p-6 space-y-4">
-            <div className="border-b border-gray-800/60 pb-3 flex items-center justify-between">
+            <div className="border-b border-[color:var(--border-subtle)]/60 pb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Database className="w-5 h-5 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">قوالب الرسائل السحابية (Supabase)</h2>
+                <h2 className="text-sm font-bold text-[color:var(--text-heading)]">قوالب الرسائل السحابية (Supabase)</h2>
               </div>
-              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">تخزين سحابي مشترك</span>
+              <span className="text-xs text-[color:var(--text-muted)] font-semibold bg-[color:var(--bg-card)]/40 px-3 py-1 rounded-xl">تخزين سحابي مشترك</span>
             </div>
 
             {/* فورم إضافة قالب سحابي */}
-            <div className="p-4 bg-gray-950/30 border border-gray-850 rounded-2xl space-y-3">
-              <h3 className="text-xs text-white font-bold">إضافة قالب سحابي جديد</h3>
+            <div className="p-4 bg-[color:var(--bg-app)]/30 border border-[color:var(--border-subtle)] rounded-2xl space-y-3">
+              <h3 className="text-xs text-[color:var(--text-heading)] font-bold">إضافة قالب سحابي جديد</h3>
               <div className="grid grid-cols-2 gap-3">
                 <Input
                   label="اسم القالب"
@@ -789,11 +789,11 @@ export default function Settings() {
                   onChange={(e) => setNewTemplateName(e.target.value)}
                 />
                 <div className="space-y-1">
-                  <label className="text-xs text-gray-400 font-bold block">التصنيف</label>
+                  <label className="text-xs text-[color:var(--text-secondary)] font-bold block">التصنيف</label>
                   <select
                     value={newTemplateCategory}
                     onChange={(e) => setNewTemplateCategory(e.target.value)}
-                    className="w-full bg-gray-950/40 border border-gray-800/80 rounded-2xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)]/80 rounded-2xl px-3 py-1.5 text-xs text-[color:var(--text-heading)] focus:outline-none focus:border-indigo-500"
                   >
                     <option value="order_confirm">تأكيد طلب (Order)</option>
                     <option value="follow_up">متابعة (Follow Up)</option>
@@ -802,12 +802,12 @@ export default function Settings() {
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-xs text-gray-400 font-bold block">محتوى القالب</label>
+                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">محتوى القالب</label>
                 <textarea
                   placeholder="مرحباً {{name}}، تم شحن طلبك رقم {{order_id}} بقيمة {{total}}..."
                   value={newTemplateContent}
                   onChange={(e) => setNewTemplateContent(e.target.value)}
-                  className="w-full bg-gray-950/40 border border-gray-800/80 focus:border-indigo-500 rounded-2xl px-3 py-2 text-xs text-white outline-none resize-none h-20"
+                  className="w-full bg-[color:var(--bg-app)]/40 border border-[color:var(--border-subtle)]/80 focus:border-indigo-500 rounded-2xl px-3 py-2 text-xs text-[color:var(--text-heading)] outline-none resize-none h-20"
                 />
               </div>
               <Button
@@ -828,15 +828,15 @@ export default function Settings() {
                 </div>
               ) : (
                 dbTemplates.map((template) => (
-                  <div key={template.id} className="p-3.5 bg-gray-900/30 border border-gray-800/60 rounded-2xl flex items-start justify-between gap-4 hover:border-gray-700 transition-all">
+                  <div key={template.id} className="p-3.5 bg-[color:var(--bg-card)]/30 border border-[color:var(--border-subtle)]/60 rounded-2xl flex items-start justify-between gap-4 hover:border-[color:var(--border-strong)] transition-all">
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-white">{template.name}</span>
+                        <span className="text-xs font-bold text-[color:var(--text-heading)]">{template.name}</span>
                         <span className="text-[8px] font-bold bg-indigo-950/40 text-indigo-400 px-2 py-0.5 rounded-full border border-indigo-500/10">
                           {template.category}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-400 font-semibold leading-relaxed mt-1.5">{template.content}</p>
+                      <p className="text-xs text-[color:var(--text-secondary)] font-semibold leading-relaxed mt-1.5">{template.content}</p>
                     </div>
                     <button
                       onClick={() => handleDeleteTemplate(template.id)}
@@ -852,22 +852,22 @@ export default function Settings() {
 
           {/* الردود السريعة المحلية (Local Quick Replies) */}
           <div className="glass rounded-3xl p-6 space-y-4">
-            <div className="border-b border-gray-800/60 pb-3 flex items-center justify-between">
+            <div className="border-b border-[color:var(--border-subtle)]/60 pb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <FileText className="w-5 h-5 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">الردود السريعة للمحادثات (محلية)</h2>
+                <h2 className="text-sm font-bold text-[color:var(--text-heading)]">الردود السريعة للمحادثات (محلية)</h2>
               </div>
-              <span className="text-xs text-gray-500 font-semibold bg-gray-900/40 px-3 py-1 rounded-xl">أدوات مربع الشات</span>
+              <span className="text-xs text-[color:var(--text-muted)] font-semibold bg-[color:var(--bg-card)]/40 px-3 py-1 rounded-xl">أدوات مربع الشات</span>
             </div>
 
             {/* فورم إضافة رد سريع محلي */}
-            <div className="p-4 bg-gray-950/30 border border-gray-850 rounded-2xl space-y-3">
-              <h3 className="text-xs text-white font-bold">إضافة رد سريع جديد</h3>
+            <div className="p-4 bg-[color:var(--bg-app)]/30 border border-[color:var(--border-subtle)] rounded-2xl space-y-3">
+              <h3 className="text-xs text-[color:var(--text-heading)] font-bold">إضافة رد سريع جديد</h3>
               <textarea
                 placeholder="مثال: يرجى تزويدنا بالعنوان التفصيلي ورقم الهاتف للتوصيل..."
                 value={newQuickReply}
                 onChange={(e) => setNewQuickReply(e.target.value)}
-                className="w-full bg-gray-955/40 border border-gray-800/80 focus:border-indigo-500 rounded-2xl px-3 py-2 text-xs text-white outline-none resize-none h-16"
+                className="w-full bg-[color:var(--bg-card)]/40 border border-[color:var(--border-subtle)]/80 focus:border-indigo-500 rounded-2xl px-3 py-2 text-xs text-[color:var(--text-heading)] outline-none resize-none h-16"
               />
               <Button
                 onClick={handleAddQuickReply}
@@ -882,8 +882,8 @@ export default function Settings() {
             {/* قائمة الردود السريعة */}
             <div className="space-y-3 max-h-[500px] overflow-y-auto">
               {quickReplies.map((reply, idx) => (
-                <div key={idx} className="p-3 bg-gray-900/30 border border-gray-800/60 rounded-2xl flex items-center justify-between gap-4">
-                  <p className="text-xs text-gray-300 font-semibold leading-relaxed flex-1">{reply}</p>
+                <div key={idx} className="p-3 bg-[color:var(--bg-card)]/30 border border-[color:var(--border-subtle)]/60 rounded-2xl flex items-center justify-between gap-4">
+                  <p className="text-xs text-[color:var(--text-secondary)] font-semibold leading-relaxed flex-1">{reply}</p>
                   <button
                     onClick={() => handleDeleteQuickReply(idx)}
                     className="p-1.5 text-red-400 hover:bg-red-500/15 rounded-lg transition-all shrink-0"
@@ -893,7 +893,7 @@ export default function Settings() {
                 </div>
               ))}
               {quickReplies.length === 0 && (
-                <p className="text-center text-gray-500 text-xs py-4">لا توجد ردود سريعة مضافة</p>
+                <p className="text-center text-[color:var(--text-muted)] text-xs py-4">لا توجد ردود سريعة مضافة</p>
               )}
             </div>
 
@@ -908,9 +908,9 @@ export default function Settings() {
       {activeTab === 'print' && (
         <div className="max-w-4xl mx-auto space-y-6">
           <section className="glass rounded-3xl p-6 space-y-6">
-            <div className="flex items-center gap-2.5 border-b border-gray-800/60 pb-3">
+            <div className="flex items-center gap-2.5 border-b border-[color:var(--border-subtle)]/60 pb-3">
               <Laptop className="w-5 h-5 text-indigo-400" />
-              <h2 className="text-sm font-bold text-white">تفاصيل هوية الشركة المطبوعة على الفواتير</h2>
+              <h2 className="text-sm font-bold text-[color:var(--text-heading)]">تفاصيل هوية الشركة المطبوعة على الفواتير</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -953,7 +953,7 @@ export default function Settings() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs text-gray-400 font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
+              <label className="text-xs text-[color:var(--text-secondary)] font-bold block mb-1">الشروط والأحكام / نص التذييل</label>
               <textarea
                 value={localSettings.printSettings?.termsText || ''}
                 onChange={(e) => setLocalSettings(s => ({
@@ -961,21 +961,21 @@ export default function Settings() {
                   printSettings: { ...s.printSettings!, termsText: e.target.value }
                 }))}
                 placeholder="اكتب الشروط أو رسالة شكر للعملاء هنا..."
-                className="w-full bg-slate-950/50 border border-slate-800 text-white rounded-2xl px-4 py-3 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold h-24 resize-none"
+                className="w-full bg-[color:var(--bg-app)]/50 border border-[color:var(--border-subtle)] text-[color:var(--text-heading)] rounded-2xl px-4 py-3 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold h-24 resize-none"
               />
             </div>
 
             {/* إعدادات الشعار وحجم الورق */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-gray-800/40">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-[color:var(--border-subtle)]/40">
               <div className="space-y-4">
-                <label className="text-xs text-gray-400 font-bold block">شعار الشركة (Company Logo)</label>
+                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">شعار الشركة (Company Logo)</label>
                 <div className="flex items-center gap-4">
                   {localSettings.printSettings?.companyLogo ? (
                     <div className="relative group shrink-0">
                       <img
                         src={localSettings.printSettings.companyLogo}
                         alt="Logo Preview"
-                        className="w-20 h-20 object-contain rounded-2xl bg-white p-2 border border-gray-800"
+                        className="w-20 h-20 object-contain rounded-2xl bg-white p-2 border border-[color:var(--border-subtle)]"
                       />
                       <button
                         type="button"
@@ -983,14 +983,14 @@ export default function Settings() {
                           ...s,
                           printSettings: { ...s.printSettings!, companyLogo: '' }
                         }))}
-                        className="absolute -top-1.5 -end-1.5 bg-red-650 hover:bg-red-700 text-white rounded-full p-1 transition-all shadow-md"
+                        className="absolute -top-1.5 -end-1.5 bg-red-650 hover:bg-red-700 text-[color:var(--text-heading)] rounded-full p-1 transition-all shadow-md"
                         title="حذف الشعار"
                       >
                         <XCircle className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   ) : (
-                    <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-gray-800 flex items-center justify-center text-gray-600">
+                    <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-[color:var(--border-subtle)] flex items-center justify-center text-[color:var(--text-muted)]">
                       <Plus className="w-6 h-6" />
                     </div>
                   )}
@@ -1005,19 +1005,19 @@ export default function Settings() {
                     />
                     <label
                       htmlFor="logo-upload-input"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-all shadow-lg shadow-indigo-600/15"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-[color:var(--text-heading)] text-xs font-bold cursor-pointer transition-all shadow-lg shadow-indigo-600/15"
                     >
                       اختر صورة الشعار
                     </label>
-                    <p className="text-xs text-gray-500">صيغ مدعومة: PNG, JPG, WebP. يفضل مقاس مربع أو مستطيل صغير.</p>
+                    <p className="text-xs text-[color:var(--text-muted)]">صيغ مدعومة: PNG, JPG, WebP. يفضل مقاس مربع أو مستطيل صغير.</p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <label className="text-xs text-gray-400 font-bold block">خيارات الطباعة الإضافية</label>
+                <label className="text-xs text-[color:var(--text-secondary)] font-bold block">خيارات الطباعة الإضافية</label>
                 <div className="space-y-3">
-                  <label className="flex items-center gap-2.5 text-xs text-gray-300 cursor-pointer font-semibold">
+                  <label className="flex items-center gap-2.5 text-xs text-[color:var(--text-secondary)] cursor-pointer font-semibold">
                     <input
                       type="checkbox"
                       checked={localSettings.printSettings?.showLogo !== false}
@@ -1025,20 +1025,20 @@ export default function Settings() {
                         ...s,
                         printSettings: { ...s.printSettings!, showLogo: e.target.checked }
                       }))}
-                      className="w-4 h-4 rounded border-gray-800 bg-slate-950 text-indigo-600 focus:ring-0 focus:ring-offset-0"
+                      className="w-4 h-4 rounded border-[color:var(--border-subtle)] bg-[color:var(--bg-app)] text-indigo-600 focus:ring-0 focus:ring-offset-0"
                     />
                     عرض الشعار على الفاتورة المطبوعة
                   </label>
 
                   <div className="space-y-1">
-                    <label className="text-xs text-gray-400 font-bold block">مقاس الورق الافتراضي</label>
+                    <label className="text-xs text-[color:var(--text-secondary)] font-bold block">مقاس الورق الافتراضي</label>
                     <select
                       value={localSettings.printSettings?.paperSize || 'A4'}
                       onChange={(e) => setLocalSettings(s => ({
                         ...s,
                         printSettings: { ...s.printSettings!, paperSize: e.target.value as any }
                       }))}
-                      className="w-full max-w-[200px] bg-slate-950/60 border border-slate-800 text-white rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold"
+                      className="w-full max-w-[200px] bg-[color:var(--bg-app)]/60 border border-[color:var(--border-subtle)] text-[color:var(--text-heading)] rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigo-500 transition-all font-semibold"
                     >
                       <option value="A4">A4 (افتراضي)</option>
                       <option value="A5">A5</option>
