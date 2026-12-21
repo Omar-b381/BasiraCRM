@@ -71,8 +71,20 @@ function EditableCell({ value, onChange, placeholder, className = '', isHighligh
           className="flex-1 min-w-0 bg-[color:var(--bg-card)] border border-indigo-500 text-[color:var(--text-heading)] text-xs px-2 py-1 rounded-lg outline-none"
           placeholder={placeholder}
         />
-        <button onClick={commit}  className="text-emerald-400 hover:text-emerald-300 shrink-0"><Check className="w-3.5 h-3.5" /></button>
-        <button onClick={cancel}  className="text-red-400 hover:text-red-300 shrink-0"><X className="w-3.5 h-3.5" /></button>
+        <button
+          onClick={commit}
+          aria-label="حفظ التعديل"
+          className="text-emerald-400 hover:text-emerald-300 shrink-0"
+        >
+          <Check className="w-3.5 h-3.5" />
+        </button>
+        <button
+          onClick={cancel}
+          aria-label="إلغاء التعديل"
+          className="text-red-400 hover:text-red-300 shrink-0"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
       </div>
     );
   }

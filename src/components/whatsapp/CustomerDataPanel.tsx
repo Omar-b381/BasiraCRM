@@ -308,6 +308,7 @@ export default function CustomerDataPanel({
               className="flex-1 bg-[color:var(--bg-card)]/40 border border-[color:var(--border-subtle)] focus:border-indigo-500/50 rounded-xl px-2.5 py-1.5 text-xs text-[color:var(--text-heading)] placeholder-gray-600 resize-none leading-relaxed outline-none"
             />
             <button
+              aria-label="حفظ الملاحظة"
               onClick={handleSaveNote}
               disabled={isSavingNote || !newNote.trim()}
               className="p-2 bg-indigo-600 hover:bg-indigo-500 disabled:bg-[color:var(--bg-sunken)] disabled:text-[color:var(--text-muted)] text-white rounded-xl transition-all shrink-0 active:scale-95 flex items-center justify-center"

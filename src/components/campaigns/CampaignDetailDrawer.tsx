@@ -56,6 +56,7 @@ export default function CampaignDetailDrawer({
           </div>
           
           <button 
+            aria-label="إغلاق تفاصيل الحملة"
             onClick={onClose}
             className="p-2 bg-white/5 hover:bg-white/10 text-[color:var(--text-secondary)] hover:text-white rounded-xl transition-all border border-white/5"
           >

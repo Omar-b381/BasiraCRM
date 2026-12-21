@@ -305,6 +305,7 @@ export default function TaskForm({
             />
             {selectedCustomerId ? (
               <button
+                aria-label="مسح العميل المحدد"
                 type="button"
                 onClick={handleClearCustomer}
                 className="absolute start-3 top-1/2 -translate-y-1/2 text-[color:var(--text-secondary)] hover:text-[color:#B02A25] bg-[color:var(--bg-sunken)]/40 hover:bg-[color:var(--bg-sunken)] p-0.5 rounded-lg transition-all"

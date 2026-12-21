@@ -27,6 +27,10 @@ function walk(dir, files = []) {
 }
 
 const findings = [];
+// موضع بداية السطر الحالي داخل نص الملف
+function lineStart(text, index) {
+  return text.lastIndexOf('\n', text.split('\n').slice(0, index).join('\n').length) + 1;
+}
 const add = (file, line, rule, detail) =>
   findings.push({ file: relative(ROOT, file), line, rule, detail });
 
@@ -54,11 +58,25 @@ for (const file of walk(SRC)) {
     }
 
     // 3. زر أيقونة فقط بلا اسم مقروء
+    //    يُقرأ الزر كاملًا حتى </button>، مع تجاهل مكوّنات الأيقونات: أي حرف
+    //    أو رمز تعبيري متبقٍّ يعني أن للزر اسمًا، وكذلك children و{...props}
+    //    في المكوّنات العامة، و<span className="sr-only">.
     if (/<button\b/.test(line)) {
-      const window = lines.slice(index, index + 8).join('\n');
-      const hasName = /aria-label=|aria-labelledby=|title=/.test(window);
-      const hasText = />\s*[A-Za-z\u0600-\u06FF]/.test(window.replace(/<Icon[^>]*>/g, ''));
-      if (!hasName && !hasText) add(file, n, 'button-without-name', 'زر بلا اسم مقروء');
+      const startIdx = text.indexOf('<button', lineStart(text, index));
+      const closeIdx = text.indexOf('</button>', startIdx);
+      const body = closeIdx === -1 ? '' : text.slice(startIdx, closeIdx + 9);
+      const attrs = body.slice(0, body.indexOf('>') + 1);
+      const children = body
+        .slice(body.indexOf('>') + 1, body.length - 9)
+        .replace(/<[A-Z][\w.]*[^>]*?\/>/g, '')      // أيقونات مكوّنات
+        .replace(/<span[^>]*sr-only[^>]*>[\s\S]*?<\/span>/g, 'نص')
+        .replace(/\{\s*\.\.\.\w+\s*\}/g, 'props')  // {...props}
+        .replace(/\{\s*children\s*\}/g, 'children')
+        .replace(/\{[\s\S]*?\}/g, 'x');            // تعبيرات أخرى: نفترض وجود نص
+      const named =
+        /aria-label=|aria-labelledby=|title=/.test(attrs) ||
+        /[A-Za-z\u0600-\u06FF\u{1F300}-\u{1FAFF}]/u.test(children);
+      if (!named) add(file, n, 'button-without-name', 'زر بلا اسم مقروء');
     }
 
     // 4. حقل بلا تسمية

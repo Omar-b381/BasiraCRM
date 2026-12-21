@@ -81,6 +81,7 @@ export default function InvoiceSearchModal({ isOpen, onClose, onSelect }: Invoic
         <div className="flex items-center justify-between px-6 py-4 border-b border-[color:var(--border-subtle)]">
           <h3 className="text-lg font-semibold text-[color:var(--text-heading)]">بحث عن فاتورة سابقة لإعادة طباعتها</h3>
           <button
+            aria-label="إغلاق البحث عن فاتورة"
             onClick={onClose}
             className="p-1.5 text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)] bg-[color:var(--bg-sunken)] hover:bg-[color:var(--bg-sunken)] rounded-lg transition-colors"
           >

@@ -53,6 +53,7 @@ export default function InvoicePreviewModal({
             <h3 className="text-lg font-semibold text-[color:var(--text-heading)]">معاينة قبل الطباعة والتصدير</h3>
           </div>
           <button
+            aria-label="إغلاق معاينة الفاتورة"
             onClick={onClose}
             className="p-1.5 text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)] bg-[color:var(--bg-sunken)] hover:bg-[color:var(--bg-sunken)] rounded-lg transition-colors"
           >
