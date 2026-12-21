@@ -284,3 +284,28 @@ button { transition: transform .12s ease, box-shadow .12s ease, background-color
 button:active { transform: translateY(1px); }
 input, select, textarea { border-radius: 12px; }
 :focus-visible { outline: 3px solid rgba(196,154,60,.55); outline-offset: 2px; }
+
+/* ═══ نظام واجهة مؤسسي (ERP) — جداول وبطاقات وشريط أدوات موحد ═══ */
+.erp-page { padding: 28px 32px 48px; max-width: 1440px; margin-inline: auto; }
+.erp-crumb { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+.erp-title { font-size: 26px; font-weight: 900; color: var(--text-heading); line-height: 1.2; }
+.erp-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.erp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); }
+.erp-kpi { padding: 18px 20px; }
+.erp-kpi .label { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+.erp-kpi .value { font-size: 28px; font-weight: 900; color: var(--text-heading); line-height: 1.25; }
+.erp-kpi .hint { font-size: 12px; color: var(--text-secondary); }
+.erp-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); }
+.erp-tab { padding: 10px 18px; font-size: 14px; font-weight: 800; color: var(--text-secondary); border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; cursor: pointer; }
+.erp-tab.active { color: var(--primary-dark); border-bottom-color: var(--primary); }
+.erp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.erp-table th { text-align: start; font-size: 12px; font-weight: 800; color: var(--text-muted); padding: 12px 16px; border-bottom: 2px solid var(--border); background: var(--bg-sunken); position: sticky; top: 0; }
+.erp-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-body); }
+.erp-table tbody tr:hover { background: #FBF7EE; }
+.erp-input { width: 100%; border: 1px solid var(--border-strong); border-radius: 10px; padding: 9px 12px; font-size: 14px; background: #fff; color: var(--text-body); }
+.erp-input:focus { border-color: var(--primary); outline: 3px solid rgba(14,122,95,.15); }
+.erp-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; font-weight: 800; font-size: 14px; padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer; box-shadow: var(--shadow-primary); }
+.erp-btn:hover { background: var(--primary-dark); }
+.erp-btn-ghost { background: #fff; color: var(--text-heading); border: 1px solid var(--border-strong); box-shadow: none; }
+.erp-empty { padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 14px; font-weight: 700; }
+.erp-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }

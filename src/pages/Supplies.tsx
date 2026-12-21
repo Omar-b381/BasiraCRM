@@ -104,130 +104,200 @@ export default function Supplies() {
     if (!itemError) load();
   };
   const lowStock = variants.filter((v) => (v.stock_quantity ?? 0) <= 5);
-  const inputCls = 'w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white';
+  const [tab, setTab] = useState<'suppliers' | 'purchases' | 'payments' | 'stock'>('suppliers');
+  const totalDue = Object.values(balances).reduce((a, b) => a + Math.max(0, b), 0);
+  const totalPurchases = purchases.reduce((a, r) => a + Number(r.total || 0), 0);
+  const stockUnits = variants.reduce((a, v) => a + Number(v.stock_quantity || 0), 0);
+  const fmt = (n: number) => n.toLocaleString('ar-EG');
+  const tabs = [
+    { id: 'suppliers', label: 'الموردون' },
+    { id: 'purchases', label: 'فواتير الشراء' },
+    { id: 'payments', label: 'المدفوعات والمرتجعات' },
+    { id: 'stock', label: 'المخزون والحركات' },
+  ] as const;
+
   return (
-    <div dir="rtl" className="p-6 space-y-6">
-      <h1 className="text-2xl font-black">التوريدات والمخزون</h1>
-      {msg && <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 text-sm font-semibold">{msg}</div>}
-
-      <section className="bg-white rounded-2xl border p-4 space-y-3">
-        <h2 className="font-bold">مورد جديد</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input aria-label="اسم المورد" className={inputCls} placeholder="اسم المورد" value={supplierName} onChange={(e) => setSupplierName(e.target.value)} />
-          <input aria-label="موبايل المورد" className={inputCls} placeholder="الموبايل" value={supplierPhone} onChange={(e) => setSupplierPhone(e.target.value)} />
-          <button onClick={addSupplier} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>إضافة مورد</button>
+    <div dir="rtl" className="erp-page">
+      <div className="erp-crumb">بصيرة / العمليات / التوريدات</div>
+      <div className="flex items-end justify-between flex-wrap gap-4 mb-6">
+        <div>
+          <h1 className="erp-title">التوريدات والمخزون</h1>
+          <p className="erp-sub">الموردون وفواتير الشراء والأرصدة المستحقة وحركة المخزون في مكان واحد</p>
         </div>
-        <ul className="text-sm space-y-1">
-          {suppliers.map((s) => (
-            <li key={s.id} className="flex justify-between border-b py-1">
-              <span>{s.name} {s.phone ? `· ${s.phone}` : ''}</span>
-              <span className="font-bold">المستحق له: {(balances[s.id] || 0).toLocaleString('ar-EG')} ج</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <button className="erp-btn" onClick={() => setTab('purchases')}>+ فاتورة شراء جديدة</button>
+      </div>
 
-      <section className="bg-white rounded-2xl border p-4 space-y-3">
-        <h2 className="font-bold">فاتورة شراء جديدة (استلام)</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <select aria-label="المورد" className={inputCls} value={form.supplierId} onChange={(e) => setForm({ ...form, supplierId: e.target.value })}>
-            <option value="">اختر المورد</option>
-            {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-          <select aria-label="المنتج" className={inputCls} value={form.variantId} onChange={(e) => setForm({ ...form, variantId: e.target.value })}>
-            <option value="">اختر المنتج</option>
-            {variants.map((v) => <option key={v.id} value={v.id}>{v.product_name} - {v.variant_name} (مخزون {v.stock_quantity ?? 0})</option>)}
-          </select>
-          <input aria-label="رقم فاتورة المورد" className={inputCls} placeholder="رقم فاتورة المورد (اختياري)" value={form.invoiceNumber} onChange={(e) => setForm({ ...form, invoiceNumber: e.target.value })} />
-          <input aria-label="الكمية" type="number" min="1" className={inputCls} placeholder="الكمية" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
-          <input aria-label="سعر تكلفة القطعة" type="number" min="0" className={inputCls} placeholder="سعر تكلفة القطعة" value={form.unitCost} onChange={(e) => setForm({ ...form, unitCost: e.target.value })} />
-          <input aria-label="المدفوع الآن" type="number" min="0" className={inputCls} placeholder="المدفوع الآن (الباقي آجل)" value={form.paid} onChange={(e) => setForm({ ...form, paid: e.target.value })} />
-        </div>
-        <button onClick={receivePurchase} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>استلام وتسجيل الفاتورة</button>
-      </section>
+      {msg && <div className="erp-card" style={{ padding: '12px 16px', marginBottom: 16, borderColor: 'var(--accent)', background: 'var(--accent-light)', fontWeight: 700, fontSize: 14 }}>{msg}</div>}
 
-      <section className="bg-white rounded-2xl border p-4 space-y-3">
-        <h2 className="font-bold">دفعة لمورد</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <select aria-label="المورد للدفع" className={inputCls} value={payForm.supplierId} onChange={(e) => setPayForm({ ...payForm, supplierId: e.target.value })}>
-            <option value="">اختر المورد</option>
-            {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-          <input aria-label="قيمة الدفعة" type="number" min="0" className={inputCls} placeholder="قيمة الدفعة" value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
-          <button onClick={paySupplier} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>تسجيل الدفعة</button>
-        </div>
-      </section>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="erp-card erp-kpi"><div className="label">الموردون النشطون</div><div className="value">{fmt(suppliers.length)}</div><div className="hint">مورد مسجل في النظام</div></div>
+        <div className="erp-card erp-kpi"><div className="label">المستحق للموردين</div><div className="value">{fmt(totalDue)} ج</div><div className="hint">إجمالي الآجل غير المسدد</div></div>
+        <div className="erp-card erp-kpi"><div className="label">مشتريات مسجلة</div><div className="value">{fmt(totalPurchases)} ج</div><div className="hint">{fmt(purchases.length)} فاتورة شراء</div></div>
+        <div className="erp-card erp-kpi"><div className="label">وحدات بالمخزون</div><div className="value">{fmt(stockUnits)}</div><div className="hint">{lowStock.length > 0 ? `${fmt(lowStock.length)} منتج يحتاج إعادة طلب` : 'لا يوجد مخزون منخفض'}</div></div>
+      </div>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border p-4">
-          <h2 className="font-bold mb-2">آخر فواتير الشراء</h2>
-          <ul className="text-sm space-y-1">
-            {purchases.map((p) => (
-              <li key={p.id} className="flex justify-between border-b py-1">
-                <span>{p.suppliers?.name || 'مورد'} {p.invoice_number ? `· ${p.invoice_number}` : ''}</span>
-                <span className="font-bold">{Number(p.total).toLocaleString('ar-EG')} ج</span>
-              </li>
-            ))}
-            {purchases.length === 0 && <li className="text-slate-500">لسه مفيش فواتير شراء</li>}
-          </ul>
-        </div>
-        <div className="bg-white rounded-2xl border p-4">
-          <h2 className="font-bold mb-2">آخر حركات المخزون</h2>
-          <ul className="text-sm space-y-1">
-            {movements.map((m) => (
-              <li key={m.id} className="flex justify-between border-b py-1">
-                <span>{m.movement_type}</span>
-                <span className="font-bold">{m.quantity > 0 ? '+' : ''}{m.quantity}</span>
-              </li>
-            ))}
-            {movements.length === 0 && <li className="text-slate-500">لسه مفيش حركات مخزون</li>}
-          </ul>
-        </div>
-      </section>
+      <div className="erp-tabs mb-5" role="tablist">
+        {tabs.map((x) => (
+          <button key={x.id} role="tab" aria-selected={tab === x.id} className={`erp-tab ${tab === x.id ? 'active' : ''}`} onClick={() => setTab(x.id)}>{x.label}</button>
+        ))}
+      </div>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border p-4 space-y-3">
-          <h2 className="font-bold">دفعة عميل على فاتورة</h2>
-          <div className="grid grid-cols-3 gap-2">
-            <input aria-label="رقم الفاتورة" className={inputCls} placeholder="رقم الفاتورة" value={custPay.invoiceId} onChange={(e) => setCustPay({ ...custPay, invoiceId: e.target.value })} />
-            <input aria-label="قيمة دفعة العميل" type="number" min="0" className={inputCls} placeholder="القيمة" value={custPay.amount} onChange={(e) => setCustPay({ ...custPay, amount: e.target.value })} />
-            <select aria-label="طريقة الدفع" className={inputCls} value={custPay.method} onChange={(e) => setCustPay({ ...custPay, method: e.target.value })}>
-              <option value="cash">كاش</option><option value="instapay">إنستاباي</option>
-              <option value="card">بطاقة</option><option value="bank">تحويل بنكي</option><option value="cod">عند الاستلام</option>
-            </select>
+      {tab === 'suppliers' && (
+        <div className="space-y-5">
+          <div className="erp-card" style={{ padding: 20 }}>
+            <h2 className="font-black mb-3">مورد جديد</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input aria-label="اسم المورد" className="erp-input" placeholder="اسم المورد" value={supplierName} onChange={(e) => setSupplierName(e.target.value)} />
+              <input aria-label="موبايل المورد" className="erp-input" placeholder="الموبايل" value={supplierPhone} onChange={(e) => setSupplierPhone(e.target.value)} />
+              <button onClick={addSupplier} className="erp-btn" style={{ justifyContent: 'center' }}>إضافة مورد</button>
+            </div>
           </div>
-          <button onClick={recordCustomerPayment} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>تسجيل الدفعة</button>
-          <ul className="text-sm space-y-1">
-            {payments.map((pay) => <li key={pay.id} className="flex justify-between border-b py-1"><span>فاتورة {pay.invoice_id ?? '—'} · {pay.method}</span><span className="font-bold">{Number(pay.amount).toLocaleString('ar-EG')} ج</span></li>)}
-            {payments.length === 0 && <li className="text-slate-500">لسه مفيش دفعات مسجلة</li>}
-          </ul>
-        </div>
-        <div className="bg-white rounded-2xl border p-4 space-y-3">
-          <h2 className="font-bold">مرتجع عميل</h2>
-          <div className="grid grid-cols-2 gap-2">
-            <input aria-label="رقم فاتورة المرتجع" className={inputCls} placeholder="رقم الفاتورة (اختياري)" value={retForm.invoiceId} onChange={(e) => setRetForm({ ...retForm, invoiceId: e.target.value })} />
-            <select aria-label="المنتج المرتجع" className={inputCls} value={retForm.variantId} onChange={(e) => setRetForm({ ...retForm, variantId: e.target.value })}>
-              <option value="">اختر المنتج</option>
-              {variants.map((v) => <option key={v.id} value={v.id}>{v.product_name} - {v.variant_name}</option>)}
-            </select>
-            <input aria-label="كمية المرتجع" type="number" min="1" className={inputCls} placeholder="الكمية" value={retForm.quantity} onChange={(e) => setRetForm({ ...retForm, quantity: e.target.value })} />
-            <input aria-label="قيمة الاسترداد" type="number" min="0" className={inputCls} placeholder="قيمة الاسترداد" value={retForm.refund} onChange={(e) => setRetForm({ ...retForm, refund: e.target.value })} />
+          <div className="erp-card" style={{ overflow: 'hidden' }}>
+            {suppliers.length === 0 ? <div className="erp-empty">لسه مفيش موردين — ضيف أول مورد من النموذج اللي فوق</div> : (
+              <table className="erp-table">
+                <thead><tr><th>المورد</th><th>الموبايل</th><th>المستحق له</th><th>الحالة</th></tr></thead>
+                <tbody>
+                  {suppliers.map((s) => (
+                    <tr key={s.id}>
+                      <td style={{ fontWeight: 800 }}>{s.name}</td>
+                      <td dir="ltr" style={{ textAlign: 'start' }}>{s.phone || '—'}</td>
+                      <td style={{ fontWeight: 900 }}>{fmt(balances[s.id] || 0)} ج</td>
+                      <td>{(balances[s.id] || 0) > 0
+                        ? <span className="erp-badge" style={{ background: 'var(--accent-light)', color: 'var(--accent-dark)' }}>له مستحقات</span>
+                        : <span className="erp-badge" style={{ background: 'var(--primary-light)', color: 'var(--primary-dark)' }}>مسدد</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
-          <button onClick={recordReturn} className="rounded-xl px-4 py-2 font-bold text-white" style={{ background: 'var(--primary)' }}>تسجيل المرتجع وإرجاع المخزون</button>
-          <ul className="text-sm space-y-1">
-            {returnsList.map((r) => <li key={r.id} className="flex justify-between border-b py-1"><span>مرتجع {r.id} · {r.status}</span><span className="font-bold">{Number(r.refund_amount).toLocaleString('ar-EG')} ج</span></li>)}
-            {returnsList.length === 0 && <li className="text-slate-500">لسه مفيش مرتجعات</li>}
-          </ul>
+          <div className="erp-card" style={{ padding: 20 }}>
+            <h2 className="font-black mb-3">دفعة لمورد</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <select aria-label="المورد للدفع" className="erp-input" value={payForm.supplierId} onChange={(e) => setPayForm({ ...payForm, supplierId: e.target.value })}>
+                <option value="">اختر المورد</option>
+                {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+              </select>
+              <input aria-label="قيمة الدفعة" type="number" min="0" className="erp-input" placeholder="قيمة الدفعة" value={payForm.amount} onChange={(e) => setPayForm({ ...payForm, amount: e.target.value })} />
+              <button onClick={paySupplier} className="erp-btn" style={{ justifyContent: 'center' }}>تسجيل الدفعة</button>
+            </div>
+          </div>
         </div>
-      </section>
+      )}
 
-      {lowStock.length > 0 && (
-        <section className="bg-red-50 border border-red-300 rounded-2xl p-4">
-          <h2 className="font-bold mb-2">⚠ مخزون منخفض (5 أو أقل) — وقت إعادة الطلب</h2>
-          <ul className="text-sm space-y-1">
-            {lowStock.map((v) => <li key={v.id} className="flex justify-between"><span>{v.product_name} - {v.variant_name}</span><span className="font-bold">{v.stock_quantity ?? 0}</span></li>)}
-          </ul>
-        </section>
+      {tab === 'purchases' && (
+        <div className="space-y-5">
+          <div className="erp-card" style={{ padding: 20 }}>
+            <h2 className="font-black mb-1">استلام فاتورة شراء</h2>
+            <p className="erp-sub" style={{ marginBottom: 14 }}>الاستلام يزود المخزون ويحدث سعر التكلفة ويسجل المستحق للمورد في خطوة واحدة</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <select aria-label="المورد" className="erp-input" value={form.supplierId} onChange={(e) => setForm({ ...form, supplierId: e.target.value })}>
+                <option value="">اختر المورد</option>
+                {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+              </select>
+              <select aria-label="المنتج" className="erp-input" value={form.variantId} onChange={(e) => setForm({ ...form, variantId: e.target.value })}>
+                <option value="">اختر المنتج</option>
+                {variants.map((v) => <option key={v.id} value={v.id}>{v.product_name} - {v.variant_name} (مخزون {v.stock_quantity ?? 0})</option>)}
+              </select>
+              <input aria-label="رقم فاتورة المورد" className="erp-input" placeholder="رقم فاتورة المورد (اختياري)" value={form.invoiceNumber} onChange={(e) => setForm({ ...form, invoiceNumber: e.target.value })} />
+              <input aria-label="الكمية" type="number" min="1" className="erp-input" placeholder="الكمية" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: e.target.value })} />
+              <input aria-label="سعر تكلفة القطعة" type="number" min="0" className="erp-input" placeholder="سعر تكلفة القطعة" value={form.unitCost} onChange={(e) => setForm({ ...form, unitCost: e.target.value })} />
+              <input aria-label="المدفوع الآن" type="number" min="0" className="erp-input" placeholder="المدفوع الآن (الباقي آجل)" value={form.paid} onChange={(e) => setForm({ ...form, paid: e.target.value })} />
+            </div>
+            <button onClick={receivePurchase} className="erp-btn" style={{ marginTop: 16 }}>استلام وتسجيل الفاتورة</button>
+          </div>
+          <div className="erp-card" style={{ overflow: 'hidden' }}>
+            {purchases.length === 0 ? <div className="erp-empty">لسه مفيش فواتير شراء مسجلة</div> : (
+              <table className="erp-table">
+                <thead><tr><th>المورد</th><th>رقم الفاتورة</th><th>الحالة</th><th>الإجمالي</th></tr></thead>
+                <tbody>
+                  {purchases.map((r) => (
+                    <tr key={r.id}>
+                      <td style={{ fontWeight: 800 }}>{r.suppliers?.name || 'مورد'}</td>
+                      <td>{r.invoice_number || '—'}</td>
+                      <td><span className="erp-badge" style={{ background: 'var(--primary-light)', color: 'var(--primary-dark)' }}>{r.status === 'received' ? 'مستلمة' : r.status}</span></td>
+                      <td style={{ fontWeight: 900 }}>{fmt(Number(r.total))} ج</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      )}
+
+      {tab === 'payments' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+          <div className="erp-card" style={{ padding: 20 }}>
+            <h2 className="font-black mb-3">دفعة عميل على فاتورة</h2>
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              <input aria-label="رقم الفاتورة" className="erp-input" placeholder="رقم الفاتورة" value={custPay.invoiceId} onChange={(e) => setCustPay({ ...custPay, invoiceId: e.target.value })} />
+              <input aria-label="قيمة دفعة العميل" type="number" min="0" className="erp-input" placeholder="القيمة" value={custPay.amount} onChange={(e) => setCustPay({ ...custPay, amount: e.target.value })} />
+              <select aria-label="طريقة الدفع" className="erp-input" value={custPay.method} onChange={(e) => setCustPay({ ...custPay, method: e.target.value })}>
+                <option value="cash">كاش</option><option value="instapay">إنستاباي</option>
+                <option value="card">بطاقة</option><option value="bank">تحويل بنكي</option><option value="cod">عند الاستلام</option>
+              </select>
+            </div>
+            <button onClick={recordCustomerPayment} className="erp-btn">تسجيل الدفعة</button>
+            {payments.length === 0 ? <div className="erp-empty">لسه مفيش دفعات مسجلة</div> : (
+              <table className="erp-table" style={{ marginTop: 16 }}>
+                <thead><tr><th>الفاتورة</th><th>الطريقة</th><th>القيمة</th></tr></thead>
+                <tbody>{payments.map((pay) => <tr key={pay.id}><td>{pay.invoice_id ?? '—'}</td><td>{pay.method}</td><td style={{ fontWeight: 900 }}>{fmt(Number(pay.amount))} ج</td></tr>)}</tbody>
+              </table>
+            )}
+          </div>
+          <div className="erp-card" style={{ padding: 20 }}>
+            <h2 className="font-black mb-3">مرتجع عميل</h2>
+            <div className="grid grid-cols-2 gap-2 mb-3">
+              <input aria-label="رقم فاتورة المرتجع" className="erp-input" placeholder="رقم الفاتورة (اختياري)" value={retForm.invoiceId} onChange={(e) => setRetForm({ ...retForm, invoiceId: e.target.value })} />
+              <select aria-label="المنتج المرتجع" className="erp-input" value={retForm.variantId} onChange={(e) => setRetForm({ ...retForm, variantId: e.target.value })}>
+                <option value="">اختر المنتج</option>
+                {variants.map((v) => <option key={v.id} value={v.id}>{v.product_name} - {v.variant_name}</option>)}
+              </select>
+              <input aria-label="كمية المرتجع" type="number" min="1" className="erp-input" placeholder="الكمية" value={retForm.quantity} onChange={(e) => setRetForm({ ...retForm, quantity: e.target.value })} />
+              <input aria-label="قيمة الاسترداد" type="number" min="0" className="erp-input" placeholder="قيمة الاسترداد" value={retForm.refund} onChange={(e) => setRetForm({ ...retForm, refund: e.target.value })} />
+            </div>
+            <button onClick={recordReturn} className="erp-btn">تسجيل المرتجع وإرجاع المخزون</button>
+            {returnsList.length === 0 ? <div className="erp-empty">لسه مفيش مرتجعات</div> : (
+              <table className="erp-table" style={{ marginTop: 16 }}>
+                <thead><tr><th>المرتجع</th><th>الحالة</th><th>الاسترداد</th></tr></thead>
+                <tbody>{returnsList.map((r) => <tr key={r.id}><td>{r.id}</td><td>{r.status}</td><td style={{ fontWeight: 900 }}>{fmt(Number(r.refund_amount))} ج</td></tr>)}</tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      )}
+
+      {tab === 'stock' && (
+        <div className="space-y-5">
+          {lowStock.length > 0 && (
+            <div className="erp-card" style={{ padding: 20, borderColor: 'var(--danger)', background: 'var(--danger-light)' }}>
+              <h2 className="font-black mb-2">مخزون منخفض — وقت إعادة الطلب</h2>
+              <table className="erp-table">
+                <thead><tr><th>المنتج</th><th>المتبقي</th></tr></thead>
+                <tbody>{lowStock.map((v) => <tr key={v.id}><td style={{ fontWeight: 800 }}>{v.product_name} - {v.variant_name}</td><td style={{ fontWeight: 900 }}>{v.stock_quantity ?? 0}</td></tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          <div className="erp-card" style={{ overflow: 'hidden' }}>
+            <h2 className="font-black" style={{ padding: '18px 20px 6px' }}>أرصدة المخزون</h2>
+            {variants.length === 0 ? <div className="erp-empty">لسه مفيش منتجات مسجلة</div> : (
+              <table className="erp-table">
+                <thead><tr><th>المنتج</th><th>المتغير</th><th>الكمية</th><th>سعر التكلفة</th></tr></thead>
+                <tbody>{variants.map((v) => <tr key={v.id}><td style={{ fontWeight: 800 }}>{v.product_name}</td><td>{v.variant_name}</td><td style={{ fontWeight: 900 }}>{fmt(Number(v.stock_quantity || 0))}</td><td>{fmt(Number(v.cost_price || 0))} ج</td></tr>)}</tbody>
+              </table>
+            )}
+          </div>
+          <div className="erp-card" style={{ overflow: 'hidden' }}>
+            <h2 className="font-black" style={{ padding: '18px 20px 6px' }}>آخر حركات المخزون</h2>
+            {movements.length === 0 ? <div className="erp-empty">لسه مفيش حركات مخزون</div> : (
+              <table className="erp-table">
+                <thead><tr><th>نوع الحركة</th><th>الكمية</th><th>المرجع</th></tr></thead>
+                <tbody>{movements.map((m) => <tr key={m.id}><td>{{ purchase_in: 'دخول شراء', sale_out: 'خروج بيع', return_in: 'رجوع مرتجع', supplier_return_out: 'مرتجع مورد', adjustment: 'تسوية' }[m.movement_type as string] || m.movement_type}</td><td style={{ fontWeight: 900 }}>{m.quantity > 0 ? '+' : ''}{m.quantity}</td><td>{m.reference_type || '—'} {m.reference_id ?? ''}</td></tr>)}</tbody>
+              </table>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

@@ -55,25 +55,25 @@ export default function RFMAnalysis() {
   // Selected segment affinities and details are handled below
 
   return (
-    <div className="p-8 max-w-7xl mx-auto space-y-8 pb-16" dir="rtl">
+    <div className="erp-page" dir="rtl">
       
       {/* الهيدر */}
-      <div className="flex items-center justify-between border-b border-gray-800/60 pb-5">
+      <div className="erp-crumb">بصيرة / التسويق / تحليل العملاء</div>
+      <div className="flex items-end justify-between flex-wrap gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold text-white">تحليل سلوك العملاء والشرائح (RFM)</h1>
-            <Sparkles className="w-5 h-5 text-indigo-400" />
-          </div>
-          <p className="text-gray-400 mt-1 text-xs font-semibold">تحليل حداثة الشراء وتكراره وحجم الإنفاق لتقسيم عملائك إلى فئات سلوكية وتوجيههم تسويقياً</p>
+          <h1 className="erp-title">تحليل شرائح العملاء RFM</h1>
+          <p className="erp-sub">حداثة الشراء وتكراره وحجم الإنفاق — مين يستاهل حملة ومين على وشك يضيع</p>
         </div>
+        <button className="erp-btn" onClick={() => runAnalysis()} disabled={isAnalyzing}>
+          <RefreshCw className={`w-4 h-4 ${isAnalyzing ? 'animate-spin' : ''}`} /> تحديث التحليل
+        </button>
+      </div>
 
-        <Button
-          onClick={() => runAnalysis()}
-          isLoading={isAnalyzing}
-          icon={<RefreshCw className="w-4 h-4" />}
-        >
-          تحديث التحليل السلوكي
-        </Button>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="erp-card erp-kpi"><div className="label">عملاء تم تحليلهم</div><div className="value">{analyzedContacts.length.toLocaleString('ar-EG')}</div><div className="hint">من سجل الفواتير</div></div>
+        <div className="erp-card erp-kpi"><div className="label">الأبطال</div><div className="value">{(segmentCounts['champions'] || 0).toLocaleString('ar-EG')}</div><div className="hint">أعلى قيمة وتكرار</div></div>
+        <div className="erp-card erp-kpi"><div className="label">معرضون للفقد</div><div className="value">{((segmentCounts['at_risk'] || 0) + (segmentCounts['cant_lose'] || 0)).toLocaleString('ar-EG')}</div><div className="hint">كانوا نشطين وبيبعدوا</div></div>
+        <div className="erp-card erp-kpi"><div className="label">مفقودون</div><div className="value">{(segmentCounts['lost'] || 0).toLocaleString('ar-EG')}</div><div className="hint">لم يشتروا منذ فترة طويلة</div></div>
       </div>
 
       {isAnalyzing ? (
@@ -94,7 +94,7 @@ export default function RFMAnalysis() {
                 <div
                   key={key}
                   onClick={() => setSelectedSegment(key as RFMSegment)}
-                  className={`p-5 rounded-3xl border text-end cursor-pointer transition-all duration-200 relative ${
+                  className={`erp-card p-5 text-start cursor-pointer transition-all duration-200 relative ${
                     isSelected
                       ? 'bg-indigo-600/10 border-indigo-500/40 text-white shadow-lg shadow-indigo-600/5'
                       : 'bg-gray-900/30 border-gray-800/80 hover:border-gray-700 text-gray-400'
@@ -107,6 +107,10 @@ export default function RFMAnalysis() {
                     <span className="text-base font-extrabold text-white">{count} عميل</span>
                   </div>
                   <p className="text-xs text-gray-500 font-semibold leading-relaxed mt-2">{info.description}</p>
+                  <div style={{ height: 6, borderRadius: 999, background: 'var(--bg-sunken)', marginTop: 12, overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${analyzedContacts.length ? Math.round((count / analyzedContacts.length) * 100) : 0}%`, background: info.color, borderRadius: 999 }} />
+                  </div>
+                  <div className="text-xs font-bold mt-1" style={{ color: 'var(--text-muted)' }}>{analyzedContacts.length ? Math.round((count / analyzedContacts.length) * 100) : 0}% من العملاء</div>
                 </div>
               );
             })}
