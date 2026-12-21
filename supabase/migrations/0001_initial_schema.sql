@@ -191,7 +191,11 @@ CREATE TABLE IF NOT EXISTS public.deals (
 );
 
 -- ربط converted_deal_id في جدول leads بجدول deals بعد إنشائهما
-ALTER TABLE public.leads ADD CONSTRAINT fk_leads_converted_deal FOREIGN KEY (converted_deal_id) REFERENCES public.deals(id) ON DELETE SET NULL;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'fk_leads_converted_deal') THEN
+    ALTER TABLE public.leads ADD CONSTRAINT fk_leads_converted_deal FOREIGN KEY (converted_deal_id) REFERENCES public.deals(id) ON DELETE SET NULL;
+  END IF;
+END $$;
 
 -- 11. جدول المهام والمتابعات (Tasks)
 CREATE TABLE IF NOT EXISTS public.tasks (
