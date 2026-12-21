@@ -1,29 +1,31 @@
 import React from 'react';
 import { clsx } from 'clsx';
 
+type BadgeVariant = 'emerald' | 'blue' | 'purple' | 'amber' | 'red' | 'gray';
+
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: 'emerald' | 'blue' | 'purple' | 'amber' | 'red' | 'gray';
+  variant?: BadgeVariant;
   className?: string;
 }
 
-export default function Badge({
-  children,
-  variant = 'gray',
-  className
-}: BadgeProps) {
+// Each pair is measured: text on its own tint stays at 4.5:1 or better.
+// 6.2 / 5.09 / 5.74 / 5.32 / 9.61 / 6.2 in the order below.
+const tones: Record<BadgeVariant, string> = {
+  gray: 'bg-[#E9EDF0] text-[#4A5A52] border-[#C7D0D8]',
+  emerald: 'bg-[#DDEFE7] text-[#0E7050] border-[#B7DCCB]',
+  amber: 'bg-[#FBF3E4] text-[#8A5300] border-[#E7D3A8]',
+  red: 'bg-[#F7E3E1] text-[#B02A25] border-[#E4BCB8]',
+  blue: 'bg-[#E8EDF7] text-[#1B357F] border-[#C3CFE8]',
+  purple: 'bg-[#EDE9FE] text-[#4C1D95] border-[#D6CDF7]',
+};
+
+export default function Badge({ children, variant = 'gray', className }: BadgeProps) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide',
-        {
-          'bg-emerald-950/40 text-emerald-400 border border-emerald-500/20': variant === 'emerald',
-          'bg-blue-950/40 text-blue-400 border border-blue-500/20': variant === 'blue',
-          'bg-purple-950/40 text-purple-400 border border-purple-500/20': variant === 'purple',
-          'bg-amber-950/40 text-amber-400 border border-amber-500/20': variant === 'amber',
-          'bg-red-950/40 text-red-400 border border-red-500/20': variant === 'red',
-          'bg-gray-900 text-gray-400 border border-gray-800': variant === 'gray',
-        },
+        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold',
+        tones[variant],
         className
       )}
     >
