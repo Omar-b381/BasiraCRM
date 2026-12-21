@@ -4,7 +4,7 @@ import type Store from 'electron-store';
 import { createClient } from '@supabase/supabase-js';
 import Twilio from 'twilio';
 import ws from 'ws';
-import { setSessionEmployee, enforcePermission } from './session';
+import { setSessionEmployee, enforcePermission, checkPermission } from './session';
 
 // تنظيف قيم الإعدادات من الاقتباسات الزائدة
 const cleanValue = (val?: string): string => {
@@ -163,7 +163,14 @@ export function setupSettingsIPC(store: Store) {
   // حفظ الإعدادات (محلياً وسحابياً)
   ipcMain.handle('settings:save', async (_, settings) => {
     try {
-      enforcePermission('manage_settings');
+      // First-run onboarding saves the Supabase connection before any login
+      // exists; allow that only while no connection is configured yet.
+      const existing = store.get('apiSettings') as any;
+      const firstRun = !existing?.supabase?.url || !existing?.supabase?.anonKey;
+      if (!firstRun) enforcePermission('manage_settings');
+      else if (!checkPermission('manage_settings') && existing?.supabase?.url) {
+        return { success: false, error: 'غير مصرح بحفظ الإعدادات' };
+      }
       if (!settings || typeof settings !== 'object') {
         return { success: false, error: 'بيانات غير صالحة' };
       }

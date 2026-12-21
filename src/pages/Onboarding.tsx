@@ -65,7 +65,7 @@ export default function Onboarding() {
           fetchSettings(); // تحديث حالة المخزن ليتم تحويل المستخدم لشاشة تسجيل الدخول
         }, 2000);
       } else {
-        setError('فشل حفظ الإعدادات محلياً في ملف التخزين.');
+        setError(useSettingsStore.getState().errorMessage || 'فشل حفظ الإعدادات محلياً في ملف التخزين.');
       }
     } catch (err: any) {
       console.error(err);
