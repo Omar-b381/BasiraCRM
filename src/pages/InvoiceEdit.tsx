@@ -84,8 +84,8 @@ export default function InvoiceEdit({
 
   if (errors.length > 0 && !state) {
     return (
-      <div className="p-8 bg-slate-950 min-h-screen text-slate-100 flex flex-col items-center justify-center gap-4" dir="rtl">
-        <div className="bg-red-950/20 border border-red-900/50 text-red-400 p-6 rounded-2xl max-w-md text-center">
+      <div className="p-8 bg-[color:var(--bg-app)] min-h-screen text-[color:var(--text-heading)] flex flex-col items-center justify-center gap-4" dir="rtl">
+        <div className="bg-[#F7E3E1]/20 border border-red-900/50 text-red-400 p-6 rounded-2xl max-w-md text-center">
           <AlertTriangle className="w-8 h-8 text-red-400 mx-auto mb-3 animate-pulse" />
           <h3 className="font-bold mb-2">تعذر فتح شاشة التعديل</h3>
           {errors.map((err, idx) => (
@@ -94,7 +94,7 @@ export default function InvoiceEdit({
         </div>
         <button
           onClick={onBack}
-          className="flex items-center gap-2 bg-slate-900 hover:bg-slate-850 text-white px-5 py-2.5 rounded-xl text-sm border border-slate-800 transition-all"
+          className="flex items-center gap-2 bg-[color:var(--bg-card)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-heading)] px-5 py-2.5 rounded-xl text-sm border border-[color:var(--border-subtle)] transition-all"
         >
           <ArrowRight className="w-4 h-4" />
           العودة
@@ -105,10 +105,10 @@ export default function InvoiceEdit({
 
   if (!state) {
     return (
-      <div className="p-8 bg-slate-950 min-h-screen text-slate-100 flex items-center justify-center" dir="rtl">
+      <div className="p-8 bg-[color:var(--bg-app)] min-h-screen text-[color:var(--text-heading)] flex items-center justify-center" dir="rtl">
         <div className="text-center space-y-3">
           <Loader2 className="w-8 h-8 animate-spin text-indigo-500 mx-auto" />
-          <p className="text-sm text-slate-400">جاري تحميل بيانات الفاتورة رقم #{invoiceId}...</p>
+          <p className="text-sm text-[color:var(--text-secondary)]">جاري تحميل بيانات الفاتورة رقم #{invoiceId}...</p>
         </div>
       </div>
     );
@@ -119,24 +119,24 @@ export default function InvoiceEdit({
   const isInvoiceCancelled = state.status === 'ملغاة';
 
   return (
-    <div className="p-8 bg-slate-950 min-h-screen text-slate-100 space-y-6" dir="rtl">
+    <div className="p-8 bg-[color:var(--bg-app)] min-h-screen text-[color:var(--text-heading)] space-y-6" dir="rtl">
       {/* Header Panel */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[color:var(--bg-card)] border border-[color:var(--border-subtle)] rounded-2xl p-6 shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <button aria-label="رجوع"
               onClick={onBack}
-              className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-colors"
+              className="p-1.5 hover:bg-[color:var(--bg-sunken)] rounded-lg text-[color:var(--text-secondary)] hover:text-[color:var(--text-heading)] transition-colors"
               title="رجوع"
             >
               <ArrowRight className="w-5 h-5" />
             </button>
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[color:var(--text-heading)] flex items-center gap-2">
               تعديل الفاتورة المحفوظة
               <span className="font-mono text-indigo-400">#{state.invoice_id}</span>
             </h2>
           </div>
-          <p className="text-xs text-slate-450 pe-8">
+          <p className="text-xs text-[color:var(--text-secondary)] pe-8">
             تاريخ الفاتورة الأصلي: {new Date(state.invoice_date).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
         </div>
@@ -146,7 +146,7 @@ export default function InvoiceEdit({
           {!isInvoiceCancelled && (
             <button
               onClick={() => setShowCancelModal(true)}
-              className="flex items-center gap-1.5 bg-red-950/20 hover:bg-red-950/45 text-red-400 border border-red-900/30 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all"
+              className="flex items-center gap-1.5 bg-[#F7E3E1]/20 hover:bg-[#F7E3E1]/45 text-red-400 border border-red-900/30 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all"
             >
               <Ban className="w-4 h-4" />
               إلغاء الفاتورة بالكامل
@@ -155,7 +155,7 @@ export default function InvoiceEdit({
 
           <button
             onClick={onBack}
-            className="bg-slate-850 hover:bg-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold border border-slate-800 transition-all"
+            className="bg-[color:var(--bg-sunken)] hover:bg-[color:var(--bg-sunken)] text-[color:var(--text-secondary)] px-5 py-2.5 rounded-xl text-xs font-semibold border border-[color:var(--border-subtle)] transition-all"
           >
             إلغاء التغييرات والعودة
           </button>
@@ -163,7 +163,7 @@ export default function InvoiceEdit({
           <button
             disabled={!isChanged || isSaving || isInvoiceCancelled}
             onClick={handleSave}
-            className="flex items-center gap-2 bg-indigo-650 hover:bg-indigo-600 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-850 text-white px-5 py-2.5 rounded-xl text-xs font-semibold shadow-lg shadow-indigo-650/10 transition-all border border-indigo-500/10"
+            className="flex items-center gap-2 bg-[color:var(--primary)] hover:bg-indigo-600 disabled:bg-[color:var(--bg-sunken)] disabled:text-[color:var(--text-muted)] disabled:border-[color:var(--border-subtle)] text-white px-5 py-2.5 rounded-xl text-xs font-semibold shadow-lg shadow-indigo-650/10 transition-all border border-indigo-500/10"
           >
             {isSaving ? (
               <>
@@ -182,17 +182,17 @@ export default function InvoiceEdit({
 
       {/* Notifications / Errors */}
       {successMsg && (
-        <div className="bg-emerald-950/30 border border-emerald-900/60 text-emerald-400 rounded-xl p-4 text-xs font-medium flex items-center gap-2.5 animate-pulse shadow-md">
+        <div className="bg-[#DDEFE7]/30 border border-emerald-900/60 text-emerald-400 rounded-xl p-4 text-xs font-medium flex items-center gap-2.5 animate-pulse shadow-md">
           <CheckCircle className="w-4 h-4 shrink-0 text-emerald-400" />
           <p>{successMsg}</p>
         </div>
       )}
 
       {errors.length > 0 && (
-        <div className="bg-red-950/20 border border-red-900/40 text-red-400 rounded-xl p-4 text-xs font-medium space-y-1 shadow-md">
+        <div className="bg-[#F7E3E1]/20 border border-red-900/40 text-red-400 rounded-xl p-4 text-xs font-medium space-y-1 shadow-md">
           {errors.map((err, idx) => (
             <p key={idx} className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B02A25]"></span>
               {err}
             </p>
           ))}
@@ -200,7 +200,7 @@ export default function InvoiceEdit({
       )}
 
       {isInvoiceCancelled && (
-        <div className="bg-red-950/25 border border-red-900/40 text-red-400 rounded-xl p-4 text-xs font-semibold flex items-center gap-2 shadow-md">
+        <div className="bg-[#F7E3E1]/25 border border-red-900/40 text-red-400 rounded-xl p-4 text-xs font-semibold flex items-center gap-2 shadow-md">
           <Ban className="w-4 h-4 shrink-0" />
           <span>هذه الفاتورة ملغاة ولا يمكن إجراء أي تعديلات عليها.</span>
         </div>
