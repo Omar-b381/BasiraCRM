@@ -125,10 +125,10 @@ export default function TaskCard({
     <div 
       className={`glass rounded-2xl p-5 transition-all duration-300 relative group flex flex-col gap-4 border ${
         isCompleted 
-          ? 'opacity-60 border-gray-800 bg-gray-900/10' 
+          ? 'opacity-60 border-[color:var(--border-subtle)] bg-[color:var(--bg-card)]/10' 
           : isOverdue 
-            ? 'border-red-500/20 bg-red-950/5' 
-            : 'border-gray-800/80 hover:border-gray-700 bg-gray-900/30'
+            ? 'border-red-500/20 bg-[#F7E3E1]/5' 
+            : 'border-[color:var(--border-subtle)]/80 hover:border-[color:var(--border-strong)] bg-[color:var(--bg-card)]/30'
       }`}
     >
       {/* Upper Row: Status checkbox and Actions */}
@@ -137,7 +137,7 @@ export default function TaskCard({
           <button 
             onClick={() => onToggleComplete(task.id)}
             className={`shrink-0 mt-0.5 transition-all duration-200 ${
-              isCompleted ? 'text-emerald-500 scale-110' : 'text-gray-500 hover:text-indigo-500'
+              isCompleted ? 'text-emerald-500 scale-110' : 'text-[color:var(--text-muted)] hover:text-indigo-500'
             }`}
           >
             {isCompleted ? (
@@ -149,14 +149,14 @@ export default function TaskCard({
 
           <div className="flex-1 min-w-0">
             <h4 
-              className={`text-sm font-bold text-white break-words ${
-                isCompleted ? 'line-through text-gray-500' : ''
+              className={`text-sm font-bold text-[color:var(--text-heading)] break-words ${
+                isCompleted ? 'line-through text-[color:var(--text-muted)]' : ''
               }`}
             >
               {task.title}
             </h4>
             {task.description && (
-              <p className={`text-xs mt-1 leading-relaxed ${isCompleted ? 'text-gray-600' : 'text-gray-400'}`}>
+              <p className={`text-xs mt-1 leading-relaxed ${isCompleted ? 'text-[color:var(--text-muted)]' : 'text-[color:var(--text-secondary)]'}`}>
                 {task.description}
               </p>
             )}
@@ -167,14 +167,14 @@ export default function TaskCard({
         <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0">
           <button
             onClick={() => onEdit(task)}
-            className="p-1.5 rounded-lg bg-gray-800/40 hover:bg-indigo-600/10 text-gray-400 hover:text-indigo-500 transition-all"
+            className="p-1.5 rounded-lg bg-[color:var(--bg-sunken)]/40 hover:bg-indigo-600/10 text-[color:var(--text-secondary)] hover:text-indigo-500 transition-all"
             title="تعديل المهمة"
           >
             <Edit3 className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => onDelete(task.id)}
-            className="p-1.5 rounded-lg bg-gray-800/40 hover:bg-red-600/10 text-gray-400 hover:text-red-500 transition-all"
+            className="p-1.5 rounded-lg bg-[color:var(--bg-sunken)]/40 hover:bg-[#B02A25]/10 text-[color:var(--text-secondary)] hover:text-red-500 transition-all"
             title="حذف المهمة"
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -183,12 +183,12 @@ export default function TaskCard({
       </div>
 
       {/* Middle Row: Customer and Assignment */}
-      <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold text-gray-400 border-t border-gray-800/50 pt-3">
+      <div className="flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold text-[color:var(--text-secondary)] border-t border-[color:var(--border-subtle)]/50 pt-3">
         {task.customerName ? (
-          <div className="flex items-center gap-1.5 bg-gray-800/20 px-2 py-1 rounded-lg">
+          <div className="flex items-center gap-1.5 bg-[color:var(--bg-sunken)]/20 px-2 py-1 rounded-lg">
             <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
             <span>العميل:</span>
-            <span className="text-white font-bold">{task.customerName}</span>
+            <span className="text-[color:var(--text-heading)] font-bold">{task.customerName}</span>
             <button aria-label="محادثة واتساب" 
               onClick={handleWhatsAppChat}
               className="text-emerald-500 hover:text-emerald-400 p-0.5 rounded transition-all me-1"
@@ -198,28 +198,28 @@ export default function TaskCard({
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-1.5 bg-gray-800/20 px-2 py-1 rounded-lg text-gray-500">
+          <div className="flex items-center gap-1.5 bg-[color:var(--bg-sunken)]/20 px-2 py-1 rounded-lg text-[color:var(--text-muted)]">
             <span>بدون عميل مرتبط</span>
           </div>
         )}
 
-        <div className="flex items-center gap-1 bg-gray-800/20 px-2 py-1 rounded-lg">
+        <div className="flex items-center gap-1 bg-[color:var(--bg-sunken)]/20 px-2 py-1 rounded-lg">
           <span>المسؤول:</span>
           <span className="text-indigo-300 font-bold">{assigneeName}</span>
         </div>
 
         {task.created_by !== task.assigned_to && (
-          <div className="flex items-center gap-1 text-xs text-gray-500 self-center">
+          <div className="flex items-center gap-1 text-xs text-[color:var(--text-muted)] self-center">
             <span>منشئ: {creatorName}</span>
           </div>
         )}
       </div>
 
       {/* Bottom Row: Metadata Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-gray-500 border-t border-gray-800/30 pt-3 mt-auto">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[color:var(--text-muted)] border-t border-[color:var(--border-subtle)]/30 pt-3 mt-auto">
         <div className="flex items-center gap-2">
           {/* Type Icon */}
-          <div className="flex items-center gap-1 bg-gray-850 px-2 py-1 rounded-lg text-gray-400">
+          <div className="flex items-center gap-1 bg-[color:var(--bg-sunken)] px-2 py-1 rounded-lg text-[color:var(--text-secondary)]">
             {getTypeIcon(task.type)}
             <span>{task.type}</span>
           </div>
@@ -231,7 +231,7 @@ export default function TaskCard({
         {/* Dates (Due Date and Reminder) */}
         <div className="flex items-center gap-2">
           {task.reminder_at && !isCompleted && (
-            <div className="flex items-center gap-1 bg-indigo-950/20 text-indigo-400 border border-indigo-500/10 px-2 py-1 rounded-lg">
+            <div className="flex items-center gap-1 bg-[#E8EDF7]/20 text-indigo-400 border border-indigo-500/10 px-2 py-1 rounded-lg">
               <Bell className="w-3 h-3 text-indigo-400" />
               <span>تذكير: {formatDateTime(task.reminder_at)}</span>
             </div>
@@ -241,10 +241,10 @@ export default function TaskCard({
             <div 
               className={`flex items-center gap-1 px-2 py-1 rounded-lg border ${
                 isCompleted 
-                  ? 'bg-gray-800/20 text-gray-500 border-transparent' 
+                  ? 'bg-[color:var(--bg-sunken)]/20 text-[color:var(--text-muted)] border-transparent' 
                   : isOverdue 
-                    ? 'bg-red-950/20 text-red-400 border-red-500/20 animate-pulse' 
-                    : 'bg-gray-800/40 text-gray-300 border-transparent'
+                    ? 'bg-[#F7E3E1]/20 text-red-400 border-red-500/20 animate-pulse' 
+                    : 'bg-[color:var(--bg-sunken)]/40 text-[color:var(--text-secondary)] border-transparent'
               }`}
             >
               <Clock className="w-3 h-3" />
