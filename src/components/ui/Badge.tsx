@@ -10,7 +10,7 @@ interface BadgeProps {
 }
 
 // Each pair is measured: text on its own tint stays at 4.5:1 or better.
-// 6.2 / 5.09 / 5.74 / 5.32 / 9.61 / 6.2 in the order below.
+// Measured in the browser: 6.20 / 5.09 / 5.74 / 5.32 / 9.61 / 9.23.
 const tones: Record<BadgeVariant, string> = {
   gray: 'bg-[#E9EDF0] text-[#4A5A52] border-[#C7D0D8]',
   emerald: 'bg-[#DDEFE7] text-[#0E7050] border-[#B7DCCB]',
