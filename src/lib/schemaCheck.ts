@@ -3,7 +3,7 @@
 // It never runs DDL and never holds service_role / PAT / DB password.
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-export const EXPECTED_SCHEMA_VERSION = 7;
+export const EXPECTED_SCHEMA_VERSION = 8;
 
 export type SchemaState =
   | { status: 'ready'; version: number }
