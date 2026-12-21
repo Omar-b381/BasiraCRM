@@ -84,9 +84,12 @@ for (const file of walk(SRC)) {
       const window = lines.slice(index, index + 10).join('\n');
       // <label> مجرّد وجوده ليس تسمية: يجب أن يقترن بالحقل عبر htmlFor أو أن
       // يغلّفه. الحقل الذي يسبقه <label> بلا htmlFor يبقى بلا اسم مقروء.
-      const near = lines.slice(Math.max(0, index - 4), index + 2).join('\n');
+      const near = lines.slice(Math.max(0, index - 6), index + 1).join('\n');
+      const labelAt = near.lastIndexOf('<label');
+      // تسمية مغلَّفة: <label> قبل الحقل ولم يُغلق قبل وصولنا إليه
+      const wrapped = labelAt !== -1 && near.slice(labelAt).indexOf('</label>') === -1;
       const labelled =
-        /aria-label=|aria-labelledby=|\bid=/.test(window) || /htmlFor=|<label[^>]*>\s*$/.test(near);
+        /aria-label=|aria-labelledby=|\bid=/.test(window) || /htmlFor=/.test(near) || wrapped;
       if (!labelled && !/type="(hidden|submit|button)"/.test(window)) {
         add(file, n, 'field-without-label', 'حقل بلا label ولا aria-label');
       }
